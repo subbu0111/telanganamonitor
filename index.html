@@ -651,60 +651,22 @@ function renderAlerts(alerts){
 }
 
 // === STATE NEWS FEED (Google News RSS — Direct fetch) ===
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[char]));
+
 async function fetchNews(){
   try{
-    const now=new Date();
-    document.getElementById('news-ts').textContent='Sync: '+now.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
-    
-    // Multiple targeted queries for broader coverage (each returns up to 10)
-    const queries=[
-      'Telangana OR Hyderabad latest news today',
-      'GHMC OR Cyberabad OR Telangana government OR Revanth Reddy',
-      'Hyderabad police OR Telangana crime OR Telangana accident',
-      'Hyderabad metro OR Telangana infrastructure OR HMDA OR Musi river',
-    ];
-    
-    // Fire all queries in parallel
-    const fetchOne=async(q)=>{
-      try { return await fetchRSS(q); } catch(e) { return []; }
-    };
-    
-    const results=await Promise.allSettled(queries.map(q=>fetchOne(q)));
-    let allItems=[];
-    results.forEach(r=>{if(r.status==='fulfilled')allItems.push(...r.value)});
-    
-    // Deduplicate by title (normalize to lowercase for comparison)
-    const seen=new Set();
-    const unique=[];
-    allItems.forEach(item=>{
-      const key=(item.title||'').toLowerCase().trim();
-      if(!seen.has(key)){seen.add(key);unique.push(item);}
-    });
-    
-    // Merge with localStorage cache (accumulate articles across refreshes)
-    let cached=[];
-    try{cached=JSON.parse(localStorage.getItem('tm_news_cache')||'[]')}catch(e){}
-    // Add cached items not already in current batch
-    cached.forEach(item=>{
-      const key=(item.title||'').toLowerCase().trim();
-      if(!seen.has(key)){seen.add(key);unique.push(item);}
-    });
-    
-    // Sort by date, apply freshness filter
-    const allSorted=unique.sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));
-    const now24h=new Date(Date.now()-24*60*60*1000);
-    const now3d=new Date(Date.now()-3*24*60*60*1000);
-    let sorted=allSorted.filter(item=>new Date(item.pubDate)>=now24h);
-    if(sorted.length<5)sorted=allSorted.filter(item=>new Date(item.pubDate)>=now3d);
-    if(sorted.length<3)sorted=allSorted;
-    
-    // Save fresh items to localStorage cache (keep last 50, max 3 days old)
-    const toCache=allSorted.filter(item=>new Date(item.pubDate)>=now3d).slice(0,50)
-      .map(item=>({title:item.title,link:item.link,pubDate:item.pubDate,source:item.source}));
-    try{localStorage.setItem('tm_news_cache',JSON.stringify(toCache))}catch(e){}
-    
-    if(!sorted.length){renderWeatherOnlyAlerts();return;}
+    const response = await fetch('./data/telangana-news.json', {cache:'no-store'});
+    if(!response.ok) throw new Error('Headline snapshot unavailable');
+    const {updatedAt, articles}=await response.json();
+    const cutoff=Date.now()-3*24*60*60*1000;
+    const sorted=articles.filter(item=>Date.parse(item.pubDate)>=cutoff);
+    if(!sorted.length) throw new Error('No recent Telangana headlines');
     STORE.news=sorted;
+    const sync=new Date(updatedAt).toLocaleString('en-IN',{
+      timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'
+    });
 
     // Categorize & build alerts from news
     const newsHtml_arr=[];
@@ -722,11 +684,13 @@ async function fetchNews(){
 
       
       const pd=new Date(item.pubDate);
-      newsHtml+=`<div class="news-item"><div class="news-meta"><span class="news-cat" style="color:${catColor}">${cat}</span><span style="font-size:10px;color:var(--text3)">${pd.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'})} ${pd.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}</span></div><div class="news-title"><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a></div><div class="news-source">${item.source||''}</div></div>`;
+      newsHtml+=`<div class="news-item"><div class="news-meta"><span class="news-cat" style="color:${catColor}">${cat}</span><span style="font-size:10px;color:var(--text3)">${pd.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short'})} ${pd.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}</span></div><div class="news-title"><a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></div><div class="news-source">${escapeHtml(item.source||'')}</div></div>`;
     });
     document.getElementById('news-feed').innerHTML=newsHtml;
     document.getElementById('s-news').textContent=sorted.length;
-    document.getElementById('s-sync').textContent=now.toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('s-sync').textContent=sync;
+    document.getElementById('news-ts').textContent='Updated: '+sync+' IST';
+    updateDistrictHeatmap();
 
     // Only weather/environment alerts — no news duplication
     renderWeatherOnlyAlerts();
@@ -735,7 +699,13 @@ async function fetchNews(){
 
   }catch(e){
     console.error('News fetch failed:',e);
-    document.getElementById('news-feed').innerHTML='<div class="news-item"><div class="news-title" style="color:var(--orange)">⏳ News feed loading... Using weather intelligence for alerts.</div></div>';
+    document.getElementById('news-ts').textContent='Update unavailable';
+    if(!STORE.news.length || !STORE.news.some(item=>Date.parse(item.pubDate)>=Date.now()-3*24*60*60*1000)){
+      STORE.news=[];
+      document.getElementById('s-news').textContent='0';
+      document.getElementById('news-feed').textContent='No recent Telangana headlines available.';
+      updateDistrictHeatmap();
+    }
     renderWeatherOnlyAlerts();
   }
 }
@@ -826,7 +796,6 @@ function initMap(){
 }
 
 function updateDistrictHeatmap(){
-  if(!STORE.news.length)return;
   // Blocklist: skip generic/sports/entertainment news from heatmap
   const BLOCKLIST=['ipl','srh','sunrisers','rcb','csk','cricket','t20','odi','bcci','match squad','innings','wicket','batsman','bowler','bollywood','tollywood','movie review','box office','celebrity','film star','trailer launch','song release','bigg boss'];
   // Reset counts
@@ -837,7 +806,7 @@ function updateDistrictHeatmap(){
     // Skip blocked headlines
     if(BLOCKLIST.some(b=>t.includes(b)))return;
     DISTRICTS.forEach((d,i)=>{
-      const matched=d.aliases.some(a=>t.includes(a));
+      const matched=d.aliases.some(a=>new RegExp('\\b'+a+'\\b','i').test(t));
       if(matched){
         heatCircles[i].count++;
         if(heatCircles[i].news.length<5)heatCircles[i].news.push(item.title);
@@ -856,7 +825,7 @@ function updateDistrictHeatmap(){
     let popup=`<div style="min-width:200px"><b style="font-size:14px">${h.district.name}</b><br><span style="color:${color};font-weight:700">${h.count} mention${h.count!==1?'s':''}</span>`;
     if(h.news.length){
       popup+='<hr style="border-color:#333;margin:6px 0">';
-      h.news.forEach(n=>popup+=`<div style="font-size:11px;padding:3px 0;border-bottom:1px solid #222">${n}</div>`);
+      h.news.forEach(n=>popup+=`<div style="font-size:11px;padding:3px 0;border-bottom:1px solid #222">${escapeHtml(n)}</div>`);
     }
     popup+='</div>';
     h.circle.setPopupContent(popup);

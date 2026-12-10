@@ -1,0 +1,35 @@
+name: Refresh Telangana headlines
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/telangana-news.yml'
+      - 'scripts/refresh-telangana-news.py'
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: telangana-headlines
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/refresh-telangana-news.py
+      - name: Publish headlines
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telangana-news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh Telangana headlines"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
