@@ -29,13 +29,14 @@ function writeJSON(fp, data) {
   fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf-8');
 }
 
+function clean(html) {
+  return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
+}
+
 async function main() {
   log('📰 GitHub Actions: Generating Daily Digest...');
 
-  if (!API_KEY) {
-    console.error('❌ OPENROUTER_API_KEY not set!');
-    process.exit(1);
-  }
+
 
   const summaries = readJSON(SUMMARIES_FILE);
   if (!summaries.length) {
@@ -99,7 +100,11 @@ Produce in clean HTML (<h3>, <p>, <ul>, <li>, <strong> tags only):
 
 Keep tone authoritative, concise, governance-focused.`;
 
+  let digest;
+  try {
+  if (!API_KEY) throw Error("Missing key");
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    signal: AbortSignal.timeout(90000),
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -108,7 +113,7 @@ Keep tone authoritative, concise, governance-focused.`;
       'X-Title': 'TelanganaMonitor Daily Digest'
     },
     body: JSON.stringify({
-      model: 'google/gemini-2.5-flash',
+      model: process.env.OPENROUTER_MODEL || 'openrouter/free',
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.5,
       max_tokens: 3000
@@ -118,11 +123,19 @@ Keep tone authoritative, concise, governance-focused.`;
   const data = await response.json();
   if (data.error) throw new Error(data.error.message);
 
-  const digest = data.choices?.[0]?.message?.content;
+  digest = data.choices?.[0]?.message?.content;
   if (!digest) throw new Error('Empty response');
 
+  digest = clean(digest);
+  } catch(e) {
+    log('AI unavailable, consolidating snapshots');
+    const titles=[...new Set(daySummaries.flatMap(s=>s.dataSnapshot?.topHeadlines||[]))];
+    digest='<h3>Daily snapshot roundup · AI unavailable</h3>'+(titles.length?
+      '<ul>'+titles.map(t=>'<li>'+String(t).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</li>').join('')+'</ul>':
+      clean(daySummaries.at(-1).executiveSummary));
+  }
   // Save digest
-  let digests = readJSON(DIGESTS_FILE);
+  let digests = readJSON(DIGESTS_FILE).filter(d=>d.date!==yesterdayStr);
   digests.push({
     date: yesterdayStr,
     generatedAt: now.toISOString(),
