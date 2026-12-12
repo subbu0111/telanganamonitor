@@ -185,6 +185,7 @@ Produce the following sections in clean HTML (use <h3>, <p>, <ul>, <li> tags onl
 Keep the tone formal, concise, and actionable. This is for decision-makers, not the public. DO NOT invent or assume any events not present in the headlines.`;
 
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    signal: AbortSignal.timeout(90000),
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -193,7 +194,7 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
       'X-Title': 'TelanganaMonitor'
     },
     body: JSON.stringify({
-      model: 'google/gemini-2.5-flash',
+      model: process.env.OPENROUTER_MODEL || 'openrouter/free',
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.3,
       max_tokens: 2048
@@ -213,13 +214,14 @@ function extractExecutiveSummary(html) {
 
 // ── Main ───────────────────────────────────────
 
+function clean(html) {
+  return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
+}
+
 async function main() {
   log('🔄 GitHub Actions: Starting AI analysis...');
 
-  if (!API_KEY) {
-    console.error('❌ OPENROUTER_API_KEY not set! Add it as a GitHub Secret.');
-    process.exit(1);
-  }
+
 
   const [weather, aqi, news, gold] = await Promise.all([
     fetchWeather(), fetchAQI(), fetchNews(), fetchGold()
@@ -227,13 +229,29 @@ async function main() {
 
   log(`📊 Data: Weather ${weather ? '✅' : '❌'}, AQI ${aqi ? '✅' : '❌'}, News ${news.length}, Gold ${gold ? '✅' : '❌'}`);
 
-  const fullAnalysis = await runAIAnalysis(weather, aqi, news, gold);
-  if (!fullAnalysis) { log('❌ AI returned no data'); process.exit(1); }
-
-  const execSummary = extractExecutiveSummary(fullAnalysis);
+  const cached = readJSON(path.join(DATA_DIR,'telangana-news.json'));
+  if (cached.articles?.length && Date.now()-Date.parse(cached.updatedAt)<86400000) {
+    const seen = new Set(news.map(n=>n.title));
+    for (const item of cached.articles) {
+      if (news.length>=20) break;
+      if (!seen.has(item.title)) {news.push(item); seen.add(item.title);}
+    }
+  }
+  let fullAnalysis;
+  try {
+    if (API_KEY && news.length) fullAnalysis = clean(await runAIAnalysis(weather, aqi, news, gold));
+  } catch(e) { log('AI unavailable, using headline snapshot'); }
+  const fallback = !fullAnalysis?.trim();
+  if (fallback) {
+    if (!news.length && !weather && !aqi && !gold) throw Error('No current data');
+    const rows = news.slice(0,10).map(n=>'<li>'+String(n.title).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</li>');
+    fullAnalysis='<h3>Headline snapshot · AI unavailable</h3>'+(rows.length?'<ul>'+rows.join('')+'</ul>':'<p>Only sensor or market data available.</p>');
+  }
+  const execSummary = fallback ? fullAnalysis : extractExecutiveSummary(fullAnalysis);
   const now = new Date();
 
   const entry = {
+    fallback,
     timestamp: now.toISOString(),
     timestampIST: now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
     executiveSummary: execSummary,
