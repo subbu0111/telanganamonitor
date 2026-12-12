@@ -76,6 +76,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg)
 .section-head{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);z-index:2}
 .section-head h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .map-container{height:420px;position:relative}
+html:not([data-theme="light"]) #stateMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85)}
 #stateMap{height:100%;width:100%;background:var(--bg)}
 .map-toggles{display:flex;gap:6px}
 .map-toggle{padding:5px 14px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2);transition:.2s}
@@ -377,7 +378,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg)
     <div class="daily-header">
       <div>
         <h2>📊 Daily Intelligence Report</h2>
-        <div style="font-size:12px;color:var(--text3);margin-top:4px">Automated 2-hourly Executive Summaries & 7 AM Daily Digest</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:4px">Snapshots and daily digests · India Standard Time</div>
       </div>
       <div class="daily-controls">
         <div id="scheduler-status" class="scheduler-badge offline">⏳ Checking...</div>
@@ -416,10 +417,9 @@ setInterval(tickClock,1000);tickClock();
 
 // === THEME TOGGLE ===
 let mapTileLayer=null;
-const TILES={
-  dark:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  light:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-};
+const osm='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILES={dark:osm,light:osm};
+const tileOptions={maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'};
 function toggleTheme(){
   const html=document.documentElement;
   const isLight=html.getAttribute('data-theme')==='light';
@@ -435,7 +435,7 @@ function toggleTheme(){
   // Swap map tiles if map exists
   if(map&&mapTileLayer){
     map.removeLayer(mapTileLayer);
-    mapTileLayer=L.tileLayer(isLight?TILES.dark:TILES.light,{maxZoom:18}).addTo(map);
+    mapTileLayer=L.tileLayer(isLight?TILES.dark:TILES.light,tileOptions).addTo(map);
   }
 }
 // Load saved theme on init
@@ -779,9 +779,9 @@ const DISTRICTS=[
 ];
 
 function initMap(){
-  map=L.map('stateMap',{zoomControl:false,attributionControl:false}).setView([17.8,79.0],7);
+  map=L.map('stateMap',{zoomControl:false,attributionControl:true}).setView([17.8,79.0],7);
   const currentTheme=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
-  mapTileLayer=L.tileLayer(TILES[currentTheme],{maxZoom:18}).addTo(map);
+  mapTileLayer=L.tileLayer(TILES[currentTheme],tileOptions).addTo(map);
   L.control.zoom({position:'topright'}).addTo(map);
   
   // Add district circles (initially grey)
@@ -1382,7 +1382,7 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
           'X-Title':'TelanganaMonitor'
         },
         body:JSON.stringify({
-          model:'google/gemini-2.0-flash-lite-001',
+          model:'openrouter/free',
           messages:[{role:'user',content:prompt}],
           temperature:0.7,
           max_tokens:2048
@@ -1449,12 +1449,26 @@ async function fetchDataFile(filename){
 async function loadAllData(forceRefresh){
   const now=Date.now();
   if(!forceRefresh && _summariesCache && _digestsCache && (now-_cacheTime)<60000) return;
-  const [s,d]=await Promise.all([
+  const [s,d,feed]=await Promise.all([
     fetchDataFile('executive_summaries.json'),
-    fetchDataFile('daily_digests.json')
+    fetchDataFile('daily_digests.json'),fetchDataFile('telangana-news.json')
   ]);
   _summariesCache=s||[];
   _digestsCache=d||[];
+  const articles=feed?.articles||[];
+  if(articles.length && Date.parse(feed.updatedAt)>Date.parse(_summariesCache.at(-1)?.timestamp||'1970-01-01')+3*3600000){
+    const rows=articles.slice(0,15).map(a=>{
+      const link=document.createElement('a');
+      link.textContent=a.title+' — '+a.source;
+      if(/^https:\/\//i.test(a.link)) link.href=a.link;
+      link.target='_blank'; link.rel='noopener noreferrer'; link.style.color='var(--blue)';
+      return '<li>'+link.outerHTML+'</li>';
+    });
+    _summariesCache.push({timestamp:feed.updatedAt,fallback:true,feed:true,
+      executiveSummary:'<ul>'+rows.slice(0,3).join('')+'</ul>',
+      fullAnalysis:'<h3>Latest headlines</h3><ul>'+rows.join('')+'</ul>',
+      dataSnapshot:{newsCount:articles.length}});
+  }
   _cacheTime=now;
 }
 
@@ -1474,8 +1488,9 @@ async function checkSchedulerStatus(){
     if(_summariesCache && _summariesCache.length){
       const latest=_summariesCache[_summariesCache.length-1];
       const lastTime=latest.timestampIST||new Date(latest.timestamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
-      badge.className='scheduler-badge online';
-      badge.innerHTML=`<span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite"></span> GitHub Actions Active · Last: ${lastTime} · ${_summariesCache.length} total`;
+      const stale=Date.now()-Date.parse(latest.timestamp)>86400000;
+      badge.className='scheduler-badge '+(stale?'offline':'online');
+      badge.textContent=(stale?'Outdated · ':'')+(latest.feed?'Headline feed':'Last snapshot')+' · '+lastTime+' IST';
     } else {
       badge.className='scheduler-badge offline';
       badge.innerHTML='⏳ No data yet — Waiting for first GitHub Actions run';
@@ -1488,11 +1503,7 @@ async function checkSchedulerStatus(){
 
 async function loadDailyReport(dateStr){
   const picker=document.getElementById('daily-date-picker');
-  if(!dateStr){
-    const y=new Date(); y.setDate(y.getDate()-1);
-    dateStr=y.toISOString().split('T')[0];
-  }
-  picker.value=dateStr;
+  dateStr=dateStr||picker.value;
 
   const digestContainer=document.getElementById('daily-digest-container');
   const timelineContainer=document.getElementById('daily-timeline');
@@ -1503,6 +1514,9 @@ async function loadDailyReport(dateStr){
   try{
     await loadAllData(true);
 
+    const day=t=>new Date(Date.parse(t)+19800000).toISOString().slice(0,10);
+    dateStr=dateStr||[day(_summariesCache.at(-1)?.timestamp||new Date()),_digestsCache.at(-1)?.date].filter(Boolean).sort().at(-1);
+    picker.value=dateStr;
     // Filter digests for selected date
     const matchDigests=(_digestsCache||[]).filter(d=>d.date===dateStr);
 
@@ -1518,6 +1532,9 @@ async function loadDailyReport(dateStr){
           <div class="digest-meta">Generated: ${d.generatedAtIST} · ${d.summaryCount} snapshots consolidated · Data: ${d.dataRange.firstSnapshot} → ${d.dataRange.lastSnapshot}</div>
           <div class="ai-section" style="background:transparent;border:none;padding:0">${d.digest}</div>
         </div>`;
+    } else if(matchSummaries.length){
+      const last=matchSummaries.at(-1);
+      digestContainer.innerHTML=`<div class="digest-card"><h2>Daily report · ${dateStr} IST</h2><p>Partial coverage · ${matchSummaries.length} snapshot(s) · ${last.fallback?"Headline summary":"Latest executive summary"}</p><div class="ai-section">${last.feed?last.fullAnalysis:last.executiveSummary}</div></div>`;
     } else {
       digestContainer.innerHTML=`
         <div class="no-data-card">
@@ -1582,7 +1599,7 @@ async function autoLoadLatestAnalysis(){
   const container=document.getElementById('ai-container');
   if(!container) return;
   try{
-    await loadAllData();
+    await loadAllData(true);
     if(_summariesCache && _summariesCache.length){
       const latest=_summariesCache[_summariesCache.length-1];
       const genTime=latest.timestampIST||new Date(latest.timestamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
@@ -1590,12 +1607,12 @@ async function autoLoadLatestAnalysis(){
       container.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
           <div>
-            <h2 style="font-size:18px;font-weight:700">🤖 AI Intelligence Briefing</h2>
+            <h2 style="font-size:18px;font-weight:700">${Date.now()-Date.parse(latest.timestamp)>86400000?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Auto-generated at ${genTime} via GitHub Actions · ${snap.newsCount||'--'} data points analyzed</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
             <div class="scheduler-badge online" style="font-size:10px">
-              <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span> Auto · ${_summariesCache.length} runs
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span> ${latest.fallback?"Headline mode":"AI snapshot"}
             </div>
             <button class="btn-primary" onclick="autoLoadLatestAnalysis()" style="font-size:11px;padding:6px 14px">🔄 Refresh</button>
           </div>
@@ -1609,7 +1626,7 @@ async function autoLoadLatestAnalysis(){
         </div>
         <div class="ai-section">${latest.fullAnalysis}</div>
         <div style="text-align:center;padding:12px;font-size:10px;color:var(--text3)">
-          ⚡ Auto-generated by GitHub Actions every 2 hours. No API key needed.
+          ${latest.fallback?"Showing source data while AI updates are unavailable.":"Generated by GitHub Actions."}
         </div>`;
     } else {
       container.innerHTML=`
