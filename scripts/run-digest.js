@@ -50,20 +50,26 @@ async function main() {
   const istNow = new Date(now.getTime() + istOffset);
   const yesterday = new Date(istNow);
   yesterday.setDate(yesterday.getDate() - 1);
-  const yesterdayStr = yesterday.toISOString().split('T')[0];
+  let reportDate = yesterday.toISOString().split('T')[0];
 
   // Filter yesterday's summaries
-  const daySummaries = summaries.filter(s => {
+  const forDate = () => summaries.filter(s => {
     const sDate = new Date(new Date(s.timestamp).getTime() + istOffset);
-    return sDate.toISOString().split('T')[0] === yesterdayStr;
+    return sDate.toISOString().split('T')[0] === reportDate;
   });
 
+  let daySummaries = forDate();
+  const partial = !daySummaries.length && process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+  if (partial) {
+    reportDate = istNow.toISOString().slice(0,10);
+    daySummaries = forDate();
+  }
   if (!daySummaries.length) {
-    log(`No summaries for ${yesterdayStr}. Skipping.`);
+    log(`No summaries for ${reportDate}. Skipping.`);
     process.exit(0);
   }
 
-  log(`Found ${daySummaries.length} summaries for ${yesterdayStr}`);
+  log(`Found ${daySummaries.length} summaries for ${reportDate}`);
 
   // Build prompt
   const summaryTexts = daySummaries.map((s, i) => {
@@ -73,7 +79,7 @@ async function main() {
   const firstSnap = daySummaries[0].dataSnapshot;
   const lastSnap = daySummaries[daySummaries.length - 1].dataSnapshot;
 
-  const prompt = `You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${yesterdayStr} (every 2 hours).
+  const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (every 2 hours).
 
 Produce a consolidated "DAILY INTELLIGENCE DIGEST" for the Chief Minister's morning briefing.
 
@@ -88,7 +94,7 @@ ${summaryTexts}
 
 Produce in clean HTML (<h3>, <p>, <ul>, <li>, <strong> tags only):
 
-1. <h3>🌅 Daily Overview — ${yesterdayStr}</h3> — 4-5 lines on overall state. Dominant themes? Escalations?
+1. <h3>🌅 Daily Overview — ${reportDate}</h3> — 4-5 lines on overall state. Dominant themes? Escalations?
 
 2. <h3>📊 Key Developments</h3> — Top 5-7 significant events with context.
 
@@ -135,12 +141,15 @@ Keep tone authoritative, concise, governance-focused.`;
       clean(daySummaries.at(-1).executiveSummary));
   }
   // Save digest
-  let digests = readJSON(DIGESTS_FILE).filter(d=>d.date!==yesterdayStr);
+  const existing = readJSON(DIGESTS_FILE);
+  if (partial && existing.some(d=>d.date===reportDate && !d.partial)) return;
+  let digests = existing.filter(d=>d.date!==reportDate);
   digests.push({
-    date: yesterdayStr,
+    partial,
+    date: reportDate,
     generatedAt: now.toISOString(),
     generatedAtIST: now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-    digest: digest,
+    digest: (partial ? '<p><strong>Partial day · '+reportDate+' IST · '+daySummaries.length+' snapshot(s)</strong></p>' : '') + digest,
     summaryCount: daySummaries.length,
     dataRange: {
       firstSnapshot: daySummaries[0].timestampIST,
@@ -153,7 +162,7 @@ Keep tone authoritative, concise, governance-focused.`;
   digests = digests.filter(d => new Date(d.date) >= cutoff);
 
   writeJSON(DIGESTS_FILE, digests);
-  log(`✅ Daily Digest for ${yesterdayStr} saved! (${daySummaries.length} summaries consolidated)`);
+  log(`✅ Daily Digest for ${reportDate} saved! (${daySummaries.length} summaries consolidated)`);
 }
 
 main().catch(e => { console.error('Fatal:', e); process.exit(1); });
