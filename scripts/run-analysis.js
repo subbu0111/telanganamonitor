@@ -197,13 +197,19 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
       model: process.env.OPENROUTER_MODEL || 'openrouter/free',
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.3,
-      max_tokens: 2048
+      max_tokens: 4096,
+      reasoning: {effort: "low", exclude: true}
     })
   });
 
   const data = await response.json();
   if (data.error) { log('Provider HTTP '+response.status); throw new Error('API error'); }
-  return data.choices?.[0]?.message?.content || null;
+  const choice = data.choices?.[0];
+  const content = choice?.message?.content;
+  if (typeof content==='string' && content.trim()) return content;
+  if (Array.isArray(content)) return content.filter(p=>p.type==='text').map(p=>p.text).join(' ');
+  log('No report text returned. Finish reason '+String(choice?.finish_reason).slice(0,30));
+  return '';
 }
 
 function extractExecutiveSummary(html) {
@@ -260,7 +266,7 @@ async function main() {
         fullAnalysis=result;
         break;
       }
-    } catch (error) { log('AI attempt '+attempt+' failed ('+error.name+')'); }
+    } catch (error) { log('AI attempt '+attempt+' failed ('+error.name+' '+(error.cause?.code||'')+')'); }
     if (attempt===1) await new Promise(resolve=>setTimeout(resolve,5000));
   }
   const fallback = !fullAnalysis?.trim();
