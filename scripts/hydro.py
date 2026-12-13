@@ -16,7 +16,7 @@ def parse(url, body):
     date = datetime.strptime(re.search(pattern+DATE, s, re.I)[1], "%d %b %Y").date()
     if date > TODAY:
         raise ValueError("future reading")
-    for name in (["Srisailam","Nagarjuna Sagar"] if url == AP else ["Himayat Sagar","Osman Sagar"]):
+    for name in (["Srisailam","Nagarjuna Sagar"] if url == AP else ["Himayat Sagar","Osman Sagar","Manjira","Singur"]):
         item = {"date":date.isoformat()}
         if url == AP:
             m = re.search(name+r"(?: R)?\s+([\d.]+)\s*/\s*([\d.]+)\s*TMC\s*([\d.]+)%", s, re.I)
@@ -49,13 +49,14 @@ def main():
             page = browser.new_page(timezone_id="Asia/Kolkata")
             try:
                 page.goto(url,wait_until="domcontentloaded",timeout=45000)
+                expected = 2 if url == AP else 4
                 for _ in range(12):
                     body = page.locator("body").inner_text(timeout=5000)
                     try:
                         rows = dict(parse(url,body))
                     except (TypeError,ValueError):
                         rows = {}
-                    if len(rows)==2:
+                    if len(rows)==expected:
                         break
                     page.wait_for_timeout(1500)
                 for name,row in rows.items():
@@ -63,7 +64,7 @@ def main():
                     if row["date"] >= data.get(name,{}).get("date",""):
                         data[name] = row
                         seen.add(name)
-                if len(rows)<2:
+                if len(rows)<expected:
                     print("::warning::Incomplete public table",url," ".join(body.split())[:800])
             except Exception as exc:
                 print("::warning::",url,str(exc)[:300])
