@@ -389,6 +389,7 @@ html:not([data-theme="light"]) #stateMap .leaflet-tile-pane{filter:invert(1) hue
     <div id="daily-digest-container"></div>
     <div style="margin-top:24px">
       <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">🕐 Executive Summary Timeline</h3>
+      <div id="slot-coverage" aria-live="polite" style="font-size:13px;margin-bottom:20px"></div>
       <div id="daily-timeline" class="timeline"></div>
     </div>
   </div>
@@ -1448,6 +1449,7 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
 // === DAILY REPORT FUNCTIONS (GitHub Actions powered) ===
 
 // Cache for JSON data to avoid re-fetching
+let archiveAvailable=false;
 let _summariesCache=null, _digestsCache=null, _cacheTime=0;
 
 async function fetchDataFile(filename){
@@ -1474,7 +1476,8 @@ async function loadAllData(forceRefresh){
     fetchDataFile('executive_summaries.json'),
     fetchDataFile('daily_digests.json'),fetchDataFile('telangana-news.json')
   ]);
-  _summariesCache=s||[];
+  archiveAvailable=Array.isArray(s);
+  _summariesCache=archiveAvailable?s:[];
   _digestsCache=d||[];
   const articles=feed?.articles||[];
   if(articles.length && Date.parse(feed.updatedAt)>Date.parse(_summariesCache.at(-1)?.timestamp||'1970-01-01')+3*3600000){
@@ -1522,7 +1525,33 @@ async function checkSchedulerStatus(){
   }
 }
 
+function coverageHTML(date, rows, now=Date.now()){
+  if(date<'2026-12-14') return '<p>Historical archive · '+rows.length+' snapshots · earlier schedule</p>';
+  const start=Date.parse(date+'T00:00:00+05:30');
+  let captured=0,ai=0,late=0;
+  const slots=Array.from({length:6},(_,i)=>{
+    const from=start+i*14400000;
+    const group=rows.filter(s=>!s.feed && Date.parse(s.timestamp)>=from && Date.parse(s.timestamp)<from+14400000);
+    const item=group.find(s=>!s.fallback)||group[0];
+    let status,color='var(--text3)';
+    if(item){
+      captured++;
+      if(!item.fallback) ai++;
+      status=item.fallback?'Fallback':item.recovered?'Recovered':'AI';
+      color=item.fallback?'var(--orange)':'var(--green)';
+    }else if(now<from) status='Upcoming';
+    else if(now<from+1200000) status='Pending';
+    else {late++;status=now<from+14400000?'Overdue':'Missed';color='var(--red)';}
+    return '<div style="background:var(--surface2);border-radius:8px;padding:9px"><b>'+String(i*4).padStart(2,'0')+':00</b><div style="margin-top:4px;color:'+color+'">'+status+'</div></div>';
+  });
+  return '<strong>Captured '+captured+'/6</strong> · '+ai+' AI · '+(captured-ai)+' fallback'+(late?' · '+late+' missing':'')+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0">'+slots.join('')+'</div><small>IST · Recovery check scheduled 17 minutes after each slot. GitHub may delay runs.</small>';
+}
+let reportRequest=0;
 async function loadDailyReport(dateStr){
+  const request=++reportRequest;
+  const coverage=document.getElementById('slot-coverage');
+  coverage.textContent='Checking snapshot coverage…';
   const picker=document.getElementById('daily-date-picker');
   dateStr=dateStr||picker.value;
 
@@ -1535,14 +1564,15 @@ async function loadDailyReport(dateStr){
   try{
     await loadAllData(true);
 
-    const day=t=>new Date(Date.parse(t)+19800000).toISOString().slice(0,10);
-    dateStr=dateStr||[day(_summariesCache.at(-1)?.timestamp||new Date()),_digestsCache.at(-1)?.date].filter(Boolean).sort().at(-1);
+    if(request!==reportRequest) return;
+    dateStr=dateStr||new Date(Date.now()+19800000).toISOString().slice(0,10);
     picker.value=dateStr;
     // Filter digests for selected date
     const matchDigests=(_digestsCache||[]).filter(d=>d.date===dateStr);
 
     // Filter summaries for selected date (by IST)
-    const matchSummaries=filterByDateIST(_summariesCache||[], dateStr);
+    const matchSummaries=filterByDateIST(_summariesCache||[], dateStr).filter(s=>!s.feed);
+    coverage.innerHTML=archiveAvailable?coverageHTML(dateStr,matchSummaries):'Snapshot archive unavailable. Coverage unknown.';
 
     // Render Daily Digest
     if(matchDigests.length){
@@ -1575,7 +1605,7 @@ async function loadDailyReport(dateStr){
           <div class="timeline-item" style="animation-delay:${i*0.08}s">
             <div class="timeline-dot"></div>
             <div class="timeline-card">
-              <div class="timeline-time">${time} IST — Snapshot #${i+1}</div>
+              <div class="timeline-time">${time} IST · Snapshot #${i+1} · ${s.fallback?'Source fallback':s.recovered?'AI recovered':'AI analysis'}</div>
               <div class="ai-section" style="background:transparent;border:none;padding:0;margin:0">${s.executiveSummary}</div>
               <div class="timeline-snapshot">
                 ${snap.temperature?`<span class="snapshot-pill">🌡 ${snap.temperature}</span>`:''}
@@ -1597,11 +1627,13 @@ async function loadDailyReport(dateStr){
         <div class="no-data-card">
           <div class="icon">🕐</div>
           <h3>No Snapshots for ${dateStr}</h3>
-          <p>Executive summaries are captured every 2 hours via GitHub Actions and committed to data/executive_summaries.json.</p>
+          <p>Executive summaries are captured every 4 hours via GitHub Actions and committed to data/executive_summaries.json.</p>
         </div>`;
     }
 
   }catch(e){
+    if(request!==reportRequest) return;
+    coverage.textContent='Coverage unavailable';
     console.error('Daily report error:',e);
     digestContainer.innerHTML=`
       <div class="no-data-card">
@@ -1656,7 +1688,7 @@ async function autoLoadLatestAnalysis(){
           <h3>AI Intelligence Analysis</h3>
           <div class="subtitle" style="margin:12px 0">No analysis data yet. Waiting for the first GitHub Actions run.</div>
           <div style="font-size:12px;color:var(--text3);margin-top:12px">
-            <p>The analysis runs automatically every 2 hours via GitHub Actions.</p>
+            <p>The analysis runs automatically every 4 hours via GitHub Actions.</p>
             <p style="margin-top:6px">Or expand the option below to generate one manually with your own API key.</p>
           </div>
         </div>`;
@@ -1675,7 +1707,7 @@ async function autoLoadLatestAnalysis(){
 document.addEventListener('click',function(e){
   if(e.target.classList.contains('intel-tab')&&e.target.textContent.includes('Daily Report')){
     checkSchedulerStatus();
-    loadDailyReport();
+    loadDailyReport(new Date(Date.now()+19800000).toISOString().slice(0,10));
   }
   if(e.target.classList.contains('intel-tab')&&e.target.textContent.includes('AI Analysis')){
     autoLoadLatestAnalysis();
@@ -1709,6 +1741,12 @@ setInterval(()=>{
   setTimeout(()=>{updateDistrictHeatmap();logTrends();},15000);
 },900000);
 setInterval(fetchReservoirs,300000);
+setInterval(()=>{
+  if(!document.hidden && document.getElementById('intel-daily')?.classList.contains('active')){
+    const picker=document.getElementById('daily-date-picker');
+    if(picker.value===new Date(Date.now()+19800000).toISOString().slice(0,10)) loadDailyReport(picker.value);
+  }
+},300000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden) fetchReservoirs();});
 </script>
 </body>
