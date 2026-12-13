@@ -185,7 +185,7 @@ Produce the following sections in clean HTML (use <h3>, <p>, <ul>, <li> tags onl
 Keep the tone formal, concise, and actionable. This is for decision-makers, not the public. DO NOT invent or assume any events not present in the headlines.`;
 
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    signal: AbortSignal.timeout(90000),
+    signal: AbortSignal.timeout(60000),
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -218,7 +218,22 @@ function clean(html) {
   return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
 }
 
+function windowKey(ms) {
+  const local = new Date(ms + 19800000);
+  return local.toISOString().slice(0,10)+'-'+Math.floor(local.getUTCHours()/4);
+}
+function fetch(url, options={}) {
+  return globalThis.fetch(url, {signal:AbortSignal.timeout(12000), ...options});
+}
 async function main() {
+  const slot = windowKey(Date.now());
+  let summaries = JSON.parse(fs.readFileSync(SUMMARIES_FILE,'utf8'));
+  if (!Array.isArray(summaries)) throw Error('Invalid snapshot archive');
+  const existing = summaries.find(s=>windowKey(Date.parse(s.timestamp))===slot);
+  if (existing && !existing.fallback) {
+    log('Already captured AI snapshot for '+slot+' IST. Skipping.');
+    return;
+  }
   log('🔄 GitHub Actions: Starting AI analysis...');
 
 
@@ -238,11 +253,20 @@ async function main() {
     }
   }
   let fullAnalysis;
-  try {
-    if (API_KEY && news.length) fullAnalysis = clean(await runAIAnalysis(weather, aqi, news, gold));
-  } catch(e) { log('AI unavailable, using headline snapshot'); }
+  for (let attempt=1; API_KEY && news.length && attempt<=2; attempt++) {
+    try {
+      const result = clean(await runAIAnalysis(weather,aqi,news,gold));
+      if (result.replace(/<[^>]+>/g,'').trim().length>=40) {
+        fullAnalysis=result;
+        break;
+      }
+    } catch { log('AI attempt '+attempt+' failed'); }
+    if (attempt===1) await new Promise(resolve=>setTimeout(resolve,5000));
+  }
   const fallback = !fullAnalysis?.trim();
   if (fallback) {
+    console.warn('::warning::AI unavailable. Keeping a source-only snapshot.');
+    if (existing) return;
     if (!news.length && !weather && !aqi && !gold) throw Error('No current data');
     const rows = news.slice(0,10).map(n=>'<li>'+String(n.title).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</li>');
     fullAnalysis='<h3>Headline snapshot · AI unavailable</h3>'+(rows.length?'<ul>'+rows.join('')+'</ul>':'<p>Only sensor or market data available.</p>');
@@ -250,7 +274,10 @@ async function main() {
   const execSummary = fallback ? fullAnalysis : extractExecutiveSummary(fullAnalysis);
   const now = new Date();
 
+  if (windowKey(now.getTime())!==slot) throw Error('Window changed. Recollecting.');
   const entry = {
+    slot,
+    recovered: !fallback && (Boolean(existing) || process.env.RECOVERY==='true'),
     fallback,
     timestamp: now.toISOString(),
     timestampIST: now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
@@ -269,7 +296,7 @@ async function main() {
     }
   };
 
-  let summaries = readJSON(SUMMARIES_FILE);
+  if (existing) summaries = summaries.filter(s=>s!==existing);
   summaries.push(entry);
 
   // Keep last 30 days
