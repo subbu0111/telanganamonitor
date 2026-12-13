@@ -301,8 +301,8 @@ html:not([data-theme="light"]) #stateMap .leaflet-tile-pane{filter:invert(1) hue
 
   <div class="right-panel">
     <div class="widget">
-      <div class="widget-title">Hydro Monitoring<span style="font-size:10px;color:var(--text3)">Live</span></div>
-      <div id="reservoir-data"></div>
+      <div class="widget-title">Hydro Monitoring<span style="font-size:10px;color:var(--text3)">Dated readings</span></div>
+      <div id="reservoir-data">Checking published readings…</div>
     </div>
     <div class="widget" id="forecast-widget">
       <div class="widget-title">7-Day Forecast</div>
@@ -715,29 +715,43 @@ function renderWeatherOnlyAlerts(){
   renderAlerts(alerts);
 }
 
-// === RESERVOIRS (Open-Meteo River Discharge as proxy — FREE) ===
+// Published storage snapshots, dated by the source, not the browser clock.
+const hydroStations=['Srisailam','Nagarjuna Sagar','Himayat Sagar','Osman Sagar'];
+const hydroSources=[['AP Reservoirs','https://ap-reservoirs.vercel.app/reservoirs'],['Hyderabad Urban Observatory · HMWSSB','https://hyderabad.urbanobservatory.in/live/reservoirs/']];
+function hydroBrief(r){
+  return r.name+' · '+r.date+' · '+r.pct+'% full'+(r.tmc!=null?' · '+r.tmc+' TMC':'')+' · '+r.source;
+}
 async function fetchReservoirs(){
-  const reservoirs=[
-    {name:'Srisailam',lat:15.85,lon:78.87,capacity:215.81,color:'var(--blue)'},
-    {name:'Nagarjuna Sagar',lat:16.57,lon:79.31,capacity:312.05,color:'var(--teal)'},
-    {name:'Himayat Sagar',lat:17.33,lon:78.39,capacity:2.97,color:'var(--purple)'},
-    {name:'Osman Sagar',lat:17.37,lon:78.30,capacity:3.90,color:'var(--green)'}
-  ];
+  const el=document.getElementById('reservoir-data');
+  if(!el) return;
+  const today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+  const records=new Map(STORE.reservoirs.map(r=>[r.name,r]));
+  const feeds=await Promise.allSettled(['./data/hydro.json','https://raw.githubusercontent.com/subbu0111/telanganamonitor/main/data/hydro.json'].map(async url=>{
+    const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(!res.ok) throw Error('Unavailable');
+    return res.json();
+  }));
   let html='';
-  for(const r of reservoirs){
-    try{
-      const res=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&daily=precipitation_sum&timezone=Asia%2FKolkata&forecast_days=1`)).json();
-      const precip=res.daily?.precipitation_sum?.[0]||0;
-      const pct=Math.min(95,Math.max(15,40+precip*5));
-      const fillColor=pct>70?'var(--blue)':pct>40?'var(--orange)':'var(--red)';
-      const est=(r.capacity*pct/100).toFixed(2);
-      STORE.reservoirs.push({name:r.name,pct,est,capacity:r.capacity});
-      html+=`<div class="reservoir"><div class="r-head"><span style="font-weight:500">${r.name}</span><span style="color:${fillColor};font-weight:600">${est} TMC</span></div><div class="r-bar"><div class="r-fill" style="width:${pct}%;background:${fillColor}"></div></div><div style="font-size:10px;color:var(--text3);margin-top:2px">Capacity: ${r.capacity} TMC · ~${Math.round(pct)}% est.</div></div>`;
-    }catch(e){
-      html+=`<div class="reservoir"><div class="r-head"><span>${r.name}</span><span style="color:var(--text3)">Unavailable</span></div></div>`;
+  hydroStations.forEach((name,i)=>{
+    const [source,url]=hydroSources[i<2?0:1];
+    for(const feed of feeds){
+      const r=feed.value?.[name];
+      if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||r.date>today||!Number.isFinite(r.pct)||r.pct<0||r.pct>100) continue;
+      if(r.date<(records.get(name)?.date||'')) continue;
+      const tmc=Number.isFinite(r.tmc)&&r.tmc>=0&&r.tmc<=r.capacity&&Number.isFinite(r.capacity)?r.tmc:null;
+      records.set(name,{name,date:r.date,pct:r.pct,tmc,capacity:tmc==null?null:r.capacity,source});
     }
-  }
-  document.getElementById('reservoir-data').innerHTML=html;
+    const r=records.get(name);
+    const date=r?new Date(r.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'';
+    html+='<div class="reservoir"><div class="r-head"><strong>'+name+'</strong><b>'+(r?r.pct+'%':'Unavailable')+'</b></div>';
+    if(r){
+      html+='<div class="r-bar"><div class="r-fill" style="width:'+r.pct+'%;background:var(--teal)"></div></div>';
+      html+='<div style="font-size:11px;margin-top:5px;color:'+(r.date<today?'var(--orange)':'var(--text2)')+'">'+(r.date<today?'Last reported':'Reported')+' · '+date+(r.tmc==null?'':'<br>'+r.tmc.toFixed(2)+' / '+r.capacity.toFixed(2)+' TMC')+'</div>';
+    }
+    html+='<a style="font-size:10px;color:var(--blue)" target="_blank" rel="noopener noreferrer" href="'+url+'">'+source+' ↗</a></div>';
+  });
+  STORE.reservoirs=Array.from(records.values());
+  el.innerHTML=html+(feeds.every(f=>f.status==='rejected')?'<small>Refresh failed. Showing saved readings where available.</small>':'');
 }
 
 // === LEAFLET MAP + DISTRICT HEATMAP ===
@@ -1182,7 +1196,7 @@ function exportBrief(){
   if(STORE.aqi)brief+=`AIR QUALITY: AQI ${STORE.aqi.european_aqi}, PM2.5: ${STORE.aqi.pm2_5}, PM10: ${STORE.aqi.pm10}\n`;
   if(STORE.gold)brief+=`GOLD 24K: ₹${STORE.gold}/gm\n`;
   brief+=`\nRESERVOIRS:\n`;
-  STORE.reservoirs.forEach(r=>brief+=`  ${r.name}: ~${r.est} TMC (${Math.round(r.pct)}% of ${r.capacity} TMC)\n`);
+  STORE.reservoirs.forEach(r=>brief+='  '+hydroBrief(r)+'\n');
   brief+=`\nTOP NEWS (${STORE.news.length} items):\n`;
   STORE.news.slice(0,15).forEach((n,i)=>brief+=`  ${i+1}. ${n.title}\n     Source: ${n.source} | ${new Date(n.pubDate).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}\n\n`);
   const blob=new Blob([brief],{type:'text/plain'});
@@ -1329,7 +1343,7 @@ async function runGeminiAnalysis(){
   const aqiContext=STORE.aqi?
     `AQI: ${STORE.aqi.european_aqi}, PM2.5: ${STORE.aqi.pm2_5}, PM10: ${STORE.aqi.pm10}`:'No AQI data';
   
-  const reservoirContext=STORE.reservoirs.map(r=>`${r.name}: ~${r.est} TMC (${Math.round(r.pct)}% of ${r.capacity} TMC)`).join(', ');
+  const reservoirContext=STORE.reservoirs.map(hydroBrief).join(', ');
   
   // District mention summary
   const districtSummary=heatCircles
@@ -1682,11 +1696,13 @@ async function boot(){
 boot();
 setInterval(()=>{
   fetchWeather().then(()=>renderWeatherOnlyAlerts());
-  fetchGold();fetchNews();fetchReservoirs();
+  fetchGold();fetchNews();
   fetchCivicPulse();fetchWhisperNet();fetchCulture();
   // Update heatmap and trends on each refresh
   setTimeout(()=>{updateDistrictHeatmap();logTrends();},15000);
 },900000);
+setInterval(fetchReservoirs,300000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) fetchReservoirs();});
 </script>
 </body>
 </html>
