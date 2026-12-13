@@ -716,10 +716,10 @@ function renderWeatherOnlyAlerts(){
 }
 
 // Published storage snapshots, dated by the source, not the browser clock.
-const hydroStations=['Srisailam','Nagarjuna Sagar','Himayat Sagar','Osman Sagar'];
+const hydroStations=['Manjira','Singur','Srisailam','Nagarjuna Sagar','Himayat Sagar','Osman Sagar'];
 const hydroSources=[['AP Reservoirs','https://ap-reservoirs.vercel.app/reservoirs'],['Hyderabad Urban Observatory · HMWSSB','https://hyderabad.urbanobservatory.in/live/reservoirs/']];
 function hydroBrief(r){
-  return r.name+' · '+r.date+' · '+r.pct+'% full'+(r.tmc!=null?' · '+r.tmc+' TMC':'')+' · '+r.source;
+  return (r.name==='Manjira'?'Manjeera (Manjira)':r.name)+' · '+r.date+' · '+r.pct+'% full'+(r.tmc!=null?' · '+r.tmc+' TMC':'')+' · '+r.source;
 }
 async function fetchReservoirs(){
   const el=document.getElementById('reservoir-data');
@@ -733,7 +733,9 @@ async function fetchReservoirs(){
   }));
   let html='';
   hydroStations.forEach((name,i)=>{
-    const [source,url]=hydroSources[i<2?0:1];
+    const [source,url]=hydroSources[['Srisailam','Nagarjuna Sagar'].includes(name)?0:1];
+    if(i===0||i===2) html+='<div style="margin:8px 0 12px;font-size:11px;font-weight:700;color:var(--blue)">'+(i===0?'Ramachandrapuram · Manjeera supply system':'Other reservoirs')+'</div>';
+    const label=name==='Manjira'?'Manjeera (Manjira)':name;
     for(const feed of feeds){
       const r=feed.value?.[name];
       if(!r||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||r.date>today||!Number.isFinite(r.pct)||r.pct<0||r.pct>100) continue;
@@ -743,7 +745,7 @@ async function fetchReservoirs(){
     }
     const r=records.get(name);
     const date=r?new Date(r.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'';
-    html+='<div class="reservoir"><div class="r-head"><strong>'+name+'</strong><b>'+(r?r.pct+'%':'Unavailable')+'</b></div>';
+    html+='<div class="reservoir"><div class="r-head"><strong>'+label+'</strong><b>'+(r?r.pct+'%':'Unavailable')+'</b></div>';
     if(r){
       html+='<div class="r-bar"><div class="r-fill" style="width:'+r.pct+'%;background:var(--teal)"></div></div>';
       html+='<div style="font-size:11px;margin-top:5px;color:'+(r.date<today?'var(--orange)':'var(--text2)')+'">'+(r.date<today?'Last reported':'Reported')+' · '+date+(r.tmc==null?'':'<br>'+r.tmc.toFixed(2)+' / '+r.capacity.toFixed(2)+' TMC')+'</div>';
@@ -873,7 +875,7 @@ function setMapView(type){
   else if(type==='reservoirs'){
     // Dim heatmap circles
     heatCircles.forEach(h=>h.circle.setStyle({opacity:0.15,fillOpacity:0.1}));
-    map.setView([16.5,78.8],8);
+
     // Add reservoir flags
     const reservoirs=[
       {name:'Srisailam Dam',lat:15.85,lon:78.87,icon:'🌊'},
@@ -881,14 +883,19 @@ function setMapView(type){
       {name:'Himayat Sagar',lat:17.33,lon:78.39,icon:'💧'},
       {name:'Osman Sagar',lat:17.37,lon:78.30,icon:'💧'},
       {name:'Sriramsagar',lat:18.97,lon:78.34,icon:'🌊'},
+      {name:'Manjeera (Manjira)',station:'Manjira',lat:17.6595,lon:78.0603,icon:'💧'},
       {name:'Singur Dam',lat:17.75,lon:77.93,icon:'💧'},
       {name:'Nizamsagar',lat:18.17,lon:78.27,icon:'💧'},
       {name:'Kaddam Dam',lat:19.07,lon:78.87,icon:'🌊'},
     ];
+    map.fitBounds(reservoirs.map(r=>[r.lat,r.lon]),{padding:[28,28]});
     reservoirs.forEach(r=>{
       const icon=L.divIcon({html:`<div style="font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.6)">${r.icon}</div>`,className:'',iconSize:[24,24],iconAnchor:[12,12]});
       const m=L.marker([r.lat,r.lon],{icon}).addTo(map)
-        .bindPopup(`<b>${r.icon} ${r.name}</b><br><span style="font-size:11px;color:#888">Major Reservoir</span>`);
+        .bindPopup(()=>{
+          const reading=STORE.reservoirs.find(x=>x.name===(r.station||r.name.replace(/ Dam$/,'')));
+          return `<b>${r.icon} ${r.name}</b><br>${reading?reading.pct+'% full · '+reading.date:'Storage unavailable'}`;
+        });
       reservoirMarkers.push(m);
     });
   }
