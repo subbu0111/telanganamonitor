@@ -59,7 +59,7 @@ async function main() {
   });
 
   let daySummaries = forDate();
-  const partial = !daySummaries.length && process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+  let partial = !daySummaries.length && process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
   if (partial) {
     reportDate = istNow.toISOString().slice(0,10);
     daySummaries = forDate();
@@ -69,6 +69,8 @@ async function main() {
     process.exit(0);
   }
 
+  const slots = new Set(daySummaries.map(s=>Math.floor(new Date(Date.parse(s.timestamp)+istOffset).getUTCHours()/4)));
+  partial = partial || slots.size < 6;
   log(`Found ${daySummaries.length} summaries for ${reportDate}`);
 
   // Build prompt
@@ -79,7 +81,7 @@ async function main() {
   const firstSnap = daySummaries[0].dataSnapshot;
   const lastSnap = daySummaries[daySummaries.length - 1].dataSnapshot;
 
-  const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (every 2 hours).
+  const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (target every 4 hours, actual timestamps below).
 
 Produce a consolidated "DAILY INTELLIGENCE DIGEST" for the Chief Minister's morning briefing.
 
