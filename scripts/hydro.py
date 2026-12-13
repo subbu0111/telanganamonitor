@@ -29,6 +29,11 @@ def parse(url, body):
         else:
             m = re.search(name+r"\s*was\s*[\d.]+%\s*,?\s*now\s*([\d.]+)%",s,re.I)
             if not m:
+                # Cards sort historical and current labels by height.
+                # Remove labelled references before selecting today's value.
+                cards = re.sub(r"(?:last yr|avg)\s*[\d.]+%", " ", s, flags=re.I)
+                m = re.search(r"([\d.]+)%\s*"+name+r"\s*[\d.]+\s*TMC when full",cards,re.I)
+            if not m:
                 continue
             pct = float(m[1])
         if 0 <= pct <= 100:
