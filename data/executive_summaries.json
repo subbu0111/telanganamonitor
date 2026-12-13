@@ -46,5 +46,29 @@
         "Telangana records 27,236 road accidents in 2025, ranks 7th nationally - The Times of India"
       ]
     }
+  },
+  {
+    "fallback": true,
+    "timestamp": "2026-12-13T11:51:49.888Z",
+    "timestampIST": "13/12/2026, 5:21:49 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today</li><li>Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday</li><li>Explainer: How did Telangana become second-largest rice producer? - Telangana Today</li><li>Revanth Reddy pushes officials to speed up urban works - Inshorts</li><li>Telangana CM A Revanth Reddy Eyes 2036 Olympics For Hyderabad - Rediff.com</li><li>Revanth Reddy Congratulates Sudarsan Pattnaik on Swiss Honour - Deccan Chronicle</li><li>Telangana records 27,236 road accidents, 7,687 deaths in 2025 - Hyderabad Mail</li><li>\"Your art carries India's culture to world\": Telangana CM congratulates Sudarsan Pattnaik on Swiss International Art and Culture Awards 2026 - ANI News</li><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>Nipah Confirmed Cases Reach 7 In Telangana, Haryana Scare Ruled Out: 7 Updates You Shouldn't Miss - NDTV</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today</li><li>Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday</li><li>Explainer: How did Telangana become second-largest rice producer? - Telangana Today</li><li>Revanth Reddy pushes officials to speed up urban works - Inshorts</li><li>Telangana CM A Revanth Reddy Eyes 2036 Olympics For Hyderabad - Rediff.com</li><li>Revanth Reddy Congratulates Sudarsan Pattnaik on Swiss Honour - Deccan Chronicle</li><li>Telangana records 27,236 road accidents, 7,687 deaths in 2025 - Hyderabad Mail</li><li>\"Your art carries India's culture to world\": Telangana CM congratulates Sudarsan Pattnaik on Swiss International Art and Culture Awards 2026 - ANI News</li><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>Nipah Confirmed Cases Reach 7 In Telangana, Haryana Scare Ruled Out: 7 Updates You Shouldn't Miss - NDTV</li></ul>",
+    "dataSnapshot": {
+      "temperature": "30.8°C",
+      "humidity": "25%",
+      "wind": "6.5 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 58,
+      "pm25": 19.8,
+      "goldPerGram": "₹8,914",
+      "newsCount": 23,
+      "topHeadlines": [
+        "Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today",
+        "Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday",
+        "Explainer: How did Telangana become second-largest rice producer? - Telangana Today",
+        "Revanth Reddy pushes officials to speed up urban works - Inshorts",
+        "Telangana CM A Revanth Reddy Eyes 2036 Olympics For Hyderabad - Rediff.com"
+      ]
+    }
   }
 ]
