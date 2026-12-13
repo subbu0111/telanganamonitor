@@ -70,5 +70,31 @@
         "Telangana CM A Revanth Reddy Eyes 2036 Olympics For Hyderabad - Rediff.com"
       ]
     }
+  },
+  {
+    "slot": "2026-12-14-0",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-13T18:49:24.842Z",
+    "timestampIST": "14/12/2026, 12:19:24 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>CM Revanth Reddy to Attend Davos WEF From Jan 18, Pitch Hyderabad &amp;amp; Upcoming Global Economic Forum - Deccan Chronicle</li><li>Telangana Athletes Shine at Khelo India - Deccan Chronicle</li><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>No new Nipah cases detected in Telangana - Telangana Today</li><li>MBT urges Revanth to fill key vacancies in two GHMC circles - Telangana Today</li><li>CMC to set up new C&amp;amp;D waste unit in Serilingampally - Telangana Today</li><li>Telangana to firmly oppose Almatti height increase: Uttam - Telangana Today</li><li>Mallepally Lift Accident: Six Women Injured as Lift Falls in Hyderabad - INDToday</li><li>Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today</li><li>Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>CM Revanth Reddy to Attend Davos WEF From Jan 18, Pitch Hyderabad &amp;amp; Upcoming Global Economic Forum - Deccan Chronicle</li><li>Telangana Athletes Shine at Khelo India - Deccan Chronicle</li><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>No new Nipah cases detected in Telangana - Telangana Today</li><li>MBT urges Revanth to fill key vacancies in two GHMC circles - Telangana Today</li><li>CMC to set up new C&amp;amp;D waste unit in Serilingampally - Telangana Today</li><li>Telangana to firmly oppose Almatti height increase: Uttam - Telangana Today</li><li>Mallepally Lift Accident: Six Women Injured as Lift Falls in Hyderabad - INDToday</li><li>Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today</li><li>Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday</li></ul>",
+    "dataSnapshot": {
+      "temperature": "23.1°C",
+      "humidity": "63%",
+      "wind": "5 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 56,
+      "pm25": 42.6,
+      "goldPerGram": "₹8,914",
+      "newsCount": 29,
+      "topHeadlines": [
+        "CM Revanth Reddy to Attend Davos WEF From Jan 18, Pitch Hyderabad &amp; Upcoming Global Economic Forum - Deccan Chronicle",
+        "Telangana Athletes Shine at Khelo India - Deccan Chronicle",
+        "Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld",
+        "No new Nipah cases detected in Telangana - Telangana Today",
+        "MBT urges Revanth to fill key vacancies in two GHMC circles - Telangana Today"
+      ]
+    }
   }
 ]
