@@ -1,22 +1,31 @@
-name: '🔄 AI Analysis (Every 2 Hours)'
+name: '🔄 AI Analysis (Every 4 Hours)'
 
 on:
   schedule:
-    # Every two hours, away from the top of the hour.
-    - cron: '23 */2 * * *'
+    # IST 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 and recovery at +17 min.
+    - cron: '30 2,6,10,14,18,22 * * *'
+    - cron: '47 2,6,10,14,18,22 * * *'
+  push:
+    paths: ['.github/workflows/ai-analysis.yml', 'scripts/run-analysis.js']
   workflow_dispatch: # Allow manual trigger from GitHub UI
 
 permissions:
   contents: write
 
+concurrency:
+  group: executive-snapshots
+  cancel-in-progress: false
+
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
 
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v5
@@ -25,19 +34,28 @@ jobs:
 
       - name: 🔄 Run AI Analysis
         env:
+          RECOVERY: ${{ startsWith(github.event.schedule, '47 ') }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: node scripts/run-analysis.js
+        run: |
+          timeout 180 node scripts/run-analysis.js || {
+            echo "::warning::Analysis failed. Retrying from fresh source data."
+            sleep 10
+            RECOVERY=true timeout 180 node scripts/run-analysis.js
+          }
 
       - name: 📤 Commit & Push results
         run: |
           git config user.name "TelanganaMonitor Bot"
           git config user.email "bot@telanganamonitor.local"
-          git add data/
+          git add data/executive_summaries.json
           # Only commit if there are changes
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "🤖 Auto: Executive Summary $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && exit 0
+              sleep 5
+            done
+            exit 1
           fi
