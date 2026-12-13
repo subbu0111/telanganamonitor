@@ -1,0 +1,32 @@
+name: Reservoir readings
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    paths: ['scripts/hydro.py']
+permissions:
+  contents: write
+concurrency:
+  group: hydro
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read published reservoir tables
+        run: |
+          python3 -m pip install playwright
+          python3 scripts/hydro.py
+      - name: Publish changed observations
+        run: |
+          git config user.name "TelanganaMonitor Bot"
+          git config user.email "bot@telanganamonitor.local"
+          git add data/hydro.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update dated reservoir readings"
+            git pull --rebase origin main
+            git push
+          fi
