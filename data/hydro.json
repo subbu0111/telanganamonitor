@@ -1,0 +1,22 @@
+{
+  "Srisailam": {
+    "date": "2026-12-13",
+    "pct": 18.5,
+    "tmc": 40.03,
+    "capacity": 215.81
+  },
+  "Nagarjuna Sagar": {
+    "date": "2026-12-13",
+    "pct": 53.1,
+    "tmc": 165.62,
+    "capacity": 312.05
+  },
+  "Himayat Sagar": {
+    "date": "2026-12-09",
+    "pct": 77
+  },
+  "Osman Sagar": {
+    "date": "2026-12-09",
+    "pct": 52
+  }
+}
