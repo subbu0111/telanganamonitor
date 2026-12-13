@@ -145,7 +145,7 @@ async function fetchNews() {
 
 // ── AI Analysis ────────────────────────────────
 
-async function runAIAnalysis(weather, aqi, news, gold) {
+async function runAIAnalysis(weather, aqi, news, gold, attempt) {
   const wCtx = weather
     ? `Temperature: ${weather.temperature_2m}°C, Humidity: ${weather.relative_humidity_2m}%, Wind: ${weather.wind_speed_10m} km/h, Weather: ${WMO[weather.weather_code] || 'Unknown'}`
     : 'No weather data';
@@ -185,7 +185,7 @@ Produce the following sections in clean HTML (use <h3>, <p>, <ul>, <li> tags onl
 Keep the tone formal, concise, and actionable. This is for decision-makers, not the public. DO NOT invent or assume any events not present in the headlines.`;
 
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(attempt===1 ? 90000 : 45000),
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -202,7 +202,7 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
   });
 
   const data = await response.json();
-  if (data.error) throw new Error(data.error.message || 'API error');
+  if (data.error) { log('Provider HTTP '+response.status); throw new Error('API error'); }
   return data.choices?.[0]?.message?.content || null;
 }
 
@@ -255,12 +255,12 @@ async function main() {
   let fullAnalysis;
   for (let attempt=1; API_KEY && news.length && attempt<=2; attempt++) {
     try {
-      const result = clean(await runAIAnalysis(weather,aqi,news,gold));
+      const result = clean(await runAIAnalysis(weather,aqi,news,gold,attempt));
       if (result.replace(/<[^>]+>/g,'').trim().length>=40) {
         fullAnalysis=result;
         break;
       }
-    } catch { log('AI attempt '+attempt+' failed'); }
+    } catch (error) { log('AI attempt '+attempt+' failed ('+error.name+')'); }
     if (attempt===1) await new Promise(resolve=>setTimeout(resolve,5000));
   }
   const fallback = !fullAnalysis?.trim();
