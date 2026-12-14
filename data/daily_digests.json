@@ -10,5 +10,17 @@
       "firstSnapshot": "12/12/2026, 11:12:34 pm",
       "lastSnapshot": "12/12/2026, 11:12:34 pm"
     }
+  },
+  {
+    "partial": true,
+    "date": "2026-12-13",
+    "generatedAt": "2026-12-14T16:00:24.476Z",
+    "generatedAtIST": "14/12/2026, 9:30:24 pm",
+    "digest": "<p><strong>Partial day · 2026-12-13 IST · 2 snapshot(s)</strong></p><h3>Daily snapshot roundup · AI unavailable</h3><ul><li>Toyota launches new Hycross Flex Hybrid Electric vehicle in Hyderabad - Telangana Today</li><li>Expedite Uppal flyover work: Telangana CM Revanth - The Hindu</li><li>Expedite urban development projects in Telangana: Revanth - The Times of India</li><li>Telangana Neta Natter |No Round Figures, Just Plain Data for Revanth - Deccan Chronicle</li><li>Telangana records 27,236 road accidents in 2025, ranks 7th nationally - The Times of India</li><li>Telangana records 7,687 road accident deaths in 2025, averages 21 daily - Telangana Today</li><li>Telangana Plans Grand Godavari Pushkarams on Kumbh Mela Scale - INDToday</li><li>Explainer: How did Telangana become second-largest rice producer? - Telangana Today</li><li>Revanth Reddy pushes officials to speed up urban works - Inshorts</li><li>Telangana CM A Revanth Reddy Eyes 2036 Olympics For Hyderabad - Rediff.com</li></ul>",
+    "summaryCount": 2,
+    "dataRange": {
+      "firstSnapshot": "13/12/2026, 3:09:37 am",
+      "lastSnapshot": "13/12/2026, 5:21:49 pm"
+    }
   }
 ]
