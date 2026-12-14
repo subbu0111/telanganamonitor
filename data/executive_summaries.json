@@ -96,5 +96,31 @@
         "MBT urges Revanth to fill key vacancies in two GHMC circles - Telangana Today"
       ]
     }
+  },
+  {
+    "slot": "2026-12-14-3",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-14T10:05:27.889Z",
+    "timestampIST": "14/12/2026, 3:35:27 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>Harish Rao opposes proposed auction of government land in Miyapur - Telangana Today</li><li>Nipah Virus: 7 Cases Confirmed In Telangana, Haryana Sets Up Isolation Wards. 5 Latest Updates - NDTV</li><li>Editorial: India-EU FTA, a new chapter in ties - Telangana Today</li><li>Telangana CM directs officials to expedite life insurance registrations - The New Indian Express</li><li>Telangana to oppose Karnataka’s plan to raise Almatti dam height - The New Indian Express</li><li>Gold Rate Today, December 14: Check 18K, 22K, 24K Gold Prices In Mumbai, Delhi, Chennai, Bengaluru, Hyderabad, Kolkata And Other Cities - NDTV Profit</li><li>Colleges to stay shut today over pending fee reimbursement - The Times of India</li><li>Ensure eligible families enrol in Indiramma Bima scheme by Dec 18: Telangana chief minister tells officia - The Times of India</li><li>CM Revanth Reddy to Attend Davos WEF From Jan 18, Pitch Hyderabad GEF - Deccan Chronicle</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld</li><li>Harish Rao opposes proposed auction of government land in Miyapur - Telangana Today</li><li>Nipah Virus: 7 Cases Confirmed In Telangana, Haryana Sets Up Isolation Wards. 5 Latest Updates - NDTV</li><li>Editorial: India-EU FTA, a new chapter in ties - Telangana Today</li><li>Telangana CM directs officials to expedite life insurance registrations - The New Indian Express</li><li>Telangana to oppose Karnataka’s plan to raise Almatti dam height - The New Indian Express</li><li>Gold Rate Today, December 14: Check 18K, 22K, 24K Gold Prices In Mumbai, Delhi, Chennai, Bengaluru, Hyderabad, Kolkata And Other Cities - NDTV Profit</li><li>Colleges to stay shut today over pending fee reimbursement - The Times of India</li><li>Ensure eligible families enrol in Indiramma Bima scheme by Dec 18: Telangana chief minister tells officia - The Times of India</li><li>CM Revanth Reddy to Attend Davos WEF From Jan 18, Pitch Hyderabad GEF - Deccan Chronicle</li></ul>",
+    "dataSnapshot": {
+      "temperature": "31.3°C",
+      "humidity": "29%",
+      "wind": "4.5 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 74,
+      "pm25": 20.8,
+      "goldPerGram": "₹8,914",
+      "newsCount": 22,
+      "topHeadlines": [
+        "Telangana reports one new Nipah virus case; total tally reaches 7 - ET HealthWorld",
+        "Harish Rao opposes proposed auction of government land in Miyapur - Telangana Today",
+        "Nipah Virus: 7 Cases Confirmed In Telangana, Haryana Sets Up Isolation Wards. 5 Latest Updates - NDTV",
+        "Editorial: India-EU FTA, a new chapter in ties - Telangana Today",
+        "Telangana CM directs officials to expedite life insurance registrations - The New Indian Express"
+      ]
+    }
   }
 ]
