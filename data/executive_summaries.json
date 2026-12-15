@@ -122,5 +122,31 @@
         "Telangana CM directs officials to expedite life insurance registrations - The New Indian Express"
       ]
     }
+  },
+  {
+    "slot": "2026-12-15-3",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-15T07:50:30.467Z",
+    "timestampIST": "15/12/2026, 1:20:30 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana Police target speeding motorists - Telangana Today</li><li>Revanth Reddy Reaffirms Minority Welfare Commitment - INDToday</li><li>'PM Modi Has Run Out Of Options': Revanth Reddy Attacks BJP Over Delimitation - NDTV</li><li>Hyderabad: Two killed as Bolero trolley rams into motorcycle - The Siasat Daily</li><li>Telangana CM Revanth Reddy seeks half the water from proposed Godavari-Cauvery link - Telegraph India</li><li>Two youths killed in road accident near Hyderabad - Telangana Today</li><li>Minor fire breaks out at New Bhoiguda timber depot - Telangana Today</li><li>Petrol Diesel Prices Today, December 15: City-Wise Rates - HDFC Sky</li><li>CM Revanth links BRS leader KT Rama Rao’s associates to oocyte racket - The New Indian Express</li><li>Telangana Police book Prakash Raj on BJP leader's complaint; actor calls it false, asks Revanth Reddy if he will stay silent - Maktoob</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana Police target speeding motorists - Telangana Today</li><li>Revanth Reddy Reaffirms Minority Welfare Commitment - INDToday</li><li>'PM Modi Has Run Out Of Options': Revanth Reddy Attacks BJP Over Delimitation - NDTV</li><li>Hyderabad: Two killed as Bolero trolley rams into motorcycle - The Siasat Daily</li><li>Telangana CM Revanth Reddy seeks half the water from proposed Godavari-Cauvery link - Telegraph India</li><li>Two youths killed in road accident near Hyderabad - Telangana Today</li><li>Minor fire breaks out at New Bhoiguda timber depot - Telangana Today</li><li>Petrol Diesel Prices Today, December 15: City-Wise Rates - HDFC Sky</li><li>CM Revanth links BRS leader KT Rama Rao’s associates to oocyte racket - The New Indian Express</li><li>Telangana Police book Prakash Raj on BJP leader's complaint; actor calls it false, asks Revanth Reddy if he will stay silent - Maktoob</li></ul>",
+    "dataSnapshot": {
+      "temperature": "28.7°C",
+      "humidity": "46%",
+      "wind": "6.4 km/h",
+      "weatherDesc": "Mainly Clear",
+      "aqi": 72,
+      "pm25": 34,
+      "goldPerGram": "₹8,892",
+      "newsCount": 29,
+      "topHeadlines": [
+        "Telangana Police target speeding motorists - Telangana Today",
+        "Revanth Reddy Reaffirms Minority Welfare Commitment - INDToday",
+        "'PM Modi Has Run Out Of Options': Revanth Reddy Attacks BJP Over Delimitation - NDTV",
+        "Hyderabad: Two killed as Bolero trolley rams into motorcycle - The Siasat Daily",
+        "Telangana CM Revanth Reddy seeks half the water from proposed Godavari-Cauvery link - Telegraph India"
+      ]
+    }
   }
 ]
