@@ -22,5 +22,17 @@
       "firstSnapshot": "13/12/2026, 3:09:37 am",
       "lastSnapshot": "13/12/2026, 5:21:49 pm"
     }
+  },
+  {
+    "partial": true,
+    "date": "2026-12-15",
+    "generatedAt": "2026-12-15T20:39:41.993Z",
+    "generatedAtIST": "16/12/2026, 2:09:41 am",
+    "digest": "<p><strong>Partial day · 2026-12-15 IST · 1 snapshot(s)</strong></p><h3>Daily snapshot roundup · AI unavailable</h3><ul><li>Over-speeding claims 273 Hyderabad road deaths - Telangana Today</li><li>Telangana Police target speeding motorists - Telangana Today</li><li>Revanth Reddy Reaffirms Minority Welfare Commitment - INDToday</li><li>'PM Modi Has Run Out Of Options': Revanth Reddy Attacks BJP Over Delimitation - NDTV</li><li>Telangana CM Revanth Reddy seeks half the water from proposed Godavari-Cauvery link - Telegraph India</li></ul>",
+    "summaryCount": 1,
+    "dataRange": {
+      "firstSnapshot": "15/12/2026, 1:28:41 pm",
+      "lastSnapshot": "15/12/2026, 1:28:41 pm"
+    }
   }
 ]
