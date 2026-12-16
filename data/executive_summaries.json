@@ -174,5 +174,32 @@
         "KTR rejects CM charge, hits back with legal notice - The New Indian Express"
       ]
     }
+  },
+  {
+    "slot": "2026-12-16-3",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-16T08:47:17.133Z",
+    "timestampIST": "16/12/2026, 2:17:17 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Gold rate today (December 16, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times</li><li>Telangana govt takes over Hyderabad metro rail from L&amp;amp;T, names Ajith Reddy as MD - The Pioneer</li><li>Revanth To Take Up BCs Demand For Special Caste Column In Census Enumeration - Deccan Chronicle</li><li>Telangana CM to take up BCs demand for special column in caste enumeration during Census - ET Government</li><li>BRS MLA accuses Congress government of targeting party leaders - Telangana Today</li><li>Telangana Cabinet Expansion Likely By December-End; Revanth Reddy Holds Talks With Congress Leadership - ETV Bharat</li><li>Telangana cabinet expansion likely by month-end - Hyderabad Mail</li><li>Telangana CM Reddy to raise OBC census demand with Rahul Gandhi - The News Mill</li><li>Telangana CM invites President Murmu to Khelo India closing - The News Mill</li><li>Congress betrayed Telangana youth with false job promise, says BJP's Ramchander - The New Indian Express</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Gold rate today (December 16, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times</li><li>Telangana govt takes over Hyderabad metro rail from L&amp;amp;T, names Ajith Reddy as MD - The Pioneer</li><li>Revanth To Take Up BCs Demand For Special Caste Column In Census Enumeration - Deccan Chronicle</li><li>Telangana CM to take up BCs demand for special column in caste enumeration during Census - ET Government</li><li>BRS MLA accuses Congress government of targeting party leaders - Telangana Today</li><li>Telangana Cabinet Expansion Likely By December-End; Revanth Reddy Holds Talks With Congress Leadership - ETV Bharat</li><li>Telangana cabinet expansion likely by month-end - Hyderabad Mail</li><li>Telangana CM Reddy to raise OBC census demand with Rahul Gandhi - The News Mill</li><li>Telangana CM invites President Murmu to Khelo India closing - The News Mill</li><li>Congress betrayed Telangana youth with false job promise, says BJP's Ramchander - The New Indian Express</li></ul>",
+    "dataSnapshot": {
+      "temperature": "28.9°C",
+      "humidity": "38%",
+      "wind": "4.8 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 74,
+      "pm25": 43.4,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 39,
+      "topHeadlines": [
+        "Gold rate today (December 16, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times",
+        "Telangana govt takes over Hyderabad metro rail from L&amp;T, names Ajith Reddy as MD - The Pioneer",
+        "Revanth To Take Up BCs Demand For Special Caste Column In Census Enumeration - Deccan Chronicle",
+        "Telangana CM to take up BCs demand for special column in caste enumeration during Census - ET Government",
+        "BRS MLA accuses Congress government of targeting party leaders - Telangana Today"
+      ]
+    }
   }
 ]
