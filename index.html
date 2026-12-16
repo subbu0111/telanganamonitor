@@ -271,7 +271,7 @@ html:not([data-theme="light"]) #stateMap .leaflet-tile-pane{filter:invert(1) hue
   <div class="stat-card"><div class="label">Gold 24K</div><div class="value" id="s-gold">₹--</div></div>
   <div class="stat-card"><div class="label">Active Alerts</div><div class="value" id="s-alerts">--</div></div>
   <div class="stat-card"><div class="label">News Synced</div><div class="value" id="s-news">--</div></div>
-  <div class="stat-card"><div class="label">Last Sync</div><div class="value" id="s-sync" style="font-size:14px">--:--</div></div>
+  <div class="stat-card"><div class="label">Headlines updated (IST)</div><div class="value" id="s-sync" style="font-size:14px">--:--</div></div>
 </div>
 
 <!-- DASHBOARD VIEW -->
@@ -1508,7 +1508,7 @@ async function checkSchedulerStatus(){
     if(_summariesCache && _summariesCache.length){
       const latest=_summariesCache[_summariesCache.length-1];
       const lastTime=latest.timestampIST||new Date(latest.timestamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
-      const stale=Date.now()-Date.parse(latest.timestamp)>15600000;
+      const stale=snapshotStale(latest.timestamp);
       badge.className='scheduler-badge '+(stale?'offline':'online');
       badge.textContent=(stale?'Outdated · ':'')+(latest.feed?'Headline feed':'Last snapshot')+' · '+lastTime+' IST';
     } else {
@@ -1521,13 +1521,34 @@ async function checkSchedulerStatus(){
   }
 }
 
+function snapshotHours(date){
+  if(date<'2026-12-16')return [0,4,8,12,16,20];
+  if(date==='2026-12-16')return [0,4,8,12,18,22];
+  return [6,10,14,18,22];
+}
+function snapshotStale(timestamp,now=Date.now()){
+  const received=Date.parse(timestamp);
+  if(!Number.isFinite(received))return true;
+  const base=new Date(now+19800000).toISOString().slice(0,10);
+  const previous=new Date(now+19800000-86400000).toISOString().slice(0,10);
+  let expected=0;
+  for(const date of [previous,base]){
+    const start=Date.parse(date+'T00:00:00+05:30');
+    for(const hour of snapshotHours(date)){
+      const candidate=start+hour*3600000;
+      if(now>=candidate+1200000)expected=Math.max(expected,candidate);
+    }
+  }
+  return received<expected;
+}
 function coverageHTML(date, rows, now=Date.now()){
   if(date<'2026-12-14') return '<p>Historical archive · '+rows.length+' snapshots · earlier schedule</p>';
   const start=Date.parse(date+'T00:00:00+05:30');
   let captured=0,ai=0,late=0;
-  const slots=Array.from({length:6},(_,i)=>{
-    const from=start+i*14400000;
-    const group=rows.filter(s=>!s.feed && Date.parse(s.timestamp)>=from && Date.parse(s.timestamp)<from+14400000);
+  const hours=snapshotHours(date);
+  const slots=hours.map((hour,i)=>{
+    const from=start+hour*3600000, until=start+(hours[i+1]??24)*3600000;
+    const group=rows.filter(s=>!s.feed && Date.parse(s.timestamp)>=from && Date.parse(s.timestamp)<until);
     const item=group.find(s=>!s.fallback)||group[0];
     let status,color='var(--text3)';
     if(item){
@@ -1538,11 +1559,11 @@ function coverageHTML(date, rows, now=Date.now()){
       color=(item.fallback||delayed)?'var(--orange)':'var(--green)';
     }else if(now<from) status='Upcoming';
     else if(now<from+1200000) status='Pending';
-    else {late++;status=now<from+14400000?'Overdue':'Missed';color='var(--red)';}
-    return '<div style="background:var(--surface2);border-radius:8px;padding:9px"><b>'+String(i*4).padStart(2,'0')+':00</b><div style="margin-top:4px;color:'+color+'">'+status+'</div></div>';
+    else {late++;status=now<until?'Overdue':'Missed';color='var(--red)';}
+    return '<div style="background:var(--surface2);border-radius:8px;padding:9px"><b>'+String(hour).padStart(2,'0')+':00</b><div style="margin-top:4px;color:'+color+'">'+status+'</div></div>';
   });
-  return '<strong>Captured '+captured+'/6</strong> · '+ai+' AI · '+(captured-ai)+' fallback'+(late?' · '+late+' missing':'')+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0">'+slots.join('')+'</div><small>IST · Checks are scheduled every four hours, with a recovery attempt after 17 minutes. GitHub may delay or skip either run. Missing intervals are not reconstructed.</small>';
+  return '<strong>Captured '+captured+'/'+hours.length+'</strong> · '+ai+' AI · '+(captured-ai)+' fallback'+(late?' · '+late+' missing':'')+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0">'+slots.join('')+'</div><small>IST · '+(date==='2026-12-16'?'Schedule change day. ':'')+'A recovery attempt is scheduled 17 minutes after each slot. GitHub may delay or skip either run. Missing intervals are not reconstructed.</small>';
 }
 let reportRequest=0;
 async function loadDailyReport(dateStr){
@@ -1657,7 +1678,7 @@ async function autoLoadLatestAnalysis(){
       container.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
           <div>
-            <h2 style="font-size:18px;font-weight:700">${Date.now()-Date.parse(latest.timestamp)>15600000?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
+            <h2 style="font-size:18px;font-weight:700">${snapshotStale(latest.timestamp)?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Auto-generated at ${genTime} via GitHub Actions · ${snap.newsCount||'--'} data points analyzed</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">

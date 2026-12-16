@@ -223,15 +223,16 @@ function clean(html) {
   return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
 }
 
-function windowKey(ms) {
-  const local = new Date(ms + 19800000);
-  return local.toISOString().slice(0,10)+'-'+Math.floor(local.getUTCHours()/4);
+const {slotFor}=require('./snapshot-schedule');
+function windowKey(ms){
+  return slotFor(ms)?.key || '';
 }
 function fetch(url, options={}) {
   return globalThis.fetch(url, {signal:AbortSignal.timeout(12000), ...options});
 }
 async function main() {
   const slot = windowKey(Date.now());
+  if(!slot){log('Outside today’s scheduled windows (IST). No snapshot recorded.');return;}
   let summaries = JSON.parse(fs.readFileSync(SUMMARIES_FILE,'utf8'));
   if (!Array.isArray(summaries)) throw Error('Invalid snapshot archive');
   const existing = summaries.find(s=>windowKey(Date.parse(s.timestamp))===slot);

@@ -37,6 +37,7 @@ function clean(html) {
   return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
 }
 
+const {slotHours,slotFor}=require('./snapshot-schedule');
 const SHIFT=19800000, DAY=86400000;
 const asText=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -50,14 +51,17 @@ function archivedGaps(summaries,history,now,before){
     if(!Number.isFinite(at)||at>now.getTime()||s.feed||!content)continue;
     const local=new Date(at+SHIFT),date=local.toISOString().slice(0,10);
     if(date<since||date>=before||saved.has(date))continue;
+    const entry=slotFor(at);
+    if(!entry)continue;
     if(!dates.has(date))dates.set(date,new Map());
-    const slots=dates.get(date), slot=Math.floor(local.getUTCHours()/4), prior=slots.get(slot);
+    const slots=dates.get(date), slot=entry.hour, prior=slots.get(slot);
     if(!prior||(prior.fallback&&!s.fallback)||(!!prior.fallback===!!s.fallback&&at<prior.at))slots.set(slot,{at,content,fallback:s.fallback});
   }
   return [...dates.keys()].sort().slice(0,2).map(date=>{
     const rows=[...dates.get(date).values()].sort((a,b)=>a.at-b.at), n=rows.length;
-    return {date,partial:n<6,generatedAt:now.toISOString(),generatedAtIST:stamp(now),
-      digest:'<h3>Recovered from archived snapshots</h3><p><strong>Coverage: '+n+'/6 IST slots'+(n<6?' · Partial day':'')+'</strong>. Missing intervals were not reconstructed.</p><ul>'+rows.map(r=>'<li><strong>'+safe(stamp(r.at))+' IST'+(r.fallback?' · Fallback':'')+'</strong> '+safe(r.content)+'</li>').join('')+'</ul>',
+    const expected=slotHours(date).length;
+    return {date,partial:n<expected,generatedAt:now.toISOString(),generatedAtIST:stamp(now),
+      digest:'<h3>Recovered from archived snapshots</h3><p><strong>Coverage: '+n+'/'+expected+' IST slots'+(n<expected?' · Partial day':'')+'</strong>. Missing intervals were not reconstructed.</p><ul>'+rows.map(r=>'<li><strong>'+safe(stamp(r.at))+' IST'+(r.fallback?' · Fallback':'')+'</strong> '+safe(r.content)+'</li>').join('')+'</ul>',
       summaryCount:n,dataRange:{firstSnapshot:stamp(rows[0].at),lastSnapshot:stamp(rows.at(-1).at)},source:'archive-catch-up'};
   });
 }
@@ -92,7 +96,7 @@ async function main() {
   // Filter yesterday's summaries
   const forDate = () => summaries.filter(s => {
     const t=Date.parse(s.timestamp);
-    if(!Number.isFinite(t)||s.feed||!asText(s.executiveSummary))return false;
+    if(!Number.isFinite(t)||!slotFor(t)||s.feed||!asText(s.executiveSummary))return false;
     const sDate = new Date(t+istOffset);
     return sDate.toISOString().split('T')[0] === reportDate;
   });
@@ -108,8 +112,9 @@ async function main() {
     process.exit(0);
   }
 
-  const slots = new Set(daySummaries.map(s=>Math.floor(new Date(Date.parse(s.timestamp)+istOffset).getUTCHours()/4)));
-  partial = partial || slots.size < 6;
+  const slots = new Set(daySummaries.map(s=>slotFor(Date.parse(s.timestamp))?.hour).filter(h=>h!==undefined));
+  const expectedSlots=slotHours(reportDate).length;
+  partial = partial || slots.size < expectedSlots;
   log(`Found ${daySummaries.length} summaries for ${reportDate}`);
 
   // Build prompt
@@ -120,7 +125,7 @@ async function main() {
   const firstSnap = daySummaries[0].dataSnapshot || {};
   const lastSnap = daySummaries[daySummaries.length - 1].dataSnapshot || {};
 
-  const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (target every 4 hours, actual timestamps below).
+  const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (scheduled IST windows: ${slotHours(reportDate).map(h=>String(h).padStart(2,'0')+':00').join(', ')}, actual timestamps below).
 
 Produce a consolidated "DAILY INTELLIGENCE DIGEST" for the Chief Minister's morning briefing.
 

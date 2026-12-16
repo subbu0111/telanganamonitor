@@ -2,11 +2,11 @@ name: '🔄 AI Analysis (Every 4 Hours)'
 
 on:
   schedule:
-    # IST 00:00, 04:00, 08:00, 12:00, 16:00, 20:00 and recovery at +17 min.
-    - cron: '30 2,6,10,14,18,22 * * *'
-    - cron: '47 2,6,10,14,18,22 * * *'
+    # IST 06:00, 10:00, 14:00, 18:00 and 22:00; recovery at +17 min.
+    - cron: '30 0,4,8,12,16 * * *'
+    - cron: '47 0,4,8,12,16 * * *'
   push:
-    paths: ['.github/workflows/ai-analysis.yml', 'scripts/run-analysis.js']
+    paths: ['.github/workflows/ai-analysis.yml', 'scripts/run-analysis.js', 'scripts/snapshot-schedule.js']
   workflow_dispatch: # Allow manual trigger from GitHub UI
 
 permissions:
