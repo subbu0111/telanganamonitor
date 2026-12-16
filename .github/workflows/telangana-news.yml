@@ -8,6 +8,12 @@ on:
   schedule:
     # IST 06:00, 10:00, 14:00, 18:00 and 22:00.
     - cron: '30 0,4,8,12,16 * * *'
+    # Retry headlines at +13m only when that slot has not generated an artifact.
+    - cron: '43 0 * * *'
+    - cron: '43 4 * * *'
+    - cron: '43 8 * * *'
+    - cron: '43 12 * * *'
+    - cron: '43 16 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,8 +27,40 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/refresh-telangana-news.py
+      - name: Check whether a retry is needed
+        id: retry
+        env:
+          TRIGGER_CRON: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PYCODE'
+          import datetime as dt, json, os, pathlib
+          def retry_needed(cron, now, updated_at):
+              fields = cron.split()
+              if not fields or fields[0] != '43':
+                  return True
+              if len(fields) != 5 or fields[1] not in ('0', '4', '8', '12', '16'):
+                  return False
+              planned = now.replace(hour=int(fields[1]), minute=30, second=0, microsecond=0)
+              elapsed = (now-planned).total_seconds()
+              if not 13*60 <= elapsed <= 40*60:
+                  return False
+              try:
+                  last = dt.datetime.fromisoformat(updated_at.replace('Z', '+00:00'))
+                  return not (planned <= last <= now)
+              except (AttributeError, TypeError, ValueError):
+                  return True
+          try:
+              updated = json.loads(pathlib.Path('data/telangana-news.json').read_text()).get('updatedAt')
+          except (OSError, ValueError, AttributeError):
+              updated = None
+          run = retry_needed(os.environ.get('TRIGGER_CRON',''), dt.datetime.now(dt.timezone.utc), updated)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('needed='+str(run).lower()+'\n')
+          PYCODE
+      - if: steps.retry.outputs.needed == 'true'
+        run: python3 scripts/refresh-telangana-news.py
       - name: Publish headlines
+        if: steps.retry.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

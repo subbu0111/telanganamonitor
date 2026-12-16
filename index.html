@@ -1446,7 +1446,7 @@ Keep the tone formal, concise, and actionable. This is for decision-makers, not 
 
 // Cache for JSON data to avoid re-fetching
 let archiveAvailable=false;
-let _summariesCache=null, _digestsCache=null, _cacheTime=0;
+let _summariesCache=null, _digestsCache=null, _headlineUpdatedAt=null, _cacheTime=0;
 
 async function fetchDataFile(filename){
   // Try relative path first (works on GitHub Pages + local server)
@@ -1476,6 +1476,7 @@ async function loadAllData(forceRefresh){
   _summariesCache=archiveAvailable?s:[];
   _digestsCache=d||[];
   const articles=feed?.articles||[];
+  _headlineUpdatedAt=articles.length?feed.updatedAt:null;
   if(articles.length && Date.parse(feed.updatedAt)>Date.parse(_summariesCache.at(-1)?.timestamp||'1970-01-01')+3*3600000){
     const rows=articles.slice(0,15).map(a=>{
       const link=document.createElement('a');
@@ -1495,8 +1496,10 @@ async function loadAllData(forceRefresh){
 function filterByDateIST(items, dateStr){
   const istOffset=5.5*60*60*1000;
   return items.filter(s=>{
-    const sDate=new Date(new Date(s.timestamp||s.date).getTime()+istOffset);
-    return sDate.toISOString().split('T')[0]===dateStr;
+    const intended=snapshotSlot(s);
+    if(intended) return intended.slice(0,10)===dateStr;
+    const t=Date.parse(s.timestamp||s.date);
+    return Number.isFinite(t)&&new Date(t+istOffset).toISOString().slice(0,10)===dateStr;
   });
 }
 
@@ -1505,19 +1508,15 @@ async function checkSchedulerStatus(){
   if(!badge) return;
   try{
     await loadAllData();
-    if(_summariesCache && _summariesCache.length){
-      const latest=_summariesCache[_summariesCache.length-1];
-      const lastTime=latest.timestampIST||new Date(latest.timestamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
-      const stale=snapshotStale(latest.timestamp);
-      badge.className='scheduler-badge '+(stale?'offline':'online');
-      badge.textContent=(stale?'Outdated · ':'')+(latest.feed?'Headline feed':'Last snapshot')+' · '+lastTime+' IST';
-    } else {
-      badge.className='scheduler-badge offline';
-      badge.innerHTML='⏳ No data yet — Waiting for first GitHub Actions run';
-    }
+    const now=Date.now();
+    const ai=(_summariesCache||[]).filter(x=>x.fallback===false&&!x.feed&&validSnapshotTime(x.timestamp,now)).sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
+    const headlineStatus=describeFeed('Headlines',_headlineUpdatedAt,now);
+    const aiStatus=describeFeed('AI analysis',ai?.timestamp,now,ai?snapshotSlot(ai):null);
+    badge.className='scheduler-badge '+(headlineStatus.healthy&&aiStatus.healthy?'online':'offline');
+    badge.textContent=headlineStatus.label+' | '+aiStatus.label;
   }catch(e){
     badge.className='scheduler-badge offline';
-    badge.innerHTML='⏳ No data yet — Push to GitHub to start';
+    badge.textContent='Unable to verify published data';
   }
 }
 
@@ -1526,9 +1525,28 @@ function snapshotHours(date){
   if(date==='2026-12-16')return [0,4,8,12,18,22];
   return [6,10,14,18,22];
 }
-function snapshotStale(timestamp,now=Date.now()){
-  const received=Date.parse(timestamp);
-  if(!Number.isFinite(received))return true;
+function validSnapshotTime(timestamp,now=Date.now()){
+  const t=Date.parse(timestamp);
+  return Number.isFinite(t)&&t<=now;
+}
+function snapshotSlot(s){
+  const t=Date.parse(s?.timestamp);
+  if(!Number.isFinite(t)||s.feed) return null;
+  const valid=typeof s.slot==='string'&&s.slot.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})$/);
+  if(valid && snapshotHours(valid[1]).includes(Number(valid[2])) && Date.parse(valid[1]+'T'+valid[2]+':00:00+05:30')<=t) return s.slot;
+  const local=new Date(t+19800000),date=local.toISOString().slice(0,10);
+  const hour=snapshotHours(date).findLast(h=>h<=local.getUTCHours());
+  return hour===undefined?null:date+'-'+String(hour).padStart(2,'0');
+}
+function describeFeed(name,timestamp,now,key=null){
+  if(!validSnapshotTime(timestamp,now))return {healthy:false,label:name+' unavailable'};
+  const healthy=!snapshotStale(timestamp,now,key);
+  const label=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(Date.parse(timestamp));
+  return {healthy,label:name+(healthy?' current':' stale')+' ('+label+' IST)'};
+}
+function snapshotStale(timestamp,now=Date.now(),key=null){
+  if(!validSnapshotTime(timestamp,now))return true;
+  const received=key?Date.parse(key.slice(0,10)+'T'+key.slice(-2)+':00:00+05:30'):Date.parse(timestamp);
   const base=new Date(now+19800000).toISOString().slice(0,10);
   const previous=new Date(now+19800000-86400000).toISOString().slice(0,10);
   let expected=0;
@@ -1548,7 +1566,8 @@ function coverageHTML(date, rows, now=Date.now()){
   const hours=snapshotHours(date);
   const slots=hours.map((hour,i)=>{
     const from=start+hour*3600000, until=start+(hours[i+1]??24)*3600000;
-    const group=rows.filter(s=>!s.feed && Date.parse(s.timestamp)>=from && Date.parse(s.timestamp)<until);
+    const key=date+'-'+String(hour).padStart(2,'0');
+    const group=rows.filter(s=>validSnapshotTime(s.timestamp,now)&&snapshotSlot(s)===key);
     const item=group.find(s=>!s.fallback)||group[0];
     let status,color='var(--text3)';
     if(item){
@@ -1678,12 +1697,12 @@ async function autoLoadLatestAnalysis(){
       container.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
           <div>
-            <h2 style="font-size:18px;font-weight:700">${snapshotStale(latest.timestamp)?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
+            <h2 style="font-size:18px;font-weight:700">${snapshotStale(latest.timestamp,Date.now(),snapshotSlot(latest))?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Auto-generated at ${genTime} via GitHub Actions · ${snap.newsCount||'--'} data points analyzed</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
-            <div class="scheduler-badge online" style="font-size:10px">
-              <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span> ${latest.fallback?"Headline mode":"AI snapshot"}
+            <div class="scheduler-badge ${!latest.fallback&&!snapshotStale(latest.timestamp,Date.now(),snapshotSlot(latest))?"online":"offline"}" style="font-size:10px">
+              ${latest.fallback?"Source only · AI unavailable":snapshotStale(latest.timestamp,Date.now(),snapshotSlot(latest))?"AI snapshot · stale":"AI snapshot"}
             </div>
             <button class="btn-primary" onclick="autoLoadLatestAnalysis()" style="font-size:11px;padding:6px 14px">🔄 Refresh</button>
           </div>
