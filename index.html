@@ -252,8 +252,7 @@ html:not([data-theme="light"]) #stateMap .leaflet-tile-pane{filter:invert(1) hue
     <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" title="Toggle Light/Dark Mode">🌙</button>
     <span id="live-clock">--:--:--</span>
     <span id="live-date"></span>
-    <div class="live-dot"></div>
-    <span>LIVE</span>
+    <span title="Each source has its own update time">Source timestamps</span>
   </div>
 </nav>
 
@@ -583,28 +582,25 @@ async function fetchRSS(query){
 
 // === GOLD PRICE (frankfurter.app for XAU → INR conversion — FREE) ===
 async function fetchGold(){
+  const badge=document.getElementById('s-gold');
   try{
-    // Try metals.live first
-    let perGram=null;
-    try{
-      const r=await(await fetch('https://api.metals.live/v1/spot')).json();
-      const goldOz=r.find(m=>m.gold)?.gold;
-      if(goldOz){perGram=Math.round((goldOz*85)/31.1035)}
-    }catch(ex){}
-    // Fallback: use frankfurter.app for USD/INR rate + approximate gold
-    if(!perGram){
-      try{
-        const fx=await(await fetch('https://api.frankfurter.app/latest?from=USD&to=INR')).json();
-        const inrRate=fx.rates.INR;
-        // Gold approx $3000/oz as of 2026
-        perGram=Math.round((3000*inrRate)/31.1035);
-      }catch(ex2){}
-    }
-    if(perGram){
-      STORE.gold=perGram;
-      document.getElementById('s-gold').textContent='₹'+perGram.toLocaleString('en-IN');
-    }
-  }catch(e){console.error('Gold:',e);document.getElementById('s-gold').textContent='₹--'}
+    const [spot,fx]=await Promise.all([
+      fetch('https://api.metals.live/v1/spot',{signal:AbortSignal.timeout(9000)}),
+      fetch('https://api.frankfurter.app/latest?from=USD&to=INR',{signal:AbortSignal.timeout(9000)})
+    ]);
+    if(!spot.ok||!fx.ok)throw Error('Quote source unavailable');
+    const [metals,exchange]=await Promise.all([spot.json(),fx.json()]);
+    const usd=Number(Array.isArray(metals)?metals.find(x=>x&&x.gold)?.gold:NaN);
+    const rate=Number(exchange?.rates?.INR),age=Date.now()-Date.parse(exchange?.date);
+    if(![usd,rate].every(x=>Number.isFinite(x)&&x>0)||!Number.isFinite(age)||age<0||age>5*86400000)throw Error('No usable spot or FX');
+    STORE.gold=Math.round(usd*rate/31.1035);
+    badge.textContent='~₹'+STORE.gold.toLocaleString('en-IN');
+    badge.title='Indicative INR/gram from USD spot and FX dated '+exchange.date+'; not a local retail quote';
+  }catch(e){
+    STORE.gold=null;
+    badge.textContent='Unavailable';
+    badge.title='A usable spot quote and currency rate were not both available';
+  }
 }
 
 // === WEATHER-BASED ALERTS (always populated from live weather data) ===
@@ -1376,7 +1372,7 @@ DISTRICT NEWS DENSITY: ${districtSummary||'Processing...'}
 LATEST NEWS HEADLINES:
 ${newsContext}
 
-GOLD PRICE: ₹${STORE.gold||'--'}/gram
+GOLD SPOT ESTIMATE: ${STORE.gold?'~₹'+STORE.gold+'/gram':'Unavailable'}
 
 Produce the following sections in clean HTML (use <h3>, <p>, <ul>, <li> tags only, no markdown):
 
@@ -1512,7 +1508,7 @@ async function checkSchedulerStatus(){
     if(_summariesCache && _summariesCache.length){
       const latest=_summariesCache[_summariesCache.length-1];
       const lastTime=latest.timestampIST||new Date(latest.timestamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
-      const stale=Date.now()-Date.parse(latest.timestamp)>86400000;
+      const stale=Date.now()-Date.parse(latest.timestamp)>15600000;
       badge.className='scheduler-badge '+(stale?'offline':'online');
       badge.textContent=(stale?'Outdated · ':'')+(latest.feed?'Headline feed':'Last snapshot')+' · '+lastTime+' IST';
     } else {
@@ -1537,15 +1533,16 @@ function coverageHTML(date, rows, now=Date.now()){
     if(item){
       captured++;
       if(!item.fallback) ai++;
-      status=item.fallback?'Fallback':item.recovered?'Recovered':'AI';
-      color=item.fallback?'var(--orange)':'var(--green)';
+      const delayed=Date.parse(item.timestamp)>=from+1200000;
+      status=(item.fallback?'Fallback':item.recovered?'Recovered':'AI')+(delayed?' · late':'');
+      color=(item.fallback||delayed)?'var(--orange)':'var(--green)';
     }else if(now<from) status='Upcoming';
     else if(now<from+1200000) status='Pending';
     else {late++;status=now<from+14400000?'Overdue':'Missed';color='var(--red)';}
     return '<div style="background:var(--surface2);border-radius:8px;padding:9px"><b>'+String(i*4).padStart(2,'0')+':00</b><div style="margin-top:4px;color:'+color+'">'+status+'</div></div>';
   });
   return '<strong>Captured '+captured+'/6</strong> · '+ai+' AI · '+(captured-ai)+' fallback'+(late?' · '+late+' missing':'')+
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0">'+slots.join('')+'</div><small>IST · Recovery check scheduled 17 minutes after each slot. GitHub may delay runs.</small>';
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0">'+slots.join('')+'</div><small>IST · Checks are scheduled every four hours, with a recovery attempt after 17 minutes. GitHub may delay or skip either run. Missing intervals are not reconstructed.</small>';
 }
 let reportRequest=0;
 async function loadDailyReport(dateStr){
@@ -1610,7 +1607,7 @@ async function loadDailyReport(dateStr){
               <div class="timeline-snapshot">
                 ${snap.temperature?`<span class="snapshot-pill">🌡 ${snap.temperature}</span>`:''}
                 ${snap.aqi&&snap.aqi!=='N/A'?`<span class="snapshot-pill">💨 AQI ${snap.aqi}</span>`:''}
-                ${snap.goldPerGram&&snap.goldPerGram!=='N/A'?`<span class="snapshot-pill">🥇 ${snap.goldPerGram}</span>`:''}
+                ${snap.goldSource&&snap.goldPerGram&&snap.goldPerGram!=='N/A'?`<span class="snapshot-pill">🥇 ${snap.goldPerGram}</span>`:''}
                 ${snap.newsCount?`<span class="snapshot-pill">📰 ${snap.newsCount} articles</span>`:''}
                 ${snap.weatherDesc&&snap.weatherDesc!=='N/A'?`<span class="snapshot-pill">☁️ ${snap.weatherDesc}</span>`:''}
               </div>
@@ -1660,7 +1657,7 @@ async function autoLoadLatestAnalysis(){
       container.innerHTML=`
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
           <div>
-            <h2 style="font-size:18px;font-weight:700">${Date.now()-Date.parse(latest.timestamp)>86400000?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
+            <h2 style="font-size:18px;font-weight:700">${Date.now()-Date.parse(latest.timestamp)>15600000?"Outdated · ":""}${latest.fallback?"Headline briefing":"🤖 AI Intelligence Briefing"}</h2>
             <div style="font-size:11px;color:var(--text3);margin-top:4px">Auto-generated at ${genTime} via GitHub Actions · ${snap.newsCount||'--'} data points analyzed</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
@@ -1673,7 +1670,7 @@ async function autoLoadLatestAnalysis(){
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
           ${snap.temperature?'<span class="snapshot-pill">🌡 '+snap.temperature+'</span>':''}
           ${snap.aqi&&snap.aqi!=='N/A'?'<span class="snapshot-pill">💨 AQI '+snap.aqi+'</span>':''}
-          ${snap.goldPerGram&&snap.goldPerGram!=='N/A'?'<span class="snapshot-pill">🥇 '+snap.goldPerGram+'</span>':''}
+          ${snap.goldSource&&snap.goldPerGram&&snap.goldPerGram!=='N/A'?'<span class="snapshot-pill">🥇 '+snap.goldPerGram+'</span>':''}
           ${snap.newsCount?'<span class="snapshot-pill">📰 '+snap.newsCount+' articles</span>':''}
           ${snap.weatherDesc&&snap.weatherDesc!=='N/A'?'<span class="snapshot-pill">☁️ '+snap.weatherDesc+'</span>':''}
         </div>

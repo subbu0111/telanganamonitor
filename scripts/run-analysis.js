@@ -54,18 +54,17 @@ async function fetchAQI() {
 }
 
 async function fetchGold() {
-  try {
-    const r = await fetch('https://api.metals.live/v1/spot');
-    const data = await r.json();
-    const oz = data.find(m => m.gold)?.gold;
-    if (oz) return Math.round((oz * 85) / 31.1035);
-  } catch(e) {}
-  try {
-    const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=INR');
-    const data = await r.json();
-    return Math.round((3000 * data.rates.INR) / 31.1035);
-  } catch(e) {}
-  return null;
+  try{
+    const [spot,fx]=await Promise.all([
+      fetch('https://api.metals.live/v1/spot',{signal:AbortSignal.timeout(9000)}),
+      fetch('https://api.frankfurter.app/latest?from=USD&to=INR',{signal:AbortSignal.timeout(9000)})
+    ]);
+    if(!spot.ok||!fx.ok)return null;
+    const [metals,exchange]=await Promise.all([spot.json(),fx.json()]);
+    const usd=Number(Array.isArray(metals)?metals.find(x=>x&&x.gold)?.gold:NaN);
+    const rate=Number(exchange?.rates?.INR),age=Date.now()-Date.parse(exchange?.date);
+    return [usd,rate].every(x=>Number.isFinite(x)&&x>0)&&Number.isFinite(age)&&age>=0&&age<=5*86400000?Math.round(usd*rate/31.1035):null;
+  }catch(e){return null;}
 }
 
 async function fetchRSS(query) {
@@ -168,7 +167,7 @@ ${aCtx}
 LATEST NEWS HEADLINES (Past 24 Hours Only):
 ${nCtx || 'No news available'}
 
-GOLD PRICE: ₹${gold || '--'}/gram
+GOLD SPOT ESTIMATE: ${gold ? '~₹'+gold+'/gram (not a retail quote)' : 'Unavailable'}
 
 Produce the following sections in clean HTML (use <h3>, <p>, <ul>, <li> tags only, no markdown):
 
@@ -296,7 +295,8 @@ async function main() {
       weatherDesc: weather ? (WMO[weather.weather_code] || 'Unknown') : 'N/A',
       aqi: aqi ? aqi.european_aqi : 'N/A',
       pm25: aqi ? aqi.pm2_5 : 'N/A',
-      goldPerGram: gold ? '₹' + gold.toLocaleString('en-IN') : 'N/A',
+      goldPerGram: gold ? '~₹' + gold.toLocaleString('en-IN') : 'N/A',
+      goldSource: gold ? 'USD spot converted with recent INR FX' : '',
       newsCount: news.length,
       topHeadlines: news.slice(0, 5).map(n => n.title)
     }

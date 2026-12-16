@@ -21,16 +21,45 @@ function log(msg) {
 }
 
 function readJSON(fp) {
-  try { if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, 'utf-8')); } catch(e) {}
-  return [];
+  if (!fs.existsSync(fp)) return [];
+  const data=JSON.parse(fs.readFileSync(fp,'utf-8'));
+  if(!Array.isArray(data)) throw Error('Expected a JSON array: '+path.basename(fp));
+  return data;
 }
 
 function writeJSON(fp, data) {
-  fs.writeFileSync(fp, JSON.stringify(data, null, 2), 'utf-8');
+  const tmp=fp+'.tmp-'+process.pid;
+  fs.writeFileSync(tmp,JSON.stringify(data,null,2),'utf-8');
+  fs.renameSync(tmp,fp);
 }
 
 function clean(html) {
   return html.replace(/\x60{3}(?:html)?/gi,'').replace(/<(?!\/?(?:h3|p|ul|li|strong|br)>)/gi,'&lt;');
+}
+
+const SHIFT=19800000, DAY=86400000;
+const asText=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const stamp=ms=>new Date(ms).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+
+function archivedGaps(summaries,history,now,before){
+  const since=new Date(now.getTime()+SHIFT-7*DAY).toISOString().slice(0,10);
+  const saved=new Set(history.map(d=>d.date)), dates=new Map();
+  for(const s of summaries){
+    const at=Date.parse(s.timestamp), content=asText(s.executiveSummary);
+    if(!Number.isFinite(at)||at>now.getTime()||s.feed||!content)continue;
+    const local=new Date(at+SHIFT),date=local.toISOString().slice(0,10);
+    if(date<since||date>=before||saved.has(date))continue;
+    if(!dates.has(date))dates.set(date,new Map());
+    const slots=dates.get(date), slot=Math.floor(local.getUTCHours()/4), prior=slots.get(slot);
+    if(!prior||(prior.fallback&&!s.fallback)||(!!prior.fallback===!!s.fallback&&at<prior.at))slots.set(slot,{at,content,fallback:s.fallback});
+  }
+  return [...dates.keys()].sort().slice(0,2).map(date=>{
+    const rows=[...dates.get(date).values()].sort((a,b)=>a.at-b.at), n=rows.length;
+    return {date,partial:n<6,generatedAt:now.toISOString(),generatedAtIST:stamp(now),
+      digest:'<h3>Recovered from archived snapshots</h3><p><strong>Coverage: '+n+'/6 IST slots'+(n<6?' · Partial day':'')+'</strong>. Missing intervals were not reconstructed.</p><ul>'+rows.map(r=>'<li><strong>'+safe(stamp(r.at))+' IST'+(r.fallback?' · Fallback':'')+'</strong> '+safe(r.content)+'</li>').join('')+'</ul>',
+      summaryCount:n,dataRange:{firstSnapshot:stamp(rows[0].at),lastSnapshot:stamp(rows.at(-1).at)},source:'archive-catch-up'};
+  });
 }
 
 async function main() {
@@ -49,12 +78,22 @@ async function main() {
   const istOffset = 5.5 * 60 * 60 * 1000;
   const istNow = new Date(now.getTime() + istOffset);
   const yesterday = new Date(istNow);
-  yesterday.setDate(yesterday.getDate() - 1);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
   let reportDate = yesterday.toISOString().split('T')[0];
+
+  const history=readJSON(DIGESTS_FILE), archiveOnly=process.argv.includes('--archive-only');
+  const gaps=archivedGaps(summaries,history,now,archiveOnly?istNow.toISOString().slice(0,10):reportDate);
+  if(gaps.length){
+    writeJSON(DIGESTS_FILE,history.concat(gaps).sort((a,b)=>a.date.localeCompare(b.date)));
+    log('Recovered archived digest dates: '+gaps.map(x=>x.date).join(', '));
+  }
+  if(archiveOnly)return;
 
   // Filter yesterday's summaries
   const forDate = () => summaries.filter(s => {
-    const sDate = new Date(new Date(s.timestamp).getTime() + istOffset);
+    const t=Date.parse(s.timestamp);
+    if(!Number.isFinite(t)||s.feed||!asText(s.executiveSummary))return false;
+    const sDate = new Date(t+istOffset);
     return sDate.toISOString().split('T')[0] === reportDate;
   });
 
@@ -78,8 +117,8 @@ async function main() {
     return `[${s.timestampIST}]\n${s.executiveSummary.replace(/<[^>]*>/g, '').trim()}`;
   }).join('\n\n---\n\n');
 
-  const firstSnap = daySummaries[0].dataSnapshot;
-  const lastSnap = daySummaries[daySummaries.length - 1].dataSnapshot;
+  const firstSnap = daySummaries[0].dataSnapshot || {};
+  const lastSnap = daySummaries[daySummaries.length - 1].dataSnapshot || {};
 
   const prompt = `Use only observed facts. Do not infer trends or changes from a single snapshot. ${partial ? "This is a partial day. Do not claim full day coverage." : ""} You are a senior intelligence editor for the Government of Telangana. Below are ${daySummaries.length} Executive Summaries captured throughout ${reportDate} (target every 4 hours, actual timestamps below).
 
@@ -88,7 +127,7 @@ Produce a consolidated "DAILY INTELLIGENCE DIGEST" for the Chief Minister's morn
 DATA CONTEXT:
 - Morning: ${firstSnap.temperature}, ${firstSnap.weatherDesc}, AQI ${firstSnap.aqi}
 - Evening: ${lastSnap.temperature}, ${lastSnap.weatherDesc}, AQI ${lastSnap.aqi}
-- Gold: ${lastSnap.goldPerGram}
+- Gold: ${lastSnap.goldSource ? lastSnap.goldPerGram : 'not verified'}
 - News tracked: ${lastSnap.newsCount}+ items
 
 EXECUTIVE SUMMARIES:
@@ -167,4 +206,5 @@ Keep tone authoritative, concise, governance-focused.`;
   log(`✅ Daily Digest for ${reportDate} saved! (${daySummaries.length} summaries consolidated)`);
 }
 
-main().catch(e => { console.error('Fatal:', e); process.exit(1); });
+module.exports={archivedGaps};
+if(require.main===module)main().catch(e => { console.error('Fatal:', e); process.exit(1); });
