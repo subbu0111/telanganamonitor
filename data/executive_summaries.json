@@ -228,5 +228,32 @@
         "BRS leader urges halt to Palnadu project over water concerns - The News Mill"
       ]
     }
+  },
+  {
+    "slot": "2026-12-17-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-17T15:18:00.401Z",
+    "timestampIST": "17/12/2026, 8:48:00 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Explained: The political storm in Telangana over the illegal oocyte harvesting case - The News Minute</li><li>Farmers oppose southern RRR land acquisition, demand better compensation - Telangana Today</li><li>BRS demands evidence against KTR in Oasis case, holds Revanth Reddy responsible for media leaks - Telangana Today</li><li>Public Talk on GHMC Elections | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English</li><li>GHMC Elections Public Talk | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English</li><li>NRI group asks Rahul Gandhi to step in on Future City land acquisition - The Siasat Daily</li><li>Godavari-Cauvery link: Kavitha seeks guarantee for Telangana - The Siasat Daily</li><li>Telangana Egg Smuggling Case: Ponnam Prabhakar Urges Impartial Probe - INDToday</li><li>Revanth Government’s year of reform and reckoning - The Hindu</li><li>Telangana completes Rs 14.61 bn Hyderabad Metro takeover - Construction World</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Explained: The political storm in Telangana over the illegal oocyte harvesting case - The News Minute</li><li>Farmers oppose southern RRR land acquisition, demand better compensation - Telangana Today</li><li>BRS demands evidence against KTR in Oasis case, holds Revanth Reddy responsible for media leaks - Telangana Today</li><li>Public Talk on GHMC Elections | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English</li><li>GHMC Elections Public Talk | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English</li><li>NRI group asks Rahul Gandhi to step in on Future City land acquisition - The Siasat Daily</li><li>Godavari-Cauvery link: Kavitha seeks guarantee for Telangana - The Siasat Daily</li><li>Telangana Egg Smuggling Case: Ponnam Prabhakar Urges Impartial Probe - INDToday</li><li>Revanth Government’s year of reform and reckoning - The Hindu</li><li>Telangana completes Rs 14.61 bn Hyderabad Metro takeover - Construction World</li></ul>",
+    "dataSnapshot": {
+      "temperature": "25.6°C",
+      "humidity": "61%",
+      "wind": "7.6 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 59,
+      "pm25": 47.4,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 25,
+      "topHeadlines": [
+        "Explained: The political storm in Telangana over the illegal oocyte harvesting case - The News Minute",
+        "Farmers oppose southern RRR land acquisition, demand better compensation - Telangana Today",
+        "BRS demands evidence against KTR in Oasis case, holds Revanth Reddy responsible for media leaks - Telangana Today",
+        "Public Talk on GHMC Elections | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English",
+        "GHMC Elections Public Talk | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English"
+      ]
+    }
   }
 ]
