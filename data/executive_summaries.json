@@ -201,5 +201,32 @@
         "BRS MLA accuses Congress government of targeting party leaders - Telangana Today"
       ]
     }
+  },
+  {
+    "slot": "2026-12-17-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-17T06:20:34.458Z",
+    "timestampIST": "17/12/2026, 11:50:34 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>KTR challenges Revanth Reddy, says he will face any number of cases - Hyderabad Mail</li><li>'Face me politically, don’t target my family': KT Rama Rao to CM Revanth Reddy - The New Indian Express</li><li>TRS leader Kavitha urges KT Rama Rao to remove the ‘fox’, protect KCR &amp;amp; BRS - The New Indian Express</li><li>Telangana gives conditional nod to Godavari-Cauvery link, seeks 50 pc water share - ANI News</li><li>BRS leader urges halt to Palnadu project over water concerns - The News Mill</li><li>Satheesh Reddy named AIAA Fellow, Revanth Reddy lauds him - https://www.newsage.in/</li><li>HC concludes bail hearing in oocyte case, order likely today - The Times of India</li><li>Telangana to Develop Permanent Infra for Pushkaralu - Deccan Chronicle</li><li>BRS, Congress Clash Over 'Human Egg' Racket, KTR Hits Back At Revanth Reddy - NDTV</li><li>All 36 suspected Nipah samples test negative; no new cases or deaths in Telangana - Telangana Today</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>KTR challenges Revanth Reddy, says he will face any number of cases - Hyderabad Mail</li><li>'Face me politically, don’t target my family': KT Rama Rao to CM Revanth Reddy - The New Indian Express</li><li>TRS leader Kavitha urges KT Rama Rao to remove the ‘fox’, protect KCR &amp;amp; BRS - The New Indian Express</li><li>Telangana gives conditional nod to Godavari-Cauvery link, seeks 50 pc water share - ANI News</li><li>BRS leader urges halt to Palnadu project over water concerns - The News Mill</li><li>Satheesh Reddy named AIAA Fellow, Revanth Reddy lauds him - https://www.newsage.in/</li><li>HC concludes bail hearing in oocyte case, order likely today - The Times of India</li><li>Telangana to Develop Permanent Infra for Pushkaralu - Deccan Chronicle</li><li>BRS, Congress Clash Over 'Human Egg' Racket, KTR Hits Back At Revanth Reddy - NDTV</li><li>All 36 suspected Nipah samples test negative; no new cases or deaths in Telangana - Telangana Today</li></ul>",
+    "dataSnapshot": {
+      "temperature": "28.9°C",
+      "humidity": "43%",
+      "wind": "4.4 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 69,
+      "pm25": 34.7,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 24,
+      "topHeadlines": [
+        "KTR challenges Revanth Reddy, says he will face any number of cases - Hyderabad Mail",
+        "'Face me politically, don’t target my family': KT Rama Rao to CM Revanth Reddy - The New Indian Express",
+        "TRS leader Kavitha urges KT Rama Rao to remove the ‘fox’, protect KCR &amp; BRS - The New Indian Express",
+        "Telangana gives conditional nod to Godavari-Cauvery link, seeks 50 pc water share - ANI News",
+        "BRS leader urges halt to Palnadu project over water concerns - The News Mill"
+      ]
+    }
   }
 ]
