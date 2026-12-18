@@ -255,5 +255,32 @@
         "GHMC Elections Public Talk | Revanth Reddy | KCR | Congress | BRS | Tupaki Political - Tupaki English"
       ]
     }
+  },
+  {
+    "slot": "2026-12-18-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-18T05:43:55.313Z",
+    "timestampIST": "18/12/2026, 11:13:55 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Khelo India Youth Games 2026: New disciplines begin across Telangana - Telangana Today</li><li>Telangana plans department-wise AI tools with OpenAI - Hyderabad Mail</li><li>Harvard, MIT, Oxford To Set Up Offshore Campuses In Hyderabad, Says Revanth Reddy - NDTV</li><li>Telangana CM Revanth urges AIS officers to join nation-building - The New Indian Express</li><li>Kavitha seeks safeguards for Telangana’s share in Godavari project - The News Mill</li><li>CM Revanth pitches Telangana as China Plus One hub - The New Indian Express</li><li>Telangana, Maryland explore strategic partnership in technology, life sciences - Hyderabad Mail</li><li>Revanth invites Maryland companies to invest in Telangana - The Times of India</li><li>Political and civil executives are pillars of governance: CM Revanth Reddy - The Hans India</li><li>Maryland, TG explore mutual investments options - The Hans India</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Khelo India Youth Games 2026: New disciplines begin across Telangana - Telangana Today</li><li>Telangana plans department-wise AI tools with OpenAI - Hyderabad Mail</li><li>Harvard, MIT, Oxford To Set Up Offshore Campuses In Hyderabad, Says Revanth Reddy - NDTV</li><li>Telangana CM Revanth urges AIS officers to join nation-building - The New Indian Express</li><li>Kavitha seeks safeguards for Telangana’s share in Godavari project - The News Mill</li><li>CM Revanth pitches Telangana as China Plus One hub - The New Indian Express</li><li>Telangana, Maryland explore strategic partnership in technology, life sciences - Hyderabad Mail</li><li>Revanth invites Maryland companies to invest in Telangana - The Times of India</li><li>Political and civil executives are pillars of governance: CM Revanth Reddy - The Hans India</li><li>Maryland, TG explore mutual investments options - The Hans India</li></ul>",
+    "dataSnapshot": {
+      "temperature": "28.6°C",
+      "humidity": "43%",
+      "wind": "3.5 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 62,
+      "pm25": 42.4,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 34,
+      "topHeadlines": [
+        "Khelo India Youth Games 2026: New disciplines begin across Telangana - Telangana Today",
+        "Telangana plans department-wise AI tools with OpenAI - Hyderabad Mail",
+        "Harvard, MIT, Oxford To Set Up Offshore Campuses In Hyderabad, Says Revanth Reddy - NDTV",
+        "Telangana CM Revanth urges AIS officers to join nation-building - The New Indian Express",
+        "Kavitha seeks safeguards for Telangana’s share in Godavari project - The News Mill"
+      ]
+    }
   }
 ]
