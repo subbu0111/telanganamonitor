@@ -336,5 +336,32 @@
         "TG Cabinet rejig hinges on placating Raj Gopal Reddy - The Hans India"
       ]
     }
+  },
+  {
+    "slot": "2026-12-19-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-19T14:27:05.130Z",
+    "timestampIST": "19/12/2026, 7:57:05 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Harish Rao accuses Revanth Reddy of diverting attention from public issues - Telangana Today</li><li>CM Revanth Reddy says Harvard, MIT, Oxford to open Hyderabad campuses from 2027 - EdexLive</li><li>Revanth Reddy accuses KTR of leading illegal egg trade - Hyderabad Mail</li><li>Telangana CM Revanth challenges KTR to seek CBI or ED probe into oocyte procurement racket - The Hindu</li><li>Telangana CM Revanth Reddy alleges 'Modi Mandering' in delimitation, says southern states would lose relevance - Deccan Herald</li><li>Revanth Reddy Condemns Attack on ABN Andhrajyothy Office - Deccan Chronicle</li><li>Revanth Reddy declines to comment on Congress opposition to US trade deal - Telangana Today</li><li>Delimitation Exercise: CM Revanth Alleges Modi Mandering - Deccan Chronicle</li><li>Telangana CM urges Sonia to unite INDIA bloc, says ‘we need to prepare for war’ - The Federal</li><li>Modi-mandering: Telangana CM on Centre’s delimitation Bill - The Siasat Daily</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Harish Rao accuses Revanth Reddy of diverting attention from public issues - Telangana Today</li><li>CM Revanth Reddy says Harvard, MIT, Oxford to open Hyderabad campuses from 2027 - EdexLive</li><li>Revanth Reddy accuses KTR of leading illegal egg trade - Hyderabad Mail</li><li>Telangana CM Revanth challenges KTR to seek CBI or ED probe into oocyte procurement racket - The Hindu</li><li>Telangana CM Revanth Reddy alleges 'Modi Mandering' in delimitation, says southern states would lose relevance - Deccan Herald</li><li>Revanth Reddy Condemns Attack on ABN Andhrajyothy Office - Deccan Chronicle</li><li>Revanth Reddy declines to comment on Congress opposition to US trade deal - Telangana Today</li><li>Delimitation Exercise: CM Revanth Alleges Modi Mandering - Deccan Chronicle</li><li>Telangana CM urges Sonia to unite INDIA bloc, says ‘we need to prepare for war’ - The Federal</li><li>Modi-mandering: Telangana CM on Centre’s delimitation Bill - The Siasat Daily</li></ul>",
+    "dataSnapshot": {
+      "temperature": "25.8°C",
+      "humidity": "50%",
+      "wind": "8.4 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 66,
+      "pm25": 62.9,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 40,
+      "topHeadlines": [
+        "Harish Rao accuses Revanth Reddy of diverting attention from public issues - Telangana Today",
+        "CM Revanth Reddy says Harvard, MIT, Oxford to open Hyderabad campuses from 2027 - EdexLive",
+        "Revanth Reddy accuses KTR of leading illegal egg trade - Hyderabad Mail",
+        "Telangana CM Revanth challenges KTR to seek CBI or ED probe into oocyte procurement racket - The Hindu",
+        "Telangana CM Revanth Reddy alleges 'Modi Mandering' in delimitation, says southern states would lose relevance - Deccan Herald"
+      ]
+    }
   }
 ]
