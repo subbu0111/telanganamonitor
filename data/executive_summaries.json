@@ -390,5 +390,32 @@
         "Telangana CM Revanth Reddy ready for CBI probe - The Hans India"
       ]
     }
+  },
+  {
+    "slot": "2026-12-20-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-20T14:44:16.094Z",
+    "timestampIST": "20/12/2026, 8:14:16 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Harish Rao accuses Congress government of betraying farmers with unfulfilled promises - Telangana Today</li><li>'INDIA alliance will win': Revanth Reddy slams BJP, NDA over FIR against Sonia Gandhi, warns of ‘political - The Economic Times</li><li>Hyderabad EAGLE Team Orders Drug Tests for New Year’s Eve DJs - INDToday</li><li>Why did AP remove Tungabhadra barriers just ahead of Telangana Assembly session? - Telangana Today</li><li>KTR Denies Role In Fertility Racket, Seeks CBI Probe As Wife Named Accused - NDTV</li><li>Hyderabad New Year Parties: DJ Drug Tests, Random Checks Dec 31 - INDToday</li><li>AP, Telangana CMs, Jagan Extend Vaikunta Ekadasi Greetings To Telugu People - Deccan Chronicle</li><li>CM Revanth ready for CBI probe into oocyte racket, says KTR’s role being examined - The News Minute</li><li>Telangana man dies in car crash in US - The Siasat Daily</li><li>Revanth seeks NTPC’s cooperation for additional power supply - The Siasat Daily</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Harish Rao accuses Congress government of betraying farmers with unfulfilled promises - Telangana Today</li><li>'INDIA alliance will win': Revanth Reddy slams BJP, NDA over FIR against Sonia Gandhi, warns of ‘political - The Economic Times</li><li>Hyderabad EAGLE Team Orders Drug Tests for New Year’s Eve DJs - INDToday</li><li>Why did AP remove Tungabhadra barriers just ahead of Telangana Assembly session? - Telangana Today</li><li>KTR Denies Role In Fertility Racket, Seeks CBI Probe As Wife Named Accused - NDTV</li><li>Hyderabad New Year Parties: DJ Drug Tests, Random Checks Dec 31 - INDToday</li><li>AP, Telangana CMs, Jagan Extend Vaikunta Ekadasi Greetings To Telugu People - Deccan Chronicle</li><li>CM Revanth ready for CBI probe into oocyte racket, says KTR’s role being examined - The News Minute</li><li>Telangana man dies in car crash in US - The Siasat Daily</li><li>Revanth seeks NTPC’s cooperation for additional power supply - The Siasat Daily</li></ul>",
+    "dataSnapshot": {
+      "temperature": "24.6°C",
+      "humidity": "42%",
+      "wind": "6.2 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 55,
+      "pm25": 41.7,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 25,
+      "topHeadlines": [
+        "Harish Rao accuses Congress government of betraying farmers with unfulfilled promises - Telangana Today",
+        "'INDIA alliance will win': Revanth Reddy slams BJP, NDA over FIR against Sonia Gandhi, warns of ‘political - The Economic Times",
+        "Hyderabad EAGLE Team Orders Drug Tests for New Year’s Eve DJs - INDToday",
+        "Why did AP remove Tungabhadra barriers just ahead of Telangana Assembly session? - Telangana Today",
+        "KTR Denies Role In Fertility Racket, Seeks CBI Probe As Wife Named Accused - NDTV"
+      ]
+    }
   }
 ]
