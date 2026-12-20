@@ -363,5 +363,32 @@
         "Telangana CM Revanth Reddy alleges 'Modi Mandering' in delimitation, says southern states would lose relevance - Deccan Herald"
       ]
     }
+  },
+  {
+    "slot": "2026-12-20-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-20T05:28:45.116Z",
+    "timestampIST": "20/12/2026, 10:58:45 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana man dies in car crash in US - The Siasat Daily</li><li>Revanth seeks NTPC’s cooperation for additional power supply - The Siasat Daily</li><li>Govt plays shameless politics: KTR denies role in egg donation racket - The Siasat Daily</li><li>Indiramma’s rule then, Rahul’s rule in coming days, says Jagga Reddy - The Hans India</li><li>Telangana CM Revanth Reddy ready for CBI probe - The Hans India</li><li>Telangana power generation plans get fresh push from CM - https://www.newsage.in/</li><li>Revanth urges Sonia to unite INDIA bloc - https://www.metroindia.net/</li><li>WHO flags Telangana Nipah cluster, points to suspected toddy link - Telangana Today</li><li>KTR challenges Revanth Reddy to order independent probe into fertility centre allegations - The Pioneer</li><li>KTR calls Rahul Gandhi ‘MLA chor’, accuses Congress of double standards - Telangana Today</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana man dies in car crash in US - The Siasat Daily</li><li>Revanth seeks NTPC’s cooperation for additional power supply - The Siasat Daily</li><li>Govt plays shameless politics: KTR denies role in egg donation racket - The Siasat Daily</li><li>Indiramma’s rule then, Rahul’s rule in coming days, says Jagga Reddy - The Hans India</li><li>Telangana CM Revanth Reddy ready for CBI probe - The Hans India</li><li>Telangana power generation plans get fresh push from CM - https://www.newsage.in/</li><li>Revanth urges Sonia to unite INDIA bloc - https://www.metroindia.net/</li><li>WHO flags Telangana Nipah cluster, points to suspected toddy link - Telangana Today</li><li>KTR challenges Revanth Reddy to order independent probe into fertility centre allegations - The Pioneer</li><li>KTR calls Rahul Gandhi ‘MLA chor’, accuses Congress of double standards - Telangana Today</li></ul>",
+    "dataSnapshot": {
+      "temperature": "25.7°C",
+      "humidity": "31%",
+      "wind": "5.5 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 61,
+      "pm25": 39.6,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 42,
+      "topHeadlines": [
+        "Telangana man dies in car crash in US - The Siasat Daily",
+        "Revanth seeks NTPC’s cooperation for additional power supply - The Siasat Daily",
+        "Govt plays shameless politics: KTR denies role in egg donation racket - The Siasat Daily",
+        "Indiramma’s rule then, Rahul’s rule in coming days, says Jagga Reddy - The Hans India",
+        "Telangana CM Revanth Reddy ready for CBI probe - The Hans India"
+      ]
+    }
   }
 ]
