@@ -417,5 +417,32 @@
         "KTR Denies Role In Fertility Racket, Seeks CBI Probe As Wife Named Accused - NDTV"
       ]
     }
+  },
+  {
+    "slot": "2026-12-21-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-21T06:00:07.502Z",
+    "timestampIST": "21/12/2026, 11:30:07 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Gold rate today, December 21, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Centre targeting Sonia to intimidate Congress: CM Revanth - The New Indian Express</li><li>Telangana Assembly winter session set to turn up political heat - The New Indian Express</li><li>Telangana woman, boyfriend kill husband to claim Rs 65 lakh insurance, stage murder as road accident - The Times of India</li><li>Telangana Assembly to begin ninth session with five ordinances, drug-free society debate - Hyderabad Mail</li><li>Errabelli dares Revanth Reddy to face BRS in local body polls - The Hans India</li><li>CM Revanth accuses BJP of targeting Sonia thru FIR - The Hans India</li><li>2026 marks collapse of Maoist movement in former stronghold Telangana - Telangana Today</li><li>Telangana CM Revanth Reddy discusses governance, victim support and political plans - India Today - India Today</li><li>BRS leader accuses Revanth Reddy of targeting KTR to divert attention - Telangana Today</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Gold rate today, December 21, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Centre targeting Sonia to intimidate Congress: CM Revanth - The New Indian Express</li><li>Telangana Assembly winter session set to turn up political heat - The New Indian Express</li><li>Telangana woman, boyfriend kill husband to claim Rs 65 lakh insurance, stage murder as road accident - The Times of India</li><li>Telangana Assembly to begin ninth session with five ordinances, drug-free society debate - Hyderabad Mail</li><li>Errabelli dares Revanth Reddy to face BRS in local body polls - The Hans India</li><li>CM Revanth accuses BJP of targeting Sonia thru FIR - The Hans India</li><li>2026 marks collapse of Maoist movement in former stronghold Telangana - Telangana Today</li><li>Telangana CM Revanth Reddy discusses governance, victim support and political plans - India Today - India Today</li><li>BRS leader accuses Revanth Reddy of targeting KTR to divert attention - Telangana Today</li></ul>",
+    "dataSnapshot": {
+      "temperature": "27.4°C",
+      "humidity": "24%",
+      "wind": "6.1 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 62,
+      "pm25": 36,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 20,
+      "topHeadlines": [
+        "Gold rate today, December 21, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times",
+        "Centre targeting Sonia to intimidate Congress: CM Revanth - The New Indian Express",
+        "Telangana Assembly winter session set to turn up political heat - The New Indian Express",
+        "Telangana woman, boyfriend kill husband to claim Rs 65 lakh insurance, stage murder as road accident - The Times of India",
+        "Telangana Assembly to begin ninth session with five ordinances, drug-free society debate - Hyderabad Mail"
+      ]
+    }
   }
 ]
