@@ -444,5 +444,32 @@
         "Telangana Assembly to begin ninth session with five ordinances, drug-free society debate - Hyderabad Mail"
       ]
     }
+  },
+  {
+    "slot": "2026-12-21-22",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-21T18:05:47.813Z",
+    "timestampIST": "21/12/2026, 11:35:47 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana CM announces lands for Christian graveyards - tennews.in</li><li>CM Revanth orders fresh probe in 2017 Tollywood drug case - The Siasat Daily</li><li>Telangana CM orders reopening of 2017 Tollywood drug case - The News Mill</li><li>Telangana Sports Minister Vakiti Srihari invites CM Revanth Reddy to Khelo India Youth Games closing ceremony - The Tribune</li><li>CM Revanth Urges Women MLAs To Fight Egg Trafficking - Deccan Chronicle</li><li>Revanth Reddy accuses BRS of negligence in probe into drugs cases during its tenure - ThePrint</li><li>Telangana govt will set up special courts for drug cases: CM - The Siasat Daily</li><li>Fire at Hero showroom causes traffic jam in Hyderabad - The Siasat Daily</li><li>BRS, Congress spar over drug menace - Telangana Today</li><li>Erravalli land survey finds no government land in KCR’s possession - Telangana Today</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana CM announces lands for Christian graveyards - tennews.in</li><li>CM Revanth orders fresh probe in 2017 Tollywood drug case - The Siasat Daily</li><li>Telangana CM orders reopening of 2017 Tollywood drug case - The News Mill</li><li>Telangana Sports Minister Vakiti Srihari invites CM Revanth Reddy to Khelo India Youth Games closing ceremony - The Tribune</li><li>CM Revanth Urges Women MLAs To Fight Egg Trafficking - Deccan Chronicle</li><li>Revanth Reddy accuses BRS of negligence in probe into drugs cases during its tenure - ThePrint</li><li>Telangana govt will set up special courts for drug cases: CM - The Siasat Daily</li><li>Fire at Hero showroom causes traffic jam in Hyderabad - The Siasat Daily</li><li>BRS, Congress spar over drug menace - Telangana Today</li><li>Erravalli land survey finds no government land in KCR’s possession - Telangana Today</li></ul>",
+    "dataSnapshot": {
+      "temperature": "21.8°C",
+      "humidity": "55%",
+      "wind": "3.1 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 60,
+      "pm25": 49.7,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 38,
+      "topHeadlines": [
+        "Telangana CM announces lands for Christian graveyards - tennews.in",
+        "CM Revanth orders fresh probe in 2017 Tollywood drug case - The Siasat Daily",
+        "Telangana CM orders reopening of 2017 Tollywood drug case - The News Mill",
+        "Telangana Sports Minister Vakiti Srihari invites CM Revanth Reddy to Khelo India Youth Games closing ceremony - The Tribune",
+        "CM Revanth Urges Women MLAs To Fight Egg Trafficking - Deccan Chronicle"
+      ]
+    }
   }
 ]
