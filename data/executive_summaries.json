@@ -471,5 +471,32 @@
         "CM Revanth Urges Women MLAs To Fight Egg Trafficking - Deccan Chronicle"
       ]
     }
+  },
+  {
+    "slot": "2026-12-22-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-22T06:54:59.395Z",
+    "timestampIST": "22/12/2026, 12:24:59 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana CM Revanth Reddy announces land allocation for Christian burial grounds - The Pioneer</li><li>Revanth Hails Gaddam Venkatswamy's Lifelong Service to Weaker Sections - Deccan Chronicle</li><li>Telangana Assembly session: Minister Srihari emphasises on sports development - The Hans India</li><li>KTR hits out at Revanth over Erravalli claim - Telangana Today</li><li>Gold rate today, December 22, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana Assembly Day 2: BAC Report, Sports Discussion - INDToday</li><li>KTR accuses Telangana CM of making personal remarks in Assembly - The New Indian Express</li><li>KTR accuses Telangana CM Revanth Reddy of levelling false allegations against former CM KCR’s Erravalli Land, claims Govt survey found no encroachment - ANI News</li><li>Telangana CM promises land for Christian burial grounds - The New Indian Express</li><li>Telangana's final electoral roll to be published today - The New Indian Express</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana CM Revanth Reddy announces land allocation for Christian burial grounds - The Pioneer</li><li>Revanth Hails Gaddam Venkatswamy's Lifelong Service to Weaker Sections - Deccan Chronicle</li><li>Telangana Assembly session: Minister Srihari emphasises on sports development - The Hans India</li><li>KTR hits out at Revanth over Erravalli claim - Telangana Today</li><li>Gold rate today, December 22, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana Assembly Day 2: BAC Report, Sports Discussion - INDToday</li><li>KTR accuses Telangana CM of making personal remarks in Assembly - The New Indian Express</li><li>KTR accuses Telangana CM Revanth Reddy of levelling false allegations against former CM KCR’s Erravalli Land, claims Govt survey found no encroachment - ANI News</li><li>Telangana CM promises land for Christian burial grounds - The New Indian Express</li><li>Telangana's final electoral roll to be published today - The New Indian Express</li></ul>",
+    "dataSnapshot": {
+      "temperature": "28.1°C",
+      "humidity": "30%",
+      "wind": "4.2 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 73,
+      "pm25": 40.3,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 55,
+      "topHeadlines": [
+        "Telangana CM Revanth Reddy announces land allocation for Christian burial grounds - The Pioneer",
+        "Revanth Hails Gaddam Venkatswamy's Lifelong Service to Weaker Sections - Deccan Chronicle",
+        "Telangana Assembly session: Minister Srihari emphasises on sports development - The Hans India",
+        "KTR hits out at Revanth over Erravalli claim - Telangana Today",
+        "Gold rate today, December 22, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times"
+      ]
+    }
   }
 ]
