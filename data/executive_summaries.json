@@ -498,5 +498,32 @@
         "Gold rate today, December 22, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times"
       ]
     }
+  },
+  {
+    "slot": "2026-12-22-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-22T16:03:15.841Z",
+    "timestampIST": "22/12/2026, 9:33:15 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Opinion: Nepal’s new generation — an opportunity and a test for India - Telangana Today</li><li>Don’t malign Tollywood over drug cases involving a few: Telangana BJP chief to CM Revanth - The Times of India</li><li>Revanth announces Rs 6 crore reward for Olympic gold medalists - The Siasat Daily</li><li>Harish Rao demands apology from Revanth Reddy over KCR farm land allegations - Telangana Today</li><li>Telangana Wants To Host National Games, CM Revanth Reddy Promises Rs 6 Crore For Olympic Gold Medallists - News18</li><li>Telangana seeks Centre’s nod to host National Games, announces Rs 6 crore for Olympic gold winners - NewsMeter</li><li>Revanth Reddy Rules Out Fresh Delimitation Bill - INDToday</li><li>Telangana CM Promises Better Sports Infra to Match Global Standards - Sportscape Magazine</li><li>Revanth Reddy hails Modi’s 2036 Olympics vision, vows to build Telangana athletes for global stage - Telangana Today</li><li>Maharashtra woman duped of Rs 41L in Telangana investment scam - The Siasat Daily</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Opinion: Nepal’s new generation — an opportunity and a test for India - Telangana Today</li><li>Don’t malign Tollywood over drug cases involving a few: Telangana BJP chief to CM Revanth - The Times of India</li><li>Revanth announces Rs 6 crore reward for Olympic gold medalists - The Siasat Daily</li><li>Harish Rao demands apology from Revanth Reddy over KCR farm land allegations - Telangana Today</li><li>Telangana Wants To Host National Games, CM Revanth Reddy Promises Rs 6 Crore For Olympic Gold Medallists - News18</li><li>Telangana seeks Centre’s nod to host National Games, announces Rs 6 crore for Olympic gold winners - NewsMeter</li><li>Revanth Reddy Rules Out Fresh Delimitation Bill - INDToday</li><li>Telangana CM Promises Better Sports Infra to Match Global Standards - Sportscape Magazine</li><li>Revanth Reddy hails Modi’s 2036 Olympics vision, vows to build Telangana athletes for global stage - Telangana Today</li><li>Maharashtra woman duped of Rs 41L in Telangana investment scam - The Siasat Daily</li></ul>",
+    "dataSnapshot": {
+      "temperature": "23°C",
+      "humidity": "65%",
+      "wind": "6.5 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 65,
+      "pm25": 60.1,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 59,
+      "topHeadlines": [
+        "Opinion: Nepal’s new generation — an opportunity and a test for India - Telangana Today",
+        "Don’t malign Tollywood over drug cases involving a few: Telangana BJP chief to CM Revanth - The Times of India",
+        "Revanth announces Rs 6 crore reward for Olympic gold medalists - The Siasat Daily",
+        "Harish Rao demands apology from Revanth Reddy over KCR farm land allegations - Telangana Today",
+        "Telangana Wants To Host National Games, CM Revanth Reddy Promises Rs 6 Crore For Olympic Gold Medallists - News18"
+      ]
+    }
   }
 ]
