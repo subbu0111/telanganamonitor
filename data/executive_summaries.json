@@ -552,5 +552,32 @@
         "Revanth Reddy to Visit Delhi Amid Cabinet Expansion Buzz - INDToday"
       ]
     }
+  },
+  {
+    "slot": "2026-12-23-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-23T15:57:01.478Z",
+    "timestampIST": "23/12/2026, 9:27:01 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana Examines House Sites For Journalists - INDToday</li><li>Telangana govt postpones El Nino debate without announcing relief measures - Telangana Today</li><li>Several passengers injured as RTC bus collides with truck near Hyderabad - Telangana Today</li><li>Telangana man dies in Dubai, efforts on to bring body home - The Siasat Daily</li><li>Revanth Reddy vs KCR | Public Reaction | Telangana Political Public Talk | Tupaki Political - Tupaki English</li><li>Why Revanth Reddy wants Sonia Gandhi proactive in Congress again - India Today</li><li>Telangana: Revanth Reddy government’s key achievements and challenges in 2026 - The Hindu</li><li>Hyderabad Book Fair: Deccan Heritage Academy Trust releases three new books - Telangana Today</li><li>Can ED attach ACB-seized cash? Agency gives reasons in Revanth's cash-for-vote case - The Federal</li><li>Telangana Assembly Debate Over Atmiya Bharosa - INDToday</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana Examines House Sites For Journalists - INDToday</li><li>Telangana govt postpones El Nino debate without announcing relief measures - Telangana Today</li><li>Several passengers injured as RTC bus collides with truck near Hyderabad - Telangana Today</li><li>Telangana man dies in Dubai, efforts on to bring body home - The Siasat Daily</li><li>Revanth Reddy vs KCR | Public Reaction | Telangana Political Public Talk | Tupaki Political - Tupaki English</li><li>Why Revanth Reddy wants Sonia Gandhi proactive in Congress again - India Today</li><li>Telangana: Revanth Reddy government’s key achievements and challenges in 2026 - The Hindu</li><li>Hyderabad Book Fair: Deccan Heritage Academy Trust releases three new books - Telangana Today</li><li>Can ED attach ACB-seized cash? Agency gives reasons in Revanth's cash-for-vote case - The Federal</li><li>Telangana Assembly Debate Over Atmiya Bharosa - INDToday</li></ul>",
+    "dataSnapshot": {
+      "temperature": "24°C",
+      "humidity": "56%",
+      "wind": "7.6 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 59,
+      "pm25": 49,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 54,
+      "topHeadlines": [
+        "Telangana Examines House Sites For Journalists - INDToday",
+        "Telangana govt postpones El Nino debate without announcing relief measures - Telangana Today",
+        "Several passengers injured as RTC bus collides with truck near Hyderabad - Telangana Today",
+        "Telangana man dies in Dubai, efforts on to bring body home - The Siasat Daily",
+        "Revanth Reddy vs KCR | Public Reaction | Telangana Political Public Talk | Tupaki Political - Tupaki English"
+      ]
+    }
   }
 ]
