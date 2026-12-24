@@ -606,5 +606,32 @@
         "Gold rate today, December 24, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times"
       ]
     }
+  },
+  {
+    "slot": "2026-12-24-18",
+    "recovered": false,
+    "fallback": false,
+    "timestamp": "2026-12-24T15:50:04.579Z",
+    "timestampIST": "24/12/2026, 9:20:04 pm",
+    "executiveSummary": "<p>Revanth Reddy requests Kishan Reddy’s help for RRR and Metro Phase‑II approvals (1,9,20) and meets Piyush Goyal in Delhi for a Rs 2,050‑cr logistics park (8,12).</p>\n<p>CM announces Metro Phase‑II will commence within three months (20) while urging Centre to sanction a multi‑modal logistics park (11).</p>\n<p>2.43 lakh houses completed under PMAY‑U (16) and Khelo India Games receive state praise (3) indicating development milestones.</p>",
+    "fullAnalysis": "<h3>📋 Executive Summary</h3>\n<p>Revanth Reddy requests Kishan Reddy’s help for RRR and Metro Phase‑II approvals (1,9,20) and meets Piyush Goyal in Delhi for a Rs 2,050‑cr logistics park (8,12).</p>\n<p>CM announces Metro Phase‑II will commence within three months (20) while urging Centre to sanction a multi‑modal logistics park (11).</p>\n<p>2.43 lakh houses completed under PMAY‑U (16) and Khelo India Games receive state praise (3) indicating development milestones.</p>\n\n<h3>🚨 Risk Assessment</h3>\n<ul>\n<li>Traffic safety crisis due to 12,143 drunk‑driving cases in Malkajgiri (15) and 6.76 lakh motor vehicle cases recorded by Future City Police (7) – &lt;span class=\"risk-high\">HIGH&lt;/span></li>\n<li>Political instability from opposition to delimitation bill (17,19) and BJP targeting over pending scam investigations (18) – &lt;span class=\"risk-high\">HIGH&lt;/span></li>\n<li>Judicial strain from statewide court boycott over Kamareddy incident (4) – &lt;span class=\"risk-medium\">MEDIUM&lt;/span></li>\n<li>Delays in infrastructure projects (logistics park, Metro Phase‑II) causing economic impact – &lt;span class=\"risk-medium\">MEDIUM&lt;/span></li>\n<li>Health misinformation concerns after ex‑DGP complaint (5) – &lt;span class=\"risk-low\">LOW&lt;/span></li>\n</ul>\n\n<h3>🔗 Cross-Correlation</h3>\n<ul>\n<li>The high volume of motor vehicle violations (7) and drunk‑driving cases (15) in Malkajgiri district correlates with the court boycott over the Kamareddy incident (4), suggesting localized law‑enforcement and judicial pressure.</li>\n<li>CM’s meetings with central ministers (8,12,20) for logistics park and Metro Phase‑II approvals link infrastructure development to potential reduction of traffic congestion highlighted by the motor vehicle data (7).</li>\n<li>Completion of 2.43 lakh houses (16) and praise for Khelo India Games (3) indicate ongoing development and public health initiatives that may mitigate political discontent linked to delimitation debates (17,19).</li>\n</ul>\n\n<h3>💡 Recommendations</h3>\n<ul>\n<li>Deploy targeted traffic enforcement and awareness campaigns in Malkajgiri and Kamareddy districts to curb drunk‑driving, leveraging the 12,143 cases (15",
+    "dataSnapshot": {
+      "temperature": "22.4°C",
+      "humidity": "64%",
+      "wind": "5.6 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 59,
+      "pm25": 48.5,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 56,
+      "topHeadlines": [
+        "Revanth Seeks Kishan Reddy’s Help for RRR, Metro Phase-II Approvals - Deccan Chronicle",
+        "Egg donation racket: HC declines KTR wife’s plea on filing flaw - The Siasat Daily",
+        "Telangana earns praise for Khelo India Games - Telangana Today",
+        "Advocates boycott courts across Telangana over Kamareddy incident - The Times of India",
+        "Ex-DGP lodges complaint over social media ‘propaganda’ on health - The Siasat Daily"
+      ]
+    }
   }
 ]
