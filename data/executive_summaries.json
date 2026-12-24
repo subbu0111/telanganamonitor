@@ -579,5 +579,32 @@
         "Revanth Reddy vs KCR | Public Reaction | Telangana Political Public Talk | Tupaki Political - Tupaki English"
       ]
     }
+  },
+  {
+    "slot": "2026-12-24-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-24T06:33:53.732Z",
+    "timestampIST": "24/12/2026, 12:03:53 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Revanth Reddy gets HC notice on ED plea over Rs 50L - The Siasat Daily</li><li>Tom Latham’s calm leadership inspires New Zealand, says Rachin Ravindra - Telangana Today</li><li>RRR land row: Farmers detained ahead of Komatireddy’s Vikarabad visit - Telangana Today</li><li>Gold rate today (December 23, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times</li><li>Gold rate today, December 24, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana CM seeks early nod from centre for Hyderabad metro phase-II, says delay costing ₹2,000 crore a y.. - ET Realty</li><li>Telangana HC adjourns ED appeal in 2015 vote-for-note case to January 6 - The New Indian Express</li><li>CM Revanth sets mid-2028 deadline to complete SLBC tunnel works - The New Indian Express</li><li>Telangana to set up 10-LMT paddy storage silos - The New Indian Express</li><li>Why is KTR implicating his wife in oocyte case, asks CM Revanth - The New Indian Express</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Revanth Reddy gets HC notice on ED plea over Rs 50L - The Siasat Daily</li><li>Tom Latham’s calm leadership inspires New Zealand, says Rachin Ravindra - Telangana Today</li><li>RRR land row: Farmers detained ahead of Komatireddy’s Vikarabad visit - Telangana Today</li><li>Gold rate today (December 23, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times</li><li>Gold rate today, December 24, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana CM seeks early nod from centre for Hyderabad metro phase-II, says delay costing ₹2,000 crore a y.. - ET Realty</li><li>Telangana HC adjourns ED appeal in 2015 vote-for-note case to January 6 - The New Indian Express</li><li>CM Revanth sets mid-2028 deadline to complete SLBC tunnel works - The New Indian Express</li><li>Telangana to set up 10-LMT paddy storage silos - The New Indian Express</li><li>Why is KTR implicating his wife in oocyte case, asks CM Revanth - The New Indian Express</li></ul>",
+    "dataSnapshot": {
+      "temperature": "25.9°C",
+      "humidity": "50%",
+      "wind": "8.6 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 73,
+      "pm25": 45.6,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 58,
+      "topHeadlines": [
+        "Revanth Reddy gets HC notice on ED plea over Rs 50L - The Siasat Daily",
+        "Tom Latham’s calm leadership inspires New Zealand, says Rachin Ravindra - Telangana Today",
+        "RRR land row: Farmers detained ahead of Komatireddy’s Vikarabad visit - Telangana Today",
+        "Gold rate today (December 23, 2026): Check 24k, 22k, 20k and 18k gold jewellery prices from IBJA, Malabar - The Economic Times",
+        "Gold rate today, December 24, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times"
+      ]
+    }
   }
 ]
