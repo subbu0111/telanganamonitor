@@ -660,5 +660,32 @@
         "Metro Phase-2 will be on with or without Central funds: CM - The New Indian Express"
       ]
     }
+  },
+  {
+    "slot": "2026-12-25-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-25T15:55:41.965Z",
+    "timestampIST": "25/12/2026, 9:25:41 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments - Deccan Chronicle</li><li>Rahul Gandhi rode with gig workers in Hyderabad. Now city-wide strike puts Congress’s promises to the test - ThePrint</li><li>KCR releases collection of poems and songs on his leadership, Telangana movement - Telangana Today</li><li>Revanth Reddy urges Railway Minister to expedite railway projects in Telangana - Telangana Today</li><li>Revanth Reddy meets Ashwini Vaishnaw, urges Centre to fast-track high-speed rail corridors in Telangana | India News - Hindustan Times</li><li>High-Speed Trains From Hyderabad to Mumbai, Bengaluru and Chennai: Telangana Pushes for Faster Approvals - Telugu360</li><li>If Sunburn is a drug party, cancel Hyderabad event: KTR dares Revanth Reddy - Telangana Today</li><li>‘Selective outrage’: KTR questions Revanth over Sunburn nod - The Siasat Daily</li><li>CM Reddy seeks early finalisation of high-speed rail alignments in Telangana | India News - Hindustan Times</li><li>Telangana CM Revanth Reddy seeks fast-tracking of high-speed rail corridors, key railway projects - CNBC TV18</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments - Deccan Chronicle</li><li>Rahul Gandhi rode with gig workers in Hyderabad. Now city-wide strike puts Congress’s promises to the test - ThePrint</li><li>KCR releases collection of poems and songs on his leadership, Telangana movement - Telangana Today</li><li>Revanth Reddy urges Railway Minister to expedite railway projects in Telangana - Telangana Today</li><li>Revanth Reddy meets Ashwini Vaishnaw, urges Centre to fast-track high-speed rail corridors in Telangana | India News - Hindustan Times</li><li>High-Speed Trains From Hyderabad to Mumbai, Bengaluru and Chennai: Telangana Pushes for Faster Approvals - Telugu360</li><li>If Sunburn is a drug party, cancel Hyderabad event: KTR dares Revanth Reddy - Telangana Today</li><li>‘Selective outrage’: KTR questions Revanth over Sunburn nod - The Siasat Daily</li><li>CM Reddy seeks early finalisation of high-speed rail alignments in Telangana | India News - Hindustan Times</li><li>Telangana CM Revanth Reddy seeks fast-tracking of high-speed rail corridors, key railway projects - CNBC TV18</li></ul>",
+    "dataSnapshot": {
+      "temperature": "22.4°C",
+      "humidity": "56%",
+      "wind": "7.9 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 57,
+      "pm25": 45.2,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 49,
+      "topHeadlines": [
+        "CM Revanth Reddy To Tour Italy, Davos summit in January To Woo Global Investments - Deccan Chronicle",
+        "Rahul Gandhi rode with gig workers in Hyderabad. Now city-wide strike puts Congress’s promises to the test - ThePrint",
+        "KCR releases collection of poems and songs on his leadership, Telangana movement - Telangana Today",
+        "Revanth Reddy urges Railway Minister to expedite railway projects in Telangana - Telangana Today",
+        "Revanth Reddy meets Ashwini Vaishnaw, urges Centre to fast-track high-speed rail corridors in Telangana | India News - Hindustan Times"
+      ]
+    }
   }
 ]
