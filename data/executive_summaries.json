@@ -633,5 +633,32 @@
         "Ex-DGP lodges complaint over social media ‘propaganda’ on health - The Siasat Daily"
       ]
     }
+  },
+  {
+    "slot": "2026-12-25-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-25T06:40:54.966Z",
+    "timestampIST": "25/12/2026, 12:10:54 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Bus falls into gorge, 19 Sabarimala pilgrims from Hyderabad hurt - The Siasat Daily</li><li>CM Revanth meets Piyush Goyal, seeks nod for Rs 2,050 Cr MMLP at Manoharabad - NewsMeter</li><li>Telangana at Davos 2027: State to showcase 13 industry policies to attract global investments - BusinessLine</li><li>CM Revanth urges Centre to\nfast-track Rs 2K cr logistics park - The New Indian Express</li><li>Metro Phase-2 will be on with or without Central funds: CM - The New Indian Express</li><li>Three ministers may be dropped, six new faces likely in Cabinet reshuffle - The New Indian Express</li><li>Future City crime down 4 pc in first year; POCSO, SC/ST cases up - The Siasat Daily</li><li>Telangana CM seeks Centre's nod for ₹2,050 crore multimodal logistics park in Medak - ET Infra</li><li>MP Raghuram Reddy seeks priority for Telangana heritage sites - The Hans India</li><li>Ramchander Rao corners Revanth over oocyte racket - The Hans India</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Bus falls into gorge, 19 Sabarimala pilgrims from Hyderabad hurt - The Siasat Daily</li><li>CM Revanth meets Piyush Goyal, seeks nod for Rs 2,050 Cr MMLP at Manoharabad - NewsMeter</li><li>Telangana at Davos 2027: State to showcase 13 industry policies to attract global investments - BusinessLine</li><li>CM Revanth urges Centre to\nfast-track Rs 2K cr logistics park - The New Indian Express</li><li>Metro Phase-2 will be on with or without Central funds: CM - The New Indian Express</li><li>Three ministers may be dropped, six new faces likely in Cabinet reshuffle - The New Indian Express</li><li>Future City crime down 4 pc in first year; POCSO, SC/ST cases up - The Siasat Daily</li><li>Telangana CM seeks Centre's nod for ₹2,050 crore multimodal logistics park in Medak - ET Infra</li><li>MP Raghuram Reddy seeks priority for Telangana heritage sites - The Hans India</li><li>Ramchander Rao corners Revanth over oocyte racket - The Hans India</li></ul>",
+    "dataSnapshot": {
+      "temperature": "26.3°C",
+      "humidity": "38%",
+      "wind": "10.3 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 63,
+      "pm25": 35.5,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 53,
+      "topHeadlines": [
+        "Bus falls into gorge, 19 Sabarimala pilgrims from Hyderabad hurt - The Siasat Daily",
+        "CM Revanth meets Piyush Goyal, seeks nod for Rs 2,050 Cr MMLP at Manoharabad - NewsMeter",
+        "Telangana at Davos 2027: State to showcase 13 industry policies to attract global investments - BusinessLine",
+        "CM Revanth urges Centre to\nfast-track Rs 2K cr logistics park - The New Indian Express",
+        "Metro Phase-2 will be on with or without Central funds: CM - The New Indian Express"
+      ]
+    }
   }
 ]
