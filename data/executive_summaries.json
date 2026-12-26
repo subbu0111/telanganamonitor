@@ -687,5 +687,32 @@
         "Revanth Reddy meets Ashwini Vaishnaw, urges Centre to fast-track high-speed rail corridors in Telangana | India News - Hindustan Times"
       ]
     }
+  },
+  {
+    "slot": "2026-12-26-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-26T06:24:45.486Z",
+    "timestampIST": "26/12/2026, 11:54:45 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Hyderabad: 19-year-old killed, two injured in accident on Tolichowki flyover - Telangana Today</li><li>11 injured in fireworks accident during Kozhikode temple festival - The Siasat Daily</li><li>Hyderabad-Chennai bullet train: CM Revanth urges Centre to fast-track 3 high-speed corridors - NewsMeter</li><li>Careless smoking behind half of Telangana’s fires in 2026, 62 dead - The Siasat Daily</li><li>Prime Minister Narendra Modi makes seven appeals for economic self-reliance - News On AIR</li><li>3 years on, Revanth govt marches ahead towards Telangana Rising Vision - The Hans India</li><li>Revanth pushes for high-speed rail links to Mumbai, Bengaluru, Chennai - The Times of India</li><li>Cancel Sunburn if it is a drugs party: KTR to CM Revanth - The Hans India</li><li>CM Revanth urges Vaishnaw: Expedite high-speed railway projects in TG - The Hans India</li><li>KTR questions Revanth Reddy over ‘Sunburn’ permissions, alleges selective outrage - The Hindu</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Hyderabad: 19-year-old killed, two injured in accident on Tolichowki flyover - Telangana Today</li><li>11 injured in fireworks accident during Kozhikode temple festival - The Siasat Daily</li><li>Hyderabad-Chennai bullet train: CM Revanth urges Centre to fast-track 3 high-speed corridors - NewsMeter</li><li>Careless smoking behind half of Telangana’s fires in 2026, 62 dead - The Siasat Daily</li><li>Prime Minister Narendra Modi makes seven appeals for economic self-reliance - News On AIR</li><li>3 years on, Revanth govt marches ahead towards Telangana Rising Vision - The Hans India</li><li>Revanth pushes for high-speed rail links to Mumbai, Bengaluru, Chennai - The Times of India</li><li>Cancel Sunburn if it is a drugs party: KTR to CM Revanth - The Hans India</li><li>CM Revanth urges Vaishnaw: Expedite high-speed railway projects in TG - The Hans India</li><li>KTR questions Revanth Reddy over ‘Sunburn’ permissions, alleges selective outrage - The Hindu</li></ul>",
+    "dataSnapshot": {
+      "temperature": "26.6°C",
+      "humidity": "37%",
+      "wind": "11.4 km/h",
+      "weatherDesc": "Mainly Clear",
+      "aqi": 68,
+      "pm25": 35.6,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 32,
+      "topHeadlines": [
+        "Hyderabad: 19-year-old killed, two injured in accident on Tolichowki flyover - Telangana Today",
+        "11 injured in fireworks accident during Kozhikode temple festival - The Siasat Daily",
+        "Hyderabad-Chennai bullet train: CM Revanth urges Centre to fast-track 3 high-speed corridors - NewsMeter",
+        "Careless smoking behind half of Telangana’s fires in 2026, 62 dead - The Siasat Daily",
+        "Prime Minister Narendra Modi makes seven appeals for economic self-reliance - News On AIR"
+      ]
+    }
   }
 ]
