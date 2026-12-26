@@ -714,5 +714,32 @@
         "Prime Minister Narendra Modi makes seven appeals for economic self-reliance - News On AIR"
       ]
     }
+  },
+  {
+    "slot": "2026-12-26-18",
+    "recovered": false,
+    "fallback": false,
+    "timestamp": "2026-12-26T15:03:17.610Z",
+    "timestampIST": "26/12/2026, 8:33:17 pm",
+    "executiveSummary": "<p>CM Revanth Reddy intensifies New Year traffic checks and conducts prayers at Kondagattu Temple in Jagtial (headlines 4,7,9,11,12,13).</p>\n<p>A 19‑year‑old was killed and two injured in a Tolichowki flyover accident (headline 15).</p>\n<p>A bus fell into a gorge, injuring 19 Hyderabad pilgrims (headline 17).</p>\n<p>BRS has sought ED and CBI probes into the Rs 13,200‑crore Medicover deal (headline 5).</p>",
+    "fullAnalysis": "<h3>📋 Executive Summary</h3>\n<p>CM Revanth Reddy intensifies New Year traffic checks and conducts prayers at Kondagattu Temple in Jagtial (headlines 4,7,9,11,12,13).</p>\n<p>A 19‑year‑old was killed and two injured in a Tolichowki flyover accident (headline 15).</p>\n<p>A bus fell into a gorge, injuring 19 Hyderabad pilgrims (headline 17).</p>\n<p>BRS has sought ED and CBI probes into the Rs 13,200‑crore Medicover deal (headline 5).</p>\n\n<h3>🚨 Risk Assessment</h3>\n<ul>\n<li>Road accidents and New Year traffic checks – &lt;span class=\"risk-high\">HIGH&lt;/span> (headlines 4,11,15,17)</li>\n<li>Fire incidents due to careless smoking – &lt;span class=\"risk-high\">HIGH&lt;/span> (headline 19)</li>\n<li>BRS seeking ED/CBI probe into Medicover deal – &lt;span class=\"risk-medium\">MEDIUM&lt;/span> (headline 5)</li>\n</ul>\n\n<h3>🔗 Cross-Correlation</h3>\n<ul>\n<li>Intensified New Year traffic checks (headlines 4,11) coincide with recent road accidents on Tolichowki flyover (15) and a bus accident (17), indicating heightened road safety concerns.</li>\n<li>Repeated CM visits to Kondagattu Temple (headlines 7,9,11,12,13) occur alongside Jagtial Press Club meetings (headlines 8,10), reflecting focused political engagement in Jagtial district.</li>\n<li>The 62% decline in cybercrime cases (headline 6) and rise in detection rate (42.29%) follow the launch of intensified New Year security checks (headlines 4,11), suggesting operational linkage.</li>\n</ul>\n\n<h3>💡 Recommendations</h3>\n<ul>\n<li>Deploy additional traffic enforcement units and targeted anti‑drunk‑driving campaigns in Hyderabad to mitigate road accident risk (based on headlines 4,11,15,17).</li>\n<li>Launch a statewide fire‑safety awareness campaign addressing careless smoking, especially in high‑risk districts (headline 19).</li>\n<li>Expedite coordination with central agencies (ED, CBI) to monitor the Medicover deal and manage potential political repercussions (headline 5).</li>\n<li>Ensure rapid medical response and coordination for pilgrim injuries from the gorge bus incident and Tolichowki flyover accident (headlines 15,17).</li>\n</ul>\n\n<h3>🗺️ District Focus</h3>\n<ul>\n<li>Hyderabad district – urgent attention required for road safety, traffic enforcement, and cybercrime management as evidenced by multiple accidents and intensified checks (headlines 4,11,15,17,6).</li>\n<li>Jagtial district – needs heightened political and security engagement due to repeated CM visits to Kondagattu Temple and press club meetings (headlines 7,8,9,10,11,12,13).</li>\n</ul>",
+    "dataSnapshot": {
+      "temperature": "23.7°C",
+      "humidity": "61%",
+      "wind": "8.3 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 58,
+      "pm25": 47.3,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 26,
+      "topHeadlines": [
+        "Krishnaiah urges Revanth Reddy to adopt Assembly resolutions seeking 50% BC quota in legislatures - The Hindu",
+        "Revanth lays foundation stone for Dongalamarri-Kondagattu Road - The Siasat Daily",
+        "CM, ministers remember Dr Manmohan Singh on his death anniversary - The Siasat Daily",
+        "Hyderabad New Year Traffic Checks Intensified - INDToday",
+        "BRS seeks ED, CBI probes into Rs 13,200-crore Medicover deal - Telangana Today"
+      ]
+    }
   }
 ]
