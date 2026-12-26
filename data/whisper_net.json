@@ -1,20 +1,68 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-26T14:57:50.640Z",
-  "updatedAtIST": "26/12/2026, 8:27:50 pm",
-  "painScore": 936,
+  "updatedAt": "2026-12-26T20:11:50.009Z",
+  "updatedAtIST": "27/12/2026, 1:41:50 am",
+  "painScore": 954,
   "counts": {
-    "Water": 20,
-    "Traffic": 19,
+    "Water": 23,
+    "Roads": 3,
+    "Sanitation": 5,
+    "Traffic": 18,
     "Crime": 1,
-    "Roads": 5,
-    "Governance": 8,
-    "Power": 3,
-    "Sanitation": 4
+    "Governance": 7,
+    "Power": 3
   },
   "redditStatus": "client",
   "note": "Press layer is pre-built. Reddit Pulse is fetched in the visitor browser (datacenter IPs are blocked by Reddit).",
   "topics": [
+    {
+      "bucket": "Water",
+      "heat": "rising",
+      "title": "Drinking water supply to be disrupted for six hours in Borabanda, nearby areas on Sunday - Hyderabad Mail",
+      "source": "press",
+      "outlet": "Hyderabad Mail",
+      "score": 66,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeXFyTkpJZ0FrTWJlcGc4X0c1QlBHR0ZjeENKdnhFbHk3X3dpYzM5UXNtaGlvNXZXNmdzd3lDaTc3R2dlNlVIV3VYalNxVVlkR1FTMW04ek1yb1d0dUVfMFBYeUNoOTlZbmFSQTBGRHhJVEZNbllSdjV1T0lnYlJpU1pOc1d4NXQtQUE?oc=5",
+      "ageHours": 3.3,
+      "pubDate": "Sat, 26 Dec 2026 16:50:55 GMT"
+    },
+    {
+      "bucket": "Roads",
+      "heat": "rising",
+      "title": "18-year-old killed, two minors injured in Tolichowki flyover accident - Hyderabad Mail",
+      "source": "press",
+      "outlet": "Hyderabad Mail",
+      "score": 62,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOOW5ndEhpZUdraFpQdnFJVHM1TV9RdDlHaE1ZNllONmlOa2RHM2tGdnF1bFNtMXRPejExaldBMmc1Qzh5MzdjblVRVVFzYTh3dGtFbWFsQV9OR0JWdzhKQXBLM21qaVZhNWY2MlRnZHBOR24zUDRySHRkNFk2TVBjNWh3Z0JBcHBRTzdB?oc=5",
+      "ageHours": 1.8,
+      "pubDate": "Sat, 26 Dec 2026 18:26:05 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "rising",
+      "title": "Parts of Hyderabad to face water supply disruption on Dec 27 - The Siasat Daily",
+      "source": "press",
+      "outlet": "The Siasat Daily",
+      "score": 62,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQY2NCZDMzM3BDSFhGMTVGQ2x4S3JEV3BoaFN3bVpXeDE3ZDVQX2ozQ3VDSjBEdkxKZVhDTEpuRktBa0J1dE5hTDlJVmxNamxsZkVteEk5WS15cTBvTGdid0djeTRUa3M5TVV5dV9aVVZMdXVYNE0waENGeXJzWlYwUDJUdmRNSUVFLWR1RFFKNV9ENUU2ZE5V0gGcAUFVX3lxTE1YbHQ2NGRZTGkyVkZsQl85UTcxR1A2RUI1Q0dZS21zNXZHN2hodXc3WGRiRzgwanlYLWw0b21fd3VUUEhLRnYyNTViZk5tOGZsVXZveXJBYjVDOE5aLWpXckh2VllkX00zZWE5bUh0bTBPZGNFd1Y2V0ZuTEt3c3BNR2pIdkFlb21kZlVCbHA4Ym5KOEphajRFcUctVw?oc=5",
+      "ageHours": 2.8,
+      "pubDate": "Sat, 26 Dec 2026 17:24:54 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "rising",
+      "title": "Next 6 months crucial, HMWSSB steps up summer water action plan - The Siasat Daily",
+      "source": "press",
+      "outlet": "The Siasat Daily",
+      "score": 62,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdkJJSG5iUE1YbVVPQmFYR0dnUlBnY3RzX0xyb1ozVmI2VUR6bzdacS04SUUzTEd2SDlFX3dyNWw4ZlUzWmhQMmp0QmhsNUhzYzY1dk5GTVhiYUxnWDh2X2M3OXdrdkF6NkpJei1HZkZYUGJkZXZxdW85RUZ6ZklDMXJ1Vy15dFlTVlI2RTFxbjRNc2MxNHQ0Njhn0gGfAUFVX3lxTFA4NjJYWXFwOGwyZm80SlNYZXZnbzNwUTQ0ZTVpa2l3Q1RNdjJFS0VCQ1Z3cmdZSmNSQ1Y5bl9rSXJTdTVOUkc0eTI1RTIzUVdzVUQ1M1lMeWpZdXRkU3ljUzVMblR1ckhFR21CUGpITWFoSktSczIzZUYwSGVBeEJXbFBsT3ZwMUs4eDdEamxtOW1MSWJnOWtvaDUzaWc5MA?oc=5",
+      "ageHours": 3.2,
+      "pubDate": "Sat, 26 Dec 2026 16:59:12 GMT"
+    },
     {
       "bucket": "Water",
       "heat": "rising",
@@ -24,8 +72,68 @@
       "score": 62,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hNEg1NURHeGN5MnZac1MxcEpiX0F5T09qWEVDc1FNb205Y0hDWU9LVS1Kbmw5V01DX0RVRURzWWtIdWx6QjRfNmk1RkZ1aVJPTkRzTUVDcUZCWWdqNVJoTWUxalgya0oyVUE?oc=5",
-      "ageHours": 0.4,
+      "ageHours": 5.6,
       "pubDate": "Sat, 26 Dec 2026 14:33:56 GMT"
+    },
+    {
+      "bucket": "Sanitation",
+      "heat": "rising",
+      "title": "Trading frauds drain Rs 93.6 crore from Hyderabad victims in 2026 - Dailyhunt",
+      "source": "press",
+      "outlet": "Dailyhunt",
+      "score": 56,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPQWJJVTNfSzdoUkZIUG9OOEJXQ2lBUkIzYjVDN2x4WjV3M04wZjAwWW9udHBnSjZNX2cxV3BrT3dDTEFSRFFObzF2Y0pCRmhTNlNVcVh4TkZsQ2xXQzZEanB0LXRYdjBPaG9pNzBHRHFUMnVzSURGYVVsVkpnTm85YS1SQlE5RGdqandodi1md0E4WGx3aXo4OXo2RURkQzFYRTNyamhaOUlQak5qWG1YY0dYZnVmY21pN0RNS3hUSjRIbTdWNVpHSlFQLUhBVjdkUXB2LTNGejlILUJOb0hEZU45QW5BdURqVzhN?oc=5",
+      "ageHours": 2.1,
+      "pubDate": "Sat, 26 Dec 2026 18:08:16 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "rising",
+      "title": "Hyderabad water supply faces summer stress risk - urbanacres.in",
+      "source": "press",
+      "outlet": "urbanacres.in",
+      "score": 56,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1odVNyVE9abVpCMk1aTV9tMXZVSDdxZFgxbjJxaTBTTmZScDc2UWdTb056dkxVTXhQM1g4ZFh6aXRzZUk0c0pyM0FwT0ZtNjkwU2owalUydXdUeE40ZFQ2RlFWX0tRSmt6aWx3Mk1tOWJhamstSlEydQ?oc=5",
+      "ageHours": 4,
+      "pubDate": "Sat, 26 Dec 2026 16:14:22 GMT"
+    },
+    {
+      "bucket": "Traffic",
+      "heat": "rising",
+      "title": "Hyderabad Traffic Police Register 62 Drunk Driving Cases - INDToday",
+      "source": "press",
+      "outlet": "INDToday",
+      "score": 56,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQmVpMzlKUzdkSl96emNFdUdHblY1ZDNCM0tGSTVqZUE3Vm1KOEoySjRPcm96Y2tlLWtHeXBQUHRZNXZHQy1yV0VJVnZuZjlEOUpnOTFjV2pqZ0ZIVmdCQkRVc3JkVENwaDVNMjR5dXlZWFlWdTdBSS1jV0ktWUJFUUhFdXc?oc=5",
+      "ageHours": 4.2,
+      "pubDate": "Sat, 26 Dec 2026 15:58:34 GMT"
+    },
+    {
+      "bucket": "Traffic",
+      "heat": "rising",
+      "title": "Hyderabad Traffic Police Book 22,869 Cases In One Week - INDToday",
+      "source": "press",
+      "outlet": "INDToday",
+      "score": 56,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdkNwYXRPV1JraGw5R216SlRueGZ5ZnBndV9QRWd4a1BnU2hBLWtaVEVqdkpoMlhqMmFvbUNnSS1EdFJobm5tR2ZjWEI5d2tNU1RNWUNuVWlOdUQ2eGp6RDhDLWdRcW5aTXA1bmQ0WWpjRTNIS1o5emwxTE9EbUwydA?oc=5",
+      "ageHours": 4.3,
+      "pubDate": "Sat, 26 Dec 2026 15:53:33 GMT"
+    },
+    {
+      "bucket": "Traffic",
+      "heat": "rising",
+      "title": "Hyderabad: 22,869 cases of wrong-side driving in six days - The Siasat Daily",
+      "source": "press",
+      "outlet": "The Siasat Daily",
+      "score": 54,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTERoZzZvYzNSanI4V002TVE1bFhnZFhvRXJ2aXBocV9PLVBOaFYyODJSSzhKZmRBUE1RSzYwaG5DVU5QekNsRlpHTnVHTFpiYWZ5UllxOTNoZXlKTEt5eC1EZmU5emRlbVpYc2R6TElQcVh1UFV4THNldy03U1NEZ0N5UGk1X3AyLXF4cXNQSjnSAZYBQVVfeXFMTXhlLVkyQjIzZVpiUmJjbWxjREZKcDNMNWdJVXJiVDdDZ1dHY0JoX3BZeTdTN3Fkel80YUlYaVVlTkp1SmxCMFBIX0RPWnFfb01VWTFpbUs1aGRJWElqNzVwbmJfTDI1TEw3MTBPYlJRM2FSTjIwbktXeThwRWYwRFhEbDFCTElFU2d4MlRwREV3OERpTEpR?oc=5",
+      "ageHours": 4,
+      "pubDate": "Sat, 26 Dec 2026 16:14:35 GMT"
     },
     {
       "bucket": "Water",
@@ -33,10 +141,10 @@
       "title": "EFLU to resume offline classes from January 4 amid acute water shortage in Hyderabad - Telangana Today",
       "source": "press",
       "outlet": "Telangana Today",
-      "score": 62,
+      "score": 50,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1DcHJrNjU3dGphZjRfVTQtU2RjbkdXcFFlRnJwNldURHdIa0NTT2N0THRIZzJGV0p2ZHAzYWhvT1lZY3B2UldfbmQtMEN2bUNhSngyeFBHbDRpVHNIVXNGY200eExJYkhENGhhbVJwRWRnUmJrX203eHJ4SXc?oc=5",
-      "ageHours": 2.5,
+      "ageHours": 7.7,
       "pubDate": "Sat, 26 Dec 2026 12:28:49 GMT"
     },
     {
@@ -45,11 +153,11 @@
       "title": "Telangana traffic bureau to get 40% of challan collections - Hyderabad Mail",
       "source": "press",
       "outlet": "Hyderabad Mail",
-      "score": 62,
+      "score": 50,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONHRSRjdkUXEyRkJnOEw3R1ZnVzdJTk5GVXZqU1VsbFdlaUhMNzYzbWhMYjRRZ3ljOXRWRlBnN0w1V3A5cFZhSDBsOE5LMVk2NmZvOEs2TzA0bDVGYzJBWVFWT2o3eXgtQmQtNHQ0d2paZnh3Zzl2OHdIYzUxeC1OWUVnSWhiT0J0NFlWZw?oc=5",
-      "ageHours": 3.5,
-      "pubDate": "Sat, 26 Dec 2026 11:26:03 GMT"
+      "ageHours": 8.4,
+      "pubDate": "Sat, 26 Dec 2026 11:45:29 GMT"
     },
     {
       "bucket": "Traffic",
@@ -57,11 +165,35 @@
       "title": "Hyderabad police step up New Year checks to curb drunk driving and road accidents - Telangana Today",
       "source": "press",
       "outlet": "Telangana Today",
-      "score": 62,
+      "score": 50,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA3Q3dseWF2TUI4YS10YmViSG9WajBqQmZHaVI5ZkhsV2NBTTZtVGJsTVdFUUExR1dfSlRtMzVXMmp2Sl9pV3ZRd1lZamZRQlQ2NWF5Y2VPTmV4OTJhUzZwck5YYzJUTDA3?oc=5",
-      "ageHours": 4.8,
+      "ageHours": 10,
       "pubDate": "Sat, 26 Dec 2026 10:12:10 GMT"
+    },
+    {
+      "bucket": "Roads",
+      "heat": "hot",
+      "title": "Cyberabad commuters seek regular action against road, footpath encroachments - Hyderabad Mail",
+      "source": "press",
+      "outlet": "Hyderabad Mail",
+      "score": 50,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRHRSQVllR21JUkRQUnRSNzZlQkE5UHU0cjBScGdXLW1SOU8tSmFZeFRuWWJwNnBlQjNFV1lVNTNfMU9aMW1SLVZnbi1lVnh2V21fMmZOQmVHYmVya1RTT0IxS3RTYkVPdVdPenI5M3ZjY2QxeW1jbkdyVWNJTXRLamM3U1NReTY2YUQtSldNaw?oc=5",
+      "ageHours": 12.9,
+      "pubDate": "Sat, 26 Dec 2026 07:19:54 GMT"
+    },
+    {
+      "bucket": "Roads",
+      "heat": "hot",
+      "title": "Hyderabad: 19-year-old killed, two injured in accident on Tolichowki flyover - Telangana Today",
+      "source": "press",
+      "outlet": "Telangana Today",
+      "score": 50,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4zQk94b0pUNTRCZmF4Q25Xc2pheFdkczY3WEo5YUptQ3BPRVJ0OUtQdXlZVEdHMlRtMUx2bnZqSVFfN1UweUllTnkzWQ?oc=5",
+      "ageHours": 14.1,
+      "pubDate": "Sat, 26 Dec 2026 06:02:51 GMT"
     },
     {
       "bucket": "Crime",
@@ -69,10 +201,10 @@
       "title": "Hyderabad Police book individuals over fake reports on former DGP’s health - Telangana Today",
       "source": "press",
       "outlet": "Telangana Today",
-      "score": 58,
+      "score": 46,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Za2tTRlpBeVM1aWRmT2FCaEJ3V0M0Rk1Jb3Ric19EY0dqQmtrOTBjWlk0ZEVRdm1WYmhIRXZhV2ZiN05KdHlFbHZmRmprSlk?oc=5",
-      "ageHours": 1.7,
+      "ageHours": 6.9,
       "pubDate": "Sat, 26 Dec 2026 13:18:14 GMT"
     },
     {
@@ -81,23 +213,11 @@
       "title": "Hyderabad hotels face water shortage as demand rises - Hyderabad Mail",
       "source": "press",
       "outlet": "Hyderabad Mail",
-      "score": 58,
+      "score": 46,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxObUFzMjhLNnYyRkF3cG9XcU5la2J0VnpudS0zRzBacEh0YlNNcDNSSzQyaDh2ZGdWSEJ1Yk9zY3JIMkczaWJnNDF6MVpKU0R5cDFRWGQzb2RPY1pKX3pNMHFPQ3ZCbE9nVjlld1EwVnlIeEhsRzVZVFk3ZTYwSDA4ZmpDWQ?oc=5",
-      "ageHours": 3.7,
-      "pubDate": "Sat, 26 Dec 2026 11:16:23 GMT"
-    },
-    {
-      "bucket": "Traffic",
-      "heat": "rising",
-      "title": "Hyderabad New Year Traffic Checks Intensified - INDToday",
-      "source": "press",
-      "outlet": "INDToday",
-      "score": 56,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zdkd6elI0UnhrODJPVHBLUHlpTVFfU1pYUXZiUWtuMndGSDhENURyRHJMR1RFS0N6QWprcHhsUVA3SXozZzhHRjRIM0VaZEFSZ1gwVl8wOXdUbEw5ZTFJdXctUUtoZFdiMmZJVUdJN2Q4ZGQ4dGc?oc=5",
-      "ageHours": 1.7,
-      "pubDate": "Sat, 26 Dec 2026 13:12:56 GMT"
+      "ageHours": 8.9,
+      "pubDate": "Sat, 26 Dec 2026 11:15:27 GMT"
     },
     {
       "bucket": "Water",
@@ -105,106 +225,58 @@
       "title": "Hyderabad water crisis: Singur, Manjeera supplies dip; HMWSSB sounds summer alert - NewsMeter",
       "source": "press",
       "outlet": "NewsMeter",
-      "score": 56,
+      "score": 44,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPMm1vOXJRX2hYbERsUG0zX3BvNFM4RWJvYTh4MUQ4MklrdWZMNkdlMkRUOG42Z1JkOUdqUFN0SXZSdmxhUHNzMzFWaldScHlCcWRxdy02X0xuUlExb3p4M0RnY1RmdUxSd29TeGp3TzIySUZneDdubnNzWW5FMmczdmhtTzVPWUlhVDRUbVNiZVd3a3JfcEwyVU4wUWNHUUVPLUxmZUJuRlVFZml0R3lhZVBIZG1iTzg?oc=5",
-      "ageHours": 1.8,
+      "ageHours": 7,
       "pubDate": "Sat, 26 Dec 2026 13:10:34 GMT"
-    },
-    {
-      "bucket": "Water",
-      "heat": "rising",
-      "title": "EFLU to Resume Offline Classes Despite Hyderabad Water Shortage - Urban Acres",
-      "source": "press",
-      "outlet": "Urban Acres",
-      "score": 52,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBGN2NBYmx3WGdzcjlGWGdZSVkxMU1Fbmx3NUVzTkg1Z3lna0ZXd3hFcm9fRHJlU3lkYmhaTnNOUEwtcFlVaXFvTEdyTGVDUFBDb1BtelF0MXNoS2hOR18xYW1KS19oSHg5SURPMzBPclNLaGRkRGJZNHVB?oc=5",
-      "ageHours": 2.3,
-      "pubDate": "Sat, 26 Dec 2026 12:36:52 GMT"
     },
     {
       "bucket": "Traffic",
       "heat": "rising",
-      "title": "Hyderabad traffic curbs planned for New Year celebrations - urbanacres.in",
+      "title": "Hyderabad New Year Traffic Checks Intensified - INDToday",
       "source": "press",
-      "outlet": "urbanacres.in",
-      "score": 52,
+      "outlet": "INDToday",
+      "score": 44,
       "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Iek5lS3VqT2Zya1Y2LTZBbktneXNCLVpnOFAzWlVTNkRWNG85X0JNcmRiTW5TeG5jalE1UkVhNlhkM0lrN3JINXdCZElKMlh0YWE5X3FTelY4NHNnZl9FYm9EWDRSRzZoLU1EZ3F6Y003NVk4SHNhdU13?oc=5",
-      "ageHours": 4.6,
-      "pubDate": "Sat, 26 Dec 2026 10:23:29 GMT"
-    },
-    {
-      "bucket": "Roads",
-      "heat": "rising",
-      "title": "Cyberabad commuters seek regular action against road, footpath encroachments - Hyderabad Mail",
-      "source": "press",
-      "outlet": "Hyderabad Mail",
-      "score": 50,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRHRSQVllR21JUkRQUnRSNzZlQkE5UHU0cjBScGdXLW1SOU8tSmFZeFRuWWJwNnBlQjNFV1lVNTNfMU9aMW1SLVZnbi1lVnh2V21fMmZOQmVHYmVya1RTT0IxS3RTYkVPdVdPenI5M3ZjY2QxeW1jbkdyVWNJTXRLamM3U1NReTY2YUQtSldNaw?oc=5",
-      "ageHours": 7.6,
-      "pubDate": "Sat, 26 Dec 2026 07:19:54 GMT"
-    },
-    {
-      "bucket": "Roads",
-      "heat": "rising",
-      "title": "Hyderabad: 19-year-old killed, two injured in accident on Tolichowki flyover - Telangana Today",
-      "source": "press",
-      "outlet": "Telangana Today",
-      "score": 50,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4zQk94b0pUNTRCZmF4Q25Xc2pheFdkczY3WEo5YUptQ3BPRVJ0OUtQdXlZVEdHMlRtMUx2bnZqSVFfN1UweUllTnkzWQ?oc=5",
-      "ageHours": 8.9,
-      "pubDate": "Sat, 26 Dec 2026 06:02:51 GMT"
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zdkd6elI0UnhrODJPVHBLUHlpTVFfU1pYUXZiUWtuMndGSDhENURyRHJMR1RFS0N6QWprcHhsUVA3SXozZzhHRjRIM0VaZEFSZ1gwVl8wOXdUbEw5ZTFJdXctUUtoZFdiMmZJVUdJN2Q4ZGQ4dGc?oc=5",
+      "ageHours": 7,
+      "pubDate": "Sat, 26 Dec 2026 13:12:56 GMT"
     },
     {
       "bucket": "Water",
       "heat": "hot",
-      "title": "Tanker bills soar in Hyderabad as taps run dry - The Hans India",
-      "source": "press",
-      "outlet": "The Hans India",
-      "score": 50,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHZDZjBkTmZNVXgzMm1IRTg1cXRpclh6QXJCZndXVXEtUXozbllhZ2NRNHo0VmhuLW9HNHowWldGNW9BWmE0Sm9pLVQ0SmZ3VkozdDdCRmFNUVk4S09MbVlvVFBHTzgxdGwzMVYxWVlQZDhBX2tNQ3IyT3h5ZWRGWU0wZXhoN1owTXNTOXRmQnJJZTFzWmktSklwQmM1VUpVcEhNcHV6d3jSAa4BQVVfeXFMTXdSVjlsTXk3R3ZfbTNtNUx3OXUxYzdLdmpma25GbGtmQUw3aTZTYkg2U1BhZEY0UTRHeVhZOXczd01haHNOU0FHSUlnTnpfMlZUU3NfWlZOdXNCOHNpVm1ROEhzMWI0dFU0bFc0OHNGNFAzcC04UVBQQXpWdVhXRzlZWXNnODgxX3J0ZVIzNFFxWVk0TFQyc0k5dVMyUi1iRUM1ZXJCMGN6WkVTTk9B?oc=5",
-      "ageHours": 19.1,
-      "pubDate": "Fri, 25 Dec 2026 19:49:58 GMT"
-    },
-    {
-      "bucket": "Water",
-      "heat": "rising",
       "title": "A city running on borrowed water: Hyderabad stares at 200 dry days in 2027 - The Times of India",
       "source": "press",
       "outlet": "The Times of India",
       "score": 44,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQQ3UzcmRsbEVjdFJ5U2dORUlKdTVrLXZEaTJiS1NNbmItX0VwVmVSM2pROHE3Unp2TFVFcUZoUEI4RGdTRnJnTklsT21BZ2ZqOXRJNmV6a2Z4T3RmZ1FCMGNKYTJGNldQUS1FSWN6Z21lOG95S202S1ItcTE4ZF95TTV6TUQ3UzRCbXF2VFZwWG9nSnk4c1hhRjVqOWJpZVlOQ2dLNFYtM1JqZ1JyZHJWMHE3RUFqYnlxU1pRMTJDUmFEU3Fxb3hGS3QzOGVOdWdPYmloOHJqeFF1ZUI5LWo0VXBLV2Q?oc=5",
-      "ageHours": 8.3,
+      "ageHours": 13.5,
       "pubDate": "Sat, 26 Dec 2026 06:40:00 GMT"
     },
     {
       "bucket": "Traffic",
-      "heat": "rising",
+      "heat": "hot",
       "title": "Bus falls into gorge, 19 Hyderabad pilgrims injured - The New Indian Express",
       "source": "press",
       "outlet": "The New Indian Express",
       "score": 42,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSlFfamNRd2pGU2QtUVNqV3oxNFBSOVhGeDVnRzV1MkRaS0NHSGVfVnNJa2hoRjNGY2RBaEwzNWRWbzU1VXZiTUZkcHJOSi1vZDNteDJJX000LS1UazUyRk5YUl96bDVNcEthUlliYmdiSDkyNnlyVlRZblFvTUR0c2hxNXNjWHJGdGlvM3Ftal9hTjZiUmpvQXdHN25LN1B0QXZFanlmNXRLSXZZR2fSAbsBQVVfeXFMT2IzN0FsZW9ZSjdERXoyTzJFdnBSTFlKREthaWhjQTNSSUZxUGFJc0hBcnlKUWZMSHhvdEpQaEt0WEl6bHA0VDB5RUhyaFVkTG1jcjJLTGxFTk1Ha2JOV1NJYkc5ZXJ5TC11bENSaExjaF85b2dDbS1hZkFWcEVMMHRnNzdQOTJGSy1VOXFxQ20zS1NqWVBCZmxELWdkYlpaVlZWeHU1enFFR25QZXQ4MFRiQmhEMHBQdk9FQQ?oc=5",
-      "ageHours": 11.5,
+      "ageHours": 16.7,
       "pubDate": "Sat, 26 Dec 2026 03:27:28 GMT"
     },
     {
       "bucket": "Governance",
-      "heat": "rising",
+      "heat": "hot",
       "title": "Student booked for morphing\nfemale classmates’ images using AI in Hyderabad - The New Indian Express",
       "source": "press",
       "outlet": "The New Indian Express",
       "score": 42,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObFhRaDM0NE4yVUxOU3d5YTFNYU1sWmRGU3BGQ1FnVzZkdzVWOHo4bUJzX1NwbXBfRjUxdE5DZ2lwbnVxd3NNZnd2ZWRyckE3OTNScHVrSGN3NEFIS2RNa1R4YzZMY1Q0Sm52VUVNTWFJSVliOG1DUjNZM3BsSU1iV0tISU5NdlAwMGNjLVpzRDczU3JwNzRpcXBYc0dmODRTLWRiaHRiSHY5dWtKTmwxaWNQbXUwNkhxN0QzN0dDazYtT3U1Z0RqY3lZTTlJWjg2MFHSAd8BQVVfeXFMTXllMXBUTFJrU19pZDZoTDR3Zm05RERweUp5V2pkRTVmODBqUEVRU1VXd3J1X1AtUndhbUwtNWNsQzdPLXJMV2JNeGZfa2Ztdk9ab3FBTzRxVHFiNVB3Z2wtUHJEZXBuZUhkbzNUaVFKcGNrSk9HMUZwUHcxR3diT1ctbW1KZVVOcl9udWhIN0JCTWVCTkViT3lSX1dPelFHRmk0MkJadUF6MmUxNjNYMnRnWnk1QzZEZ3IxZFdFT3R0ZFhIR2tGZE5WRjZZSWpROHlxb0dfY1VEQVJaU01kZw?oc=5",
-      "ageHours": 11.8,
+      "ageHours": 17,
       "pubDate": "Sat, 26 Dec 2026 03:11:05 GMT"
     },
     {
@@ -216,7 +288,7 @@
       "score": 42,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRFZEUjhVdHFLbkx6Y1hJeG1uMGlzRzZ4LWYwbDFhZDAya1JjZnZSVm5wMEZFRjEyZ21FYjAzY1I1bGVXNG5jNUFqOW9kNkx4VTE2eFpkWDY0MnVKVldHYThUV1hnQmJEWU00aHNxU2Z1UGtjRy1tWmxOa3Uzc0pFQQ?oc=5",
-      "ageHours": 12.4,
+      "ageHours": 17.7,
       "pubDate": "Sat, 26 Dec 2026 02:31:22 GMT"
     },
     {
@@ -228,44 +300,56 @@
       "score": 42,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRDhoWFBwWTd5VkpuQURxN0JnUnFpVVR0ZDN0djhKUkFITGg4UjE2VGdNdGUxTGs0bkFKOFF2a21fUC1oQi1PU3RmMUlwdGRPTlROSlRzLXpyWGoyR2o5ZGVtamFZYm5IbmpwZldhYVI2RDlqUHZseE1kREdubzkwQ21waUt2WVo0VXBzak9ZeHhBZm8?oc=5",
-      "ageHours": 17.2,
+      "ageHours": 22.5,
       "pubDate": "Fri, 25 Dec 2026 21:42:54 GMT"
     },
     {
-      "bucket": "Traffic",
-      "heat": "hot",
-      "title": "19 Hyderabad Sabarimala pilgrims injured as mini-bus falls into gorge in Kerala - Hyderabad Mail",
-      "source": "press",
-      "outlet": "Hyderabad Mail",
-      "score": 42,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaV9JcDR4REdvcnFmRTVYMURtSHNIRjRUWHNrSWw1T0Q1ZWVyQ1JxSzlPXzhlVFZSTjI3RHdZams4SlY2bG9xQTYyeGRMRDh2MDVmYWF1RlRMTzQ1eWlNVzFlSTVycnYzSmstdThMSUZpemNtRnlXR1puUG50NXItdjhjbENmRXo3NkhVckJpUnNVbHlld2c?oc=5",
-      "ageHours": 21.6,
-      "pubDate": "Fri, 25 Dec 2026 17:23:29 GMT"
-    },
-    {
-      "bucket": "Sanitation",
-      "heat": "hot",
-      "title": "TG SAFE raids biryani joint in Hyderabad, orders closure - The Siasat Daily",
-      "source": "press",
-      "outlet": "The Siasat Daily",
-      "score": 42,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcER2b25iSy0zWG90SmNNdDRtQXFrYTM4WW5vTUx1WTRXZXVJQWx5dFhkZ0dRREoyZFlQOTM0MjFFcFVqZnFYVWdHcHVKRDgzTVNMMWcwUDN6cWd3TVJ3Q0ZFQTVTRnduRWIxYzA4THFCejJTWEVUZzBYamtKSXdXOC13b0M1VmZGWEFjVEZQaVLSAZYBQVVfeXFMTnN6aGNuZVJ0RzVWWkdETzVLRWpSeGJrYXdrLVBkMjY2andmZEJoVEY0cEZFYkw4UlRrTFJHdEE3MjNEV191ZlV2UDQ5YS03Q1J0dl8tZzk4N2doN1RiRTRZOVBIWkFmUnFENFFpZTc0RkQ2QWd2WDNRS3V4bHlFYU5VMTVGWjJjNDF2MXVNaDJhaUx5dlNB?oc=5",
-      "ageHours": 22.5,
-      "pubDate": "Fri, 25 Dec 2026 16:27:00 GMT"
-    },
-    {
       "bucket": "Water",
-      "heat": "hot",
+      "heat": "warm",
       "title": "HMWSSB sets 15-day deadline to expedite additional 21 MGD water supply from Osman Sagar - Telangana Today",
       "source": "press",
       "outlet": "Telangana Today",
       "score": 42,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE04ZGpVd0R5a0dTNm1DMjNua2Z5V0pkelhaeHBGU3FxNEFNVl9JSllwUFliZE52TWtUOVpqUDlxLWh6ZTVlTnM4d0x4WkJ0eGVYV2xFVWVmVkpCd1RLdkVGQ3owY3R2NjJiWk04?oc=5",
-      "ageHours": 47.3,
+      "ageHours": 52.5,
       "pubDate": "Thu, 24 Dec 2026 15:40:21 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "rising",
+      "title": "EFLU to Resume Offline Classes Despite Hyderabad Water Shortage - Urban Acres",
+      "source": "press",
+      "outlet": "Urban Acres",
+      "score": 40,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBGN2NBYmx3WGdzcjlGWGdZSVkxMU1Fbmx3NUVzTkg1Z3lna0ZXd3hFcm9fRHJlU3lkYmhaTnNOUEwtcFlVaXFvTEdyTGVDUFBDb1BtelF0MXNoS2hOR18xYW1KS19oSHg5SURPMzBPclNLaGRkRGJZNHVB?oc=5",
+      "ageHours": 7.6,
+      "pubDate": "Sat, 26 Dec 2026 12:36:52 GMT"
+    },
+    {
+      "bucket": "Traffic",
+      "heat": "rising",
+      "title": "Hyderabad traffic curbs planned for New Year celebrations - Urban Acres",
+      "source": "press",
+      "outlet": "Urban Acres",
+      "score": 40,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Iek5lS3VqT2Zya1Y2LTZBbktneXNCLVpnOFAzWlVTNkRWNG85X0JNcmRiTW5TeG5jalE1UkVhNlhkM0lrN3JINXdCZElKMlh0YWE5X3FTelY4NHNnZl9FYm9EWDRSRzZoLU1EZ3F6Y003NVk4SHNhdU13?oc=5",
+      "ageHours": 9.8,
+      "pubDate": "Sat, 26 Dec 2026 10:23:29 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "hot",
+      "title": "Tanker bills soar in Hyderabad as taps run dry - The Hans India",
+      "source": "press",
+      "outlet": "The Hans India",
+      "score": 38,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORHZDZjBkTmZNVXgzMm1IRTg1cXRpclh6QXJCZndXVXEtUXozbllhZ2NRNHo0VmhuLW9HNHowWldGNW9BWmE0Sm9pLVQ0SmZ3VkozdDdCRmFNUVk4S09MbVlvVFBHTzgxdGwzMVYxWVlQZDhBX2tNQ3IyT3h5ZWRGWU0wZXhoN1owTXNTOXRmQnJJZTFzWmktSklwQmM1VUpVcEhNcHV6d3jSAa4BQVVfeXFMTXdSVjlsTXk3R3ZfbTNtNUx3OXUxYzdLdmpma25GbGtmQUw3aTZTYkg2U1BhZEY0UTRHeVhZOXczd01haHNOU0FHSUlnTnpfMlZUU3NfWlZOdXNCOHNpVm1ROEhzMWI0dFU0bFc0OHNGNFAzcC04UVBQQXpWdVhXRzlZWXNnODgxX3J0ZVIzNFFxWVk0TFQyc0k5dVMyUi1iRUM1ZXJCMGN6WkVTTk9B?oc=5",
+      "ageHours": 24.4,
+      "pubDate": "Fri, 25 Dec 2026 19:49:58 GMT"
     },
     {
       "bucket": "Water",
@@ -276,7 +360,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9pRW1oWm52UTJCNm9TVkJKck0yeXd2S3hBRkFIQ0s5bC1pS2VVWWVOZE0ydHdJQTc0STJDVWd2Y0lDeTlVMjczSjV1QW5ESEdTMjAxVjRDQklVTUNCNnpmYkxmeU12RnFoei1vUEdTVnRRbUtFWXpJZHE4QQ?oc=5",
-      "ageHours": 29.2,
+      "ageHours": 34.4,
       "pubDate": "Fri, 25 Dec 2026 09:45:47 GMT"
     },
     {
@@ -288,7 +372,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTURZZkxtV0xCMFVjekhsTkE4d1FheHdlZW5iZ2stVG1sS2FnTTB4VWVJUktoUklkbFJJcGFQMllWX2NXbVl1QklORFZXRFhmemV6dUxvd2ZqbmpQYW9tY2Iwbm45cXAwUWY1SUFLeG1rQjk1enFEd3pjYXB6Rk9oQkpaNWQxdmNpWjBEcG52eUVJQXBCWkFCSg?oc=5",
-      "ageHours": 33,
+      "ageHours": 38.3,
       "pubDate": "Fri, 25 Dec 2026 05:56:23 GMT"
     },
     {
@@ -300,7 +384,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOTGU3VWV4YkdTelJoVVg5QUZzZnhCcVVFOVdUSkhCN2t0eDh1NXBMbWEtcDFnd0piTFNmdjZOQWtDQVc5RmVZOHpKUDBZQmllQWh5eDBIWlBCRXF3NmZFU1N3THoxbEFxa2dibVk2OC1pSXlKY3FZUHNDZVhCRUI2R3pJczcyeUc0MXlRRy05X3Ixa1dLNTRkbFVIM0M2UUdTaEFjVkY2N0Jrc2IyM0JqVWZuRQ?oc=5",
-      "ageHours": 33.3,
+      "ageHours": 38.6,
       "pubDate": "Fri, 25 Dec 2026 05:37:28 GMT"
     },
     {
@@ -312,7 +396,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeFczc251STdMaWFDQWJhN1I2RXRIcGY3TlZNdTZjM2pZcW41cG13WmJSY3VoaU5Hc01Xam55Rjc5YVJpRUt4aWlvUFAxQ2hHRmx1dGV3RFBfd0tyX2VINy1UdlNXU0ZaZU1FQUN6bVR3TGlTYnU2NC1tWVdCWmxZdzhWSUFkbGhQLTNTd1p1UFkyYnY4U3hHU2tLS0ZZWDE4cEpNRTlnSjhEbGQ1RDZr0gG0AUFVX3lxTE9sR0xvYmhOU21QRHRNc3VnTFVlcXpSMG9lVFVEbDVHNzBsTTR3S2NxNU1VMUFDRWlzMTRDZDFyZHNlMUZVNHlQcWZKelM3ZnprcjBkRDU3SHUydWxvc1Noc2hjQ2Y2dW8yaVZXVEJrOGN5QWVCMFNDaFF0UmFsYjJPQlMzd3gyVnZiczM0cTc4TjBSM1FXSno0Q2ZsVmpoNWNkZ043S0JBQTlLenVUOGVqNENWMw?oc=5",
-      "ageHours": 39.5,
+      "ageHours": 44.7,
       "pubDate": "Thu, 24 Dec 2026 23:30:42 GMT"
     },
     {
@@ -324,55 +408,55 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTEV6azFCNWdHU1doMEJseUpKWlJtSS1BMmx5YUY3WHhJbmRXWjViMlpNeEdQSWdjRUNvY3dXMmVtZTZEcUhRRHFWVTFqZWplR0lzVEFyWlVLTktRRWtrVWppbjZRbnhUMTRrOERFa0VubWlwRk9QM1RWbk02MGpPa1Y4QkF4c0V0WDg0Q3VucnVWWXFaVTZKb0wwS2lvVEhJSFNRatIBqgFBVV95cUxORUd4SVNBdWRxWkRybkdkTF9aWl9pNW10S1VmN0JIQ2lGUXNkY2pKY1ZwaERnOVNCcEdYWENFSHNrV2t2aEplSWg4Y184eFNYd0ZXdXNnMm9iZmFUaHRxdHUyR0N1SUNscFhCTE8tVFdlSGpZN1VnTWdwU2dETDRFa1BVZjlfMTMxbk85aFFoWGhSNzNBRjdLYlF6YzN0WkI0YmFDdUY5NkxIdw?oc=5",
-      "ageHours": 39.7,
+      "ageHours": 44.9,
       "pubDate": "Thu, 24 Dec 2026 23:15:25 GMT"
     },
     {
       "bucket": "Water",
-      "heat": "hot",
+      "heat": "warm",
       "title": "Hyderabad water supply concerns grow as Singur, Manjira hit dead storage - Hyderabad Mail",
       "source": "press",
       "outlet": "Hyderabad Mail",
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNGR6bjF6MnlnVUc0aFVpNHN4bVF6MGVNYk1XQzZnVmM4M0VweU5aRDJsZUZrelM1YWxsSEM2QUIyZFREdmkyX3JUMVZvZzNaakhPaE1BQVloaUp5SUl4ZkdGVmplVW1VY0o5NVJtTzlSRmkza1QxV2hiZ1FFWndnVlRsZTJoUUZVbC1kZ283VUtfdw?oc=5",
-      "ageHours": 43.6,
+      "ageHours": 48.8,
       "pubDate": "Thu, 24 Dec 2026 19:21:37 GMT"
     },
     {
       "bucket": "Traffic",
-      "heat": "hot",
+      "heat": "warm",
       "title": "Cyberabad announces one-way traffic restrictions near Calvary Temple on Christmas - Hyderabad Mail",
       "source": "press",
       "outlet": "Hyderabad Mail",
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSWROQW93SkZDTE9wWGtVYVhrRXRMOXBSUXd4Y1lRQTd5U05lU3dOSHZxWE5JdTdLY3kzNG5JTFU5cEJ6RmZfM2dOdjdZR2JvYXNsS2lHaU1nd2dFVFBRTnp3bXlWLTFJTy04MHVkU2U1Rm9BMFo2clM0UnRxaFlYejhKa0V2dnEySUFaSUc3QXo?oc=5",
-      "ageHours": 45.4,
+      "ageHours": 50.6,
       "pubDate": "Thu, 24 Dec 2026 17:36:23 GMT"
     },
     {
       "bucket": "Water",
-      "heat": "hot",
+      "heat": "warm",
       "title": "HMWSSB plans sewage works to protect Golconda Fort, Naya Qila ahead of monsoon - Telangana Today",
       "source": "press",
       "outlet": "Telangana Today",
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XV3otY1hfbHNhVHVVN1ZyUVdfUmVOLUtOWmpUVmlpb0JnV3ExLXU4T1hMWV83bk9kYllkeGRUdW5HM05iS0o1VHJXMDRBR3NDWGRfS3NTdEgwMUtELUswRjlMdV92ZGI0VGpwemN3?oc=5",
-      "ageHours": 46.9,
+      "ageHours": 52.1,
       "pubDate": "Thu, 24 Dec 2026 16:05:39 GMT"
     },
     {
       "bucket": "Governance",
-      "heat": "hot",
+      "heat": "warm",
       "title": "JNTU Road footpath encroachment forces pedestrians onto road in Kukatpally - Hyderabad Mail",
       "source": "press",
       "outlet": "Hyderabad Mail",
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeXlkRmNmTUxqbkFwRFh6ajNad1dzV2NCSEh3b1I5V3FIWUZneHhFbzZVWWtuS0JXZWhzdVhiYWhnWkx0UmYtY2dhY0ViNEh2d1BHUnJkZnJwTmVMOU9DdHFpNkU2Wm5ldkpuNlJEbjlPSDdSWS1wcmtYYTR3SkdNdEsxQ1g2UQ?oc=5",
-      "ageHours": 47.9,
+      "ageHours": 53.2,
       "pubDate": "Thu, 24 Dec 2026 15:01:11 GMT"
     },
     {
@@ -384,20 +468,8 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPN0VQemg4TXpwNHRUTFN2aUNzcFJUZDA1MS1ON2NlMDlLOTN1QnB1eDBQWXhMUkJRRWgxclM2YTJuYmxSSnpPWnl4S1lfb3MyREhYNE1mNENZc3dGN3NwWUpteTh4NlJVdkVONTBmMTFwVEE0UG5tSDRUbTE3LWVtemw3Z1haSnRMUFNiN1ZPc3U3WnJkTXJsdURlVdIBoAFBVV95cUxQTFA1cDZmbXlfYThTcnZwOXlQT3BHZGRLX0Qxek40aXRnUjZQcV9RZGgybHRhRzRzZFZtdnJ6QWd2SzJwdTFGaXFqTGozU3RtRVRZZzgyYXlqYjBwUXpxRG1fS0hQSnk1V3NiaVB3R1hGWkJYX0lwSlBBSjZlc0F6RkFRcWtsWmtDRUFMRE5XQ0t0cFdweUNpZExvQmx4SlRq?oc=5",
-      "ageHours": 48.6,
+      "ageHours": 53.9,
       "pubDate": "Thu, 24 Dec 2026 14:19:56 GMT"
-    },
-    {
-      "bucket": "Traffic",
-      "heat": "warm",
-      "title": "Golconda Traffic Police book 33 drunken driving cases during special drive - Hyderabad Mail",
-      "source": "press",
-      "outlet": "Hyderabad Mail",
-      "score": 38,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU2dfVHREZEZydTB2WGN6WjNuRERManpCVGtmX1E1bVVBcW5GOGJIQTUzMFNXU3lLQTJtZTBVNlo0MDkyalZqSHJvMW5RSXRHdEZvYWQ1RUowV1VtRXlHREx2NEVmOHIyeUVHM1FydURWN29jVTYwZkdPNTVCczNObQ?oc=5",
-      "ageHours": 49,
-      "pubDate": "Thu, 24 Dec 2026 13:55:53 GMT"
     },
     {
       "bucket": "Water",
@@ -408,7 +480,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVQk5MRjlvRlhPLVpoU3h6dFRFbmxDUFhKcFRJekpCRzkweG9UTlJ5ZUNIU3Z1NFJ0S29qOHpmaWNCbkdLWVBXZ19sTksyd3dxWWs2ekZhenhIT2FhdWFERXBoQ1JUNmJ3LTRUUmhPVVJ0aFQ3dV9zVE5lYUs?oc=5",
-      "ageHours": 49.5,
+      "ageHours": 54.8,
       "pubDate": "Thu, 24 Dec 2026 13:26:03 GMT"
     },
     {
@@ -420,7 +492,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPdGV4QkhLeWtZUG10dUdYeGdwRmpYZEJTUnRyVUVLODZ5eVpUZVl1d3czUzhVMHdBWUxUanBpTEFCbHFDZ0EtZ21CSXJTdl9hZUJVLWJ5Nk52OW5UaUl3Q084NmhiY190a0c0VlJfX2hOenVpMVNmcTBzSjMySGpSNlRFdDQwcmpKVW1kQXVfNGRaM2l5TThKYnlDSUJ5UXF6NGxkZE5LN1hjd0U?oc=5",
-      "ageHours": 50.9,
+      "ageHours": 56.2,
       "pubDate": "Thu, 24 Dec 2026 12:02:33 GMT"
     },
     {
@@ -432,7 +504,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9hbTd3X29adG80WkVROVh6TFRfNHNha254Z0I3WVhWQVVWTmxjb2RDZ0wxXy05Tm5CbW9tNjV2S1pyTkFla3hOck1yT1ZTNnNFSTVXdlpxclpPS1h2MHRuYnVWU3R2R0FpUGxUbmtLN2h3QVFfN295MlF3?oc=5",
-      "ageHours": 53.8,
+      "ageHours": 59,
       "pubDate": "Thu, 24 Dec 2026 09:10:26 GMT"
     },
     {
@@ -444,7 +516,7 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1OcXlwOThxWHA0RW81RXRIOTFIT3M4UGo3bmpnVHd3NEFqeVI2enRxaENleGJxWVNSRUdVNmUyVGNVWlV4bkhLSkFNOEoyYW5pS2ZzTldhclltb0Q1S2d4NVdvNjZITGVRYmFRQUhqZDVtSHJGaF9KUlRZN2s?oc=5",
-      "ageHours": 54.1,
+      "ageHours": 59.3,
       "pubDate": "Thu, 24 Dec 2026 08:52:46 GMT"
     },
     {
@@ -456,104 +528,32 @@
       "score": 38,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVUdWV0xtX1NJMVlac2QyemxrWVA5elZ2MmhhTkI5ekVJSGJ5N0wzamlyX0p1X0IyQl9sMHZ6NlJVZnppVU8wV3JHTW9HQkFoYTJEVFYtZXJnRVIxZTlxbEtRVXIzYV9KdFVnRXpaVG1VZ3hvZDhhOUhuYTlPbzZmZ2l6TU54MEJGY2VuVENCOVhFNUpxcF91WnJ3?oc=5",
-      "ageHours": 55,
+      "ageHours": 60.3,
       "pubDate": "Thu, 24 Dec 2026 07:55:14 GMT"
     },
     {
-      "bucket": "Water",
-      "heat": "warm",
-      "title": "HMWSSB finishes Sahebnagar valve work ahead of schedule - Telangana Today",
+      "bucket": "Governance",
+      "heat": "rising",
+      "title": "Telangana Liquor Market Faces Brand Shortage as Karnataka Offers Wider Consumer Choice - Aabkari Times",
       "source": "press",
-      "outlet": "Telangana Today",
-      "score": 38,
+      "outlet": "Aabkari Times",
+      "score": 36,
       "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1QQUpkQ0JVR1NWTzdLeDRiSTdjR2MyVjRZcVFzcUZjLVpOVHFFRHdGR09wSDZxblFxNGdHbFJoQmZyOHZCX09nSUFLLWFUYmJVbkF5VTFvZG9lYjRwUW5qVmM5bGVmSmNnLUFFbXZrSzNmZkJUcGRacTllQQ?oc=5",
-      "ageHours": 68.8,
-      "pubDate": "Wed, 23 Dec 2026 18:07:17 GMT"
-    },
-    {
-      "bucket": "Traffic",
-      "heat": "warm",
-      "title": "Cyberabad to Pilot Contra-Flow Bus Lanes on 7-km JNTU–Raidurg Corridor in Jan - Deccan Chronicle",
-      "source": "press",
-      "outlet": "Deccan Chronicle",
-      "score": 38,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNMG15ZExQUThWUllCdllBU1hST1lueURybFNIbW84ZnZQN0tZS2p6aXVoLUZURlhieTVmQTA2bWV5NDlMNC1GVldXTkNKaG1XaUpaVDNVMVVObzM3YkxMcDlmZUc2aE9GLVhfSnRBWFl4U0JpVEdmNVd4WjRKcWliaFBGaTFYVE1aVERxbTVRWWdhR2RqRGVIbmVBems1bEZqbXVuRGlrT250RVpQRXdjT3l0dGFFenliUEFYR0pCaWJ6eldQNGdwYkJmYktadTB2SnlmQjlzLTlEQdIB3wFBVV95cUxPbXIzWGI1RkpzSnZEWjVGa0tBeWNINzJRZE5TamdHMV84c2JaeHBNSktjQnZ0dEktd2hZNkdaQjM1cktMR1FBYjJSTDFwY1A5WXNZeFRpYS1XRUJuZC1FOUdTeHljZGFhVGJ6Q1BQUVBXOUNJdHVJRnNZdTNUcXRZN0NPVXFhUkM2dS14dDlINGdIbGoxRldSR1V0ZnF4Z0Q1bU95M1hsX0FiZkJwZnk2M1ljZGtGOUMyRTBsRUtlbkY5LW9YQ0pLcXd1UEhTNzFyMk9IZS1rcDZqOUF2eEI0?oc=5",
-      "ageHours": 70.8,
-      "pubDate": "Wed, 23 Dec 2026 16:09:49 GMT"
-    },
-    {
-      "bucket": "Water",
-      "heat": "warm",
-      "title": "Saheb Nagar water pipeline works completed three hours early, supply restoration begins - Hyderabad Mail",
-      "source": "press",
-      "outlet": "Hyderabad Mail",
-      "score": 38,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVkp1MTNkaHFNX0xGSW9Jb0w3WHF6R2MwSXZMMmJHVkU2YkZfbzVUeWpfSDdaa1N0MVRBSmFxT2k2dDRkNGtkN2J4RVY2eDI3THlyNW5BQWtZMnBwY1YtSjU4dmx0ZGpLYUlUWHpEVXFhdmtwU3ExU2lXc09YZ1dmUg?oc=5",
-      "ageHours": 71.6,
-      "pubDate": "Wed, 23 Dec 2026 15:23:36 GMT"
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSlB1RjlJQ3A0SXY2eFlvUVV1Y09rSmVWVmkxTzdXcGFobElIRC1jMEtmQ3BqYnFtdHV6LXdLeVhFRE5NaVRKamUtZDltTXh0T3RYbG5ZYkFRWUNlS25SWG9UQV9LbF9fREp4NDk1emNkYUYyQy0takFVS2VQZkNQb2NMOEF5OTFTdkVqXzVwdUtLWkRsT21peDh4ckNiUTBSNDJxV01vYw?oc=5",
+      "ageHours": 8.1,
+      "pubDate": "Sat, 26 Dec 2026 12:03:54 GMT"
     },
     {
       "bucket": "Sanitation",
-      "heat": "rising",
+      "heat": "hot",
       "title": "TG SAFE Raids Biryani, Shawarma Outlets Over Poor Hygiene in Hyderabad - Munsif News 24x7",
       "source": "press",
       "outlet": "Munsif News 24x7",
       "score": 36,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcEI5WkdBTm5DQXB2VGhvR3d0RGJtQzZxdWdlSWhVLTZkc3ZwNWF6cGJ4cjFQbTMyZ2xXamIxa0hOaGFXTVV3NXhSTG1ZQmUtRm9uZU1hY1pBa09qOGZiT0EteXZlYzJEc3BNU1Z5NGxNS240emlsa01ZYW1mVU9ULTRMdXExQW1iSGtScDVjYmZ0YlF4UVctclRR?oc=5",
-      "ageHours": 7.5,
+      "ageHours": 12.7,
       "pubDate": "Sat, 26 Dec 2026 07:28:37 GMT"
-    },
-    {
-      "bucket": "Governance",
-      "heat": "rising",
-      "title": "MBBS Student Booked For AI Image Morphing In Hyderabad - INDToday",
-      "source": "press",
-      "outlet": "INDToday",
-      "score": 36,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPOWtXZXdnYURGNUZScURBZGdFSHRsbEt5bUlBYmg4azhmdnJJejlDWTBZTDdrMFJzcFVDNXhkT3FDSDlPalN0OGo1QXRJTDdLWUJwVngwUlY2MlpaMTJqS1lzOVFscHJoZm1KS09CQ2dWdDMydlhvRTJyWXRBM1NrdVZ3?oc=5",
-      "ageHours": 10,
-      "pubDate": "Sat, 26 Dec 2026 04:57:38 GMT"
-    },
-    {
-      "bucket": "Roads",
-      "heat": "hot",
-      "title": "Telangana to Hold Annual Programmes Marking Manmohan Singh’s Birth and Death Anniversaries - Munsif News 24x7",
-      "source": "press",
-      "outlet": "Munsif News 24x7",
-      "score": 36,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPU0VYdEtoQ0w2V2F1NlhwS2VYWWhmdGdSRWwzTTRkbFQ1bl9KV0V2UXJfd2NIZGVRbUYwSG9UaG9iZVdTeFY5dlVrN2tpMnRxWVo1c2FUbkFOZGduczBHcmwxRGpxNVZEbVIzdHpCUWcyTG1wOHl5WHlmcE5TVlVVWFhzR3RVRVJEWnlIQm9fcmtOelRFNW5PRXpCOUNBaWVXMUNQcXVPaEFKRkhUOFZ0c0RxSEM?oc=5",
-      "ageHours": 23,
-      "pubDate": "Fri, 25 Dec 2026 15:55:30 GMT"
-    },
-    {
-      "bucket": "Roads",
-      "heat": "hot",
-      "title": "Telangana to Organise Official Programmes on Manmohan Singh's Birth and Death Anniversaries - Lokmat Times",
-      "source": "press",
-      "outlet": "Lokmat Times",
-      "score": 36,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNm1zcUdPaDBPX3NHel81Z1daYTNPaVh1UDZlMVNSTVBUOU1HSVY3WkdXeHpNR05iRldzU255Y1dkR0sxWGdsVTJEbVl3RVUwLUtIaGh3WlBOQ3RraHpCanR2SWF4aXlPUVVUQ2ZPSjhBZjFFdl9vUmhwRFNTd2tzdFFGeTFvdW9lNUc3ZlVFUmVraTkxNEJIZjFjTmoxVEUtU0o0OGU1SUhPOS1BSE1HRktQYkRLRS1lMHRUV3NyUlhvTzBqMWc1UEV5emw5T1FwVVZv0gHYAUFVX3lxTFBOMW1QYk5DZFo1VDNmVU1VdGxibzVaV0xvdm5LanBGSU80bFhkWEhmdUJNTmdYZDh3RFFBNmM4UGt5WE43U3hBc2ZSUmVIek5HcnlvcUV1S01VTER5cGVaekFRWXlSdW5WdFRPY0w5Wmhhblp4anpTX0tKbEhxTXg2WnM4Vnp6cFYwaV9mdS13UXQyanFDYjNTQzV4N3pFVW90bzNNZDRvQXdBajFpSEsxdWl3N3dTSWRkU2tvTTNBdC1fXzdVVVg1N2NDOU42SF9ubTN0YksxWA?oc=5",
-      "ageHours": 23.5,
-      "pubDate": "Fri, 25 Dec 2026 15:26:44 GMT"
-    },
-    {
-      "bucket": "Roads",
-      "heat": "hot",
-      "title": "Telangana to organise official programmes on Manmohan Singh’s birth, death anniversaries - Social News XYZ",
-      "source": "press",
-      "outlet": "Social News XYZ",
-      "score": 36,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdjJIdmZVRkNaaEdHMWpGcWx0bW5jejdsdUxYdThaNUZ6R1J4bHVNM3g4RlBhM1pPLXdFOGNZbm1mMk1DM1Qxajl5cEJBaHZpQ184RWJySGswUWdlaGhSNVcxZmx5V3dxdWNMWVdSb0xmR2VQdVRlanRoazJ6QVl1VHVPa3d5QXJmdjRzZ1VvZ1ZDUVlkWVFyZnEycTk0THBuLThQNDgwNDNzTEs4YUh3Xy1kd1hsRk1HR3UyRjQ4TXpsNDTSAcMBQVVfeXFMUHYySHZmVUZDWmhHRzFqRnFsdG1uY3o3bHVMWHU4WjVGekdSeGx1TTN4OEZQYTNaTy13RThjWW5tZjJNQzNUMWo5eXBCQWh2aUNfOEVickhrMFFnZWhoUjVXMWZseVd3cXVjTFlXUm9MZkdlUHVUZWp0aGsyekFZdVR1T2t3eUFyZnY0c2dVb2dWQ1FZZFlRcmZxMnE5NExwbi04UDQ4MDQzc0xLOGFId18tZHdYbEZNR0d1MkY0OE16bDQ0?oc=5",
-      "ageHours": 23.6,
-      "pubDate": "Fri, 25 Dec 2026 15:22:59 GMT"
     },
     {
       "bucket": "Governance",
@@ -564,8 +564,20 @@
       "score": 34,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSDg4V2V0S290ODhtMlQxV0tUUDlPVVRHUlFGNDF1dEdKU0M2c0NBTllTMHNMbmY0MW10bUlpXzdRX0J1UE9XVGU5bUlWSjlQRlhMemhMaVZIdmZ1R29hY0VQamhIY0dPLTlPNkUtRGFTM0gxcTh3c0VPUVh3Y0JYaFp1TDd4LTJCODJNN1V6M19STGJiSVZrSG5SMHZ4V3JkS2tLeFV5Ui04NGZn0gGyAUFVX3lxTE84ak10S1BHdXFFS1ZTTDVQOWMzLXRYZENRMnUwWHVOSzVOdkJ4Q0VYTjhXaXZmUGFEb0h3MzRzanV1bENkQnUwQ0lGRXdXX0RIQWhHZFdYZUItdVJSQVJ1WGh6b1pQZlF4aG1LTFRoQzgwd0NGUWhxMVRpaGJucmpBWkF5a2ZWY0YycFRGS01yYnlVb2pOTXg0WTN0S1hMUzhrNjR2dG9XRXc1cHFmdEdwQ3c?oc=5",
-      "ageHours": 42,
+      "ageHours": 47.2,
       "pubDate": "Thu, 24 Dec 2026 20:58:39 GMT"
+    },
+    {
+      "bucket": "Water",
+      "heat": "warm",
+      "title": "Hyderabad's Jalamandai warns tankers over misuse of drinking water - The Hans India",
+      "source": "press",
+      "outlet": "The Hans India",
+      "score": 34,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdC1GVXJzbkl3V1d2SGxidzloaThnMGtKQU15QjJQczV2WVlpd3ZROFNPQ19iSTJ3RTFrQTBseDJ2bHlsNUhUa0FxSnlaaWdmRjBkLW9JWGFDOE5RQVM2ZnhPM1hvckpRaUlsREU0ckNLVnByd3RaVkFqS0FhdUN2UHhPTnJXSC1NUjhFYnJSel9Ubl9LaVIyZC0wWlR1ay0zek1ETmlGZlVzTnJIdFFfdHFING5qb1ZEeEtBUU9NTHlId9IBxwFBVV95cUxOX2hXa3B2a1NLSi1JekdLNkxUc3dhR2JGNkpZTzRDOUdMcklsX3I4dGt0c2xlNGZnakZZa1VwdUVERWlYRWd1WFFlYXJyTGZsX3k4eUgzeWFrTTYxdGdBVlZfc0NsV2g0am5laVpXQVpld1YtYU92NmI3MURXRi1vWVpqZ29aV0xjM0FCZEI4VG1nRlczazlwb08wSm5SSnBCUXJVNnlQZ3FQWnRTM0dvdlctU2FLak1QVnhnSF9CdGFtNU1vOGg0?oc=5",
+      "ageHours": 108.7,
+      "pubDate": "Tue, 22 Dec 2026 07:31:08 GMT"
     },
     {
       "bucket": "Water",
@@ -576,7 +588,7 @@
       "score": 34,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBiWkN4Y1JIZU5zc0Z4d3FFSEVkTlliWnhlcHRSaU4xXzRocm5pdVpVVlEwOHQyS3BvQV9PTC0yeWpqQjNjbWw0RmhOU3hXaW9KWW5NSVljZWd4aFNqYUx1eFpmNUIzZw?oc=5",
-      "ageHours": 120,
+      "ageHours": 125.3,
       "pubDate": "Mon, 21 Dec 2026 14:55:31 GMT"
     },
     {
@@ -588,20 +600,8 @@
       "score": 34,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQNjFZTjFGVlBiVDlxVno0UEFqZV9sRkhlNXYyc2UtXzZkenhFYjBrQXJxVTNvRVpORlN0TFhUSEhqamFXcmJQNjFITnlJaHJWMWhfSnVRU3ZndGM0Y1RfcXVjWkw3LTVNbEV4ZTBEVWtlY294aDNzOFRqOUNSRk1JeHF2WlpTZGRwbWFQNQ?oc=5",
-      "ageHours": 121.5,
+      "ageHours": 126.7,
       "pubDate": "Mon, 21 Dec 2026 13:28:17 GMT"
-    },
-    {
-      "bucket": "Traffic",
-      "heat": "warm",
-      "title": "KIYG cycling: Traffic diversions on Hyderabad ORR till Dec 22 - The Siasat Daily",
-      "source": "press",
-      "outlet": "The Siasat Daily",
-      "score": 34,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNFhLQXNXWDUzUFlGQmJ1bzJ6UzB0eFpkcEd1ME1IcUI4c1VwMjQwY1FwaTZySnpEbVg4UzRWbHNrMU5YUTk1ZUdjcUZ4OE5LeFNJX25hTGozU0lfMUlYbkJEdmp2MExrTnRnX1FvNGpUbjBFSzFnY0hiMExMRDdNR0xoOXA2MWR5QnBLYmhfT1NXSVBkMFAw0gGcAUFVX3lxTE15dHo3NGpnY2ZlbkZYRU53RTE4MkNUZEZXdjJOM29xbkN0eG1YV2RsQ1pXeTRnZ2VoQl82dk9sbGdqVWZwdGZOSHAyVHVaZl96dHNIajJBMVJnbFF3NEVEQjByQVNMS3puUTcyd1B5Ym9oMlF6VDRXQTdlRmlNTmg3MHdPOHlRTW5zblQzaXozXy04b3FmSmFaWTVjRA?oc=5",
-      "ageHours": 167.6,
-      "pubDate": "Sat, 19 Dec 2026 15:22:30 GMT"
     },
     {
       "bucket": "Water",
@@ -612,19 +612,19 @@
       "score": 32,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPQ1BvSm5MVnptVGxoMmlaRWQ2VnpmNy1uRFBwbjJoRXptQXhncWlSZlZleFdXNTR6b2NlR3hQbEJoZ1hhSmlfUVZMQWh2LTd1Mll0dGQ0V3ZVUFdEWnprY1F6NDY1VWlKZ25TRXJ6X2xEY2NFNnJUcUJOTEp5Z3ZEdE52M2ZOYUtEY1Y2RzhnSjRHaHNHUWN5dlNZZ1gtcFF3SWNuWjlFdUtwOGh1TE9LSm1NblhudW9y?oc=5",
-      "ageHours": 28.2,
+      "ageHours": 33.5,
       "pubDate": "Fri, 25 Dec 2026 10:43:37 GMT"
     },
     {
       "bucket": "Sanitation",
-      "heat": "hot",
+      "heat": "warm",
       "title": "Golconda sewage works planned before Hyderabad monsoon - urbanacres.in",
       "source": "press",
       "outlet": "urbanacres.in",
       "score": 32,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9QRHRvcFZiUXNsOE1kMWNEQnFFUVVBRzlzN3FhRnZWRk54eVcyY0I3ZE01NXZsd0h4U3liN0RPVXBMUlJaUjM5a2k3dC1ROGpJdGw2d3doNkdHYVd6V3VGNjFXdEQ5UGhmLTJBWFdnRXZqdHhXeHlIN2tn?oc=5",
-      "ageHours": 46,
+      "ageHours": 51.2,
       "pubDate": "Thu, 24 Dec 2026 16:59:14 GMT"
     },
     {
@@ -636,7 +636,7 @@
       "score": 32,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ1hTaXY4VUI1R2xNTWdzQjdibjg1dVVNcHA2RXhHc0FVbEdZc09fSXp2OEc0a0xQam5nMUdxNFhRbUEzVG5wSnNKamtrWnF0TU90VEFER1BWV1hkNXFsWEFnbTBSNndoWWh3R0lVN29PSHNXRnJIQlpoeHlJYkkyV01uYzFONWxFVnpHZWx0SWNnMkx4OWpOdFhIQkhZV1NqUkprQ2tnc3BKZUdDOWZKeEdNZVJjRS0yalVPSDRNa2xhcHVPRlE?oc=5",
-      "ageHours": 59.4,
+      "ageHours": 64.6,
       "pubDate": "Thu, 24 Dec 2026 03:36:43 GMT"
     },
     {
@@ -648,7 +648,7 @@
       "score": 32,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWVN4RU8tRG5kR1lKUjRJcVQxVEtxUTI5Y3dPR2xfR2pCQ0Qwb2Q2R2tDZXJ1bHd0WVFEUXJQbWJBSFNWNF9NSWlCTkY0WDlfekQ0ZGhDZU9wVGpPNDBuOXJsZzZ2TmZ4VGRQRDhBLVpyWnZ5RWVPTUxSQ3N0TVN4Umg0Nk1YazA0dmFoVXd5MTBTWnVaNm1QNTd6VE9nZG1CaURLWDZhMWZOWU5QYTBEU2w2d0RHZ3NnWVc5UHBSNXBKcm5zblAydEIzUQ?oc=5",
-      "ageHours": 59.4,
+      "ageHours": 64.6,
       "pubDate": "Thu, 24 Dec 2026 03:36:43 GMT"
     },
     {
@@ -660,20 +660,32 @@
       "score": 32,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTFRsYVh6S1FITWNGaEg3UURfS0ZINnBjUzNvS3B3WmNmWm5tSUJNeFJwQ1l3VFV3M3RwanN2LXUxLUtsZkRGVHBFbXFkUUIyS2dORDVpbUIydzU1b2RGZ29NX05iZU1PYTdndGgyeDY0RTEzTUQ4Z0Z5ak1hOFZ0NXg0SGUtdDNxbG5abmI4WDZrUU5sQmZnNWpDOXVOdVFaVDJDUk0zVXBDd0JmOXlvdUJMZTJPclVKWmV4NTF5YjA0OVJNYlNLNGV1cjFPUV95TllhNEZtNGdfZ3Rqc3pIX1J4UFZfMVV1ZEtLdjhqb1V5bUc3TDdCVNIB_gFBVV95cUxNbV9ZOTBMbzAxOFZyRGpGX1RDaWtzNTdQV0NrX2FVcGJHT3VWNWJiLXQ2cDE4VnVydnBsa1FkOXNYQjNUYWdhTmIyQ0o3VnA2M0NZNkhuS1R5U1E3QmlpRW8zUXBMcmVYYVlMazlvdDc3YldkdmV5eVptMV9FYXlIOTNGbm1BeXFoS2pyb3F5MDd2cmRnd2pTbEItU1N5elpZbHlYekhDZF9PZEQwRXNqXzh4aWRzM0RMOXgyZV9lSHNHeVNPYkdFMUhvMWZEVFgyc1dOanVIcEMzWld2QTc0eWJTZng2RXltbkNWdHk5YlRWSlpOQ3ZOTFZVNHlMUQ?oc=5",
-      "ageHours": 62.6,
+      "ageHours": 67.8,
       "pubDate": "Thu, 24 Dec 2026 00:23:00 GMT"
     },
     {
-      "bucket": "Governance",
-      "heat": "warm",
-      "title": "Telangana asks HMDA to cancel approvals of Koheda villa project over channel encroachment - PropNewsTime",
+      "bucket": "Traffic",
+      "heat": "hot",
+      "title": "19 Hyderabad Sabarimala pilgrims injured as mini-bus falls into gorge in Kerala - Hyderabad Mail",
       "source": "press",
-      "outlet": "PropNewsTime",
-      "score": 32,
+      "outlet": "Hyderabad Mail",
+      "score": 30,
       "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPYXNVdGlMZFdfaVBwT3ZFX0trMHZ5SDVQcExZZFpLYXZVZmpJd1I5Nl9taGthVFlYdDIxVmpTaFRMRWMxWmppTWZBQTJ5dlM5Y2VWZ1c2U09TSVB3dEIzNENoTWZpQzUxcl9YaXJIY01KZGV6a3RmajhwMGswRHpjVWw5NEZYQXpMdlpuY09YNks2a2tTaDhoWXZFeDdtbzA4ZlpadmplY3ZBX3d4eWpaYWktUkRQNWhEdlQ2d2oyTE1JaGt3bkVRYkRIb3ZHc3BzVEZGWW9XUm8?oc=5",
-      "ageHours": 68.5,
-      "pubDate": "Wed, 23 Dec 2026 18:30:00 GMT"
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaV9JcDR4REdvcnFmRTVYMURtSHNIRjRUWHNrSWw1T0Q1ZWVyQ1JxSzlPXzhlVFZSTjI3RHdZams4SlY2bG9xQTYyeGRMRDh2MDVmYWF1RlRMTzQ1eWlNVzFlSTVycnYzSmstdThMSUZpemNtRnlXR1puUG50NXItdjhjbENmRXo3NkhVckJpUnNVbHlld2c?oc=5",
+      "ageHours": 26.8,
+      "pubDate": "Fri, 25 Dec 2026 17:23:29 GMT"
+    },
+    {
+      "bucket": "Sanitation",
+      "heat": "hot",
+      "title": "TG SAFE raids biryani joint in Hyderabad, orders closure - The Siasat Daily",
+      "source": "press",
+      "outlet": "The Siasat Daily",
+      "score": 30,
+      "comments": 0,
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcER2b25iSy0zWG90SmNNdDRtQXFrYTM4WW5vTUx1WTRXZXVJQWx5dFhkZ0dRREoyZFlQOTM0MjFFcFVqZnFYVWdHcHVKRDgzTVNMMWcwUDN6cWd3TVJ3Q0ZFQTVTRnduRWIxYzA4THFCejJTWEVUZzBYamtKSXdXOC13b0M1VmZGWEFjVEZQaVLSAZYBQVVfeXFMTnN6aGNuZVJ0RzVWWkdETzVLRWpSeGJrYXdrLVBkMjY2andmZEJoVEY0cEZFYkw4UlRrTFJHdEE3MjNEV191ZlV2UDQ5YS03Q1J0dl8tZzk4N2doN1RiRTRZOVBIWkFmUnFENFFpZTc0RkQ2QWd2WDNRS3V4bHlFYU5VMTVGWjJjNDF2MXVNaDJhaUx5dlNB?oc=5",
+      "ageHours": 27.7,
+      "pubDate": "Fri, 25 Dec 2026 16:27:00 GMT"
     },
     {
       "bucket": "Power",
@@ -684,7 +696,7 @@
       "score": 30,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9hWFV0aFg3SnJDTWpZMV9lUkpkY00zYW9EaFdHZjhnelZnV3hRWnJ1dEZzNlZHLWJUMWoxNXdNcENsXy1IZU40MEFzZkFoRWRjODFnMGxhb05IU08zdkdFMzVSdVBUTTlMdWlnUG44c3lKUjFmaHVrTnNfMjk?oc=5",
-      "ageHours": 24.1,
+      "ageHours": 29.3,
       "pubDate": "Fri, 25 Dec 2026 14:52:04 GMT"
     },
     {
@@ -696,7 +708,7 @@
       "score": 30,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPOVpPUVZubjlMSkh2NkNNcW8wbUs5dlFiMFFrSGNpeS1ndEljdlIxSjJZZ3FLb3M5QzR4bkxTc3RrNjAySXRIdnpqMFMzV29aZGIyaDdnaUt6akNXNHByVWxnTEVuWXM5N3BuY2NvVnVFMlQ2NVhpVFFyZXVhb0prZ0lpWUVFVnJ5V2RWYWVhUTRvZFFWY05iSlgwTm1LWVNTLTFBRi0wd1FBZ0V3emNoU2JRWEx6UTlaLUdUV2ZKZlUxVko5R25aLS1WdEtKOTNfbnNmX0hfdzVkdTZXZktPMDJBUlpEQ2JBRHNr0gHyAUFVX3lxTE9PR2NwaXpuX2lHOWs1MHlaRTU2WHRvVmthNmxsU1h6U0FRcWxDVHlwUW1ScjhjazA1d2RDRGxlcE1HRGxucklFMUVUbV8wSTk3QVdzTDNTbmxmdVJITTRyN3hRVlZtM01rSzZhb0U1OUloRE9xSEx1VWF5TzAyODJaYk5WUU9EcUEtNlZhRGRMbTJVN2tVUWJFbi0xX1F1OE5wR28wQUJKX0UweFNZUk9HaDRaSlM4clV3MWNTVlFfYWpJQ2R1Tm4yU3ZZZ0tPYU5icXJmNlhCZ3Q1WmVaTnQtV09pZlphbTk1QmpabTROZ3JB?oc=5",
-      "ageHours": 28.5,
+      "ageHours": 33.7,
       "pubDate": "Fri, 25 Dec 2026 10:30:48 GMT"
     },
     {
@@ -708,7 +720,7 @@
       "score": 30,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPX2JnRW9IWUJDbTc2ZU5ISlRXZlhuY1BWUUhoY09hZEt5RWdOdUEwOHBvMVRfTlhySDEwcFVZUmgyb2RoeTYxbjFjcWU5YjhNTWNfT3dtQUUzMHFqam1IaG5uWWhJa0dKVnNScUwtMVA2ZEItUUZ6NlBWMHZzWlNhQnA3azJ6TXhPbDlGbW9UZWFQdEhmbDZGbVpLc9IBoAFBVV95cUxOWHRsMjB4bHFEeWxoWDdPZExaV3VmNUFKN3dZS0diWlBqd3Nkdk82dGZ6UWUxVWVQR2huRlBkT0t6NU9CVXJPYzI1eTgzM21hZmdhWVlhdW1MMGxidkM0ZjFMTjhBQW50aDR4bDRjWWJzMDJ1b0U5eS1uQ3pIXzg0S1d1WjRzX3J5ejN6aUdFdndweWVpdmtDY3o0Y3NJdmJD?oc=5",
-      "ageHours": 33.8,
+      "ageHours": 39,
       "pubDate": "Fri, 25 Dec 2026 05:11:28 GMT"
     },
     {
@@ -720,20 +732,8 @@
       "score": 30,
       "comments": 0,
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVkhQT3poWjI5V2hMMW9tVEdqa3J6YmgwclhlNlFXUGxVS1U3SV95NUhnbDIxWG1QMFJna3lyOEN0QlIzY1FoeGFJRXJDbmFYUmlEdTZJUXpscjhMMkdKdF9JQmJ3dW5Sc0FTbEZDOHVfcmUyN1VNNlJpeU1TWnRjUHU1b01QQmE3NVpua2dLYTdTYjZsUG5kekZHUdIBoAFBVV95cUxNSzFCa0JsaVN4RWQzc0dvdDk3NDNBMEpWTFpxWmU4NkhpU3Rwd19xUUdyNkRiODJEWGxUa1c5QmoyalpkN1o5ZGtKSkRvVDBERFk2TjNaV1RIU29RUGVkMlVocThhYldWNTMxT0RSNGt6M1JBYVRtWGNMeHBvSUxIWlh1bHNFZThaS0R0eGoxc0hXMmx0NlhZWFR4aEx4WHRB?oc=5",
-      "ageHours": 35.3,
+      "ageHours": 40.6,
       "pubDate": "Fri, 25 Dec 2026 03:36:58 GMT"
-    },
-    {
-      "bucket": "Traffic",
-      "heat": "hot",
-      "title": "Centre gives nod to six-laning\nof Hyderabad–Vijayawada highway - The New Indian Express",
-      "source": "press",
-      "outlet": "The New Indian Express",
-      "score": 30,
-      "comments": 0,
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQOXVmaW5NOEtZNk5oUjF2dFRVckZuQU82X2Y1Z1FvSmNnYWlBMWtLOUgxSEpsQVVuTkRxQ2Q3SVdJR2E3emVfS3lLXzdPNTRGQzV5cEhucFBGLW5WMHZkVUdmTUxIOWFCNmlMSzVFb28tOHJTV1oycll6R0ZuclFlZVVvMHpKS05OZ1dMVmtjTzh4dm1TYkZuYnBDc2dZekE1TFppdnhSWVBWY0d2OUZLQllKT21BRjFwbWh5UU5TVDRodm01OE5Z0gHUAUFVX3lxTE5CVFhmOHlMQ1lpUHZUWl9DeGw3OFVyakFaR0lsT3M5QWtKN2hlc2pQaUJTMkN6a3ZoLTVTa2taaE1CSDlfTW53YnlxYkZ2MktTMXI2N2hRR09yMWxwZ1BBRE9CUGtqeTJWWjAwS2hBRXRpdFdETDhEaXNWY3JmVF9fcXZxN241WjcxMTI3X1JSU1BFNUdaVl9Rb3F2ZUZDSUNOa3h0alY5ODBHWmtHQVhjWWd2dUlhRDB0QXVhTFdjb0YzM1duU1Y3dEdyWExLV1BuRm9R?oc=5",
-      "ageHours": 35.7,
-      "pubDate": "Fri, 25 Dec 2026 03:15:37 GMT"
     }
   ]
 }
