@@ -741,5 +741,32 @@
         "BRS seeks ED, CBI probes into Rs 13,200-crore Medicover deal - Telangana Today"
       ]
     }
+  },
+  {
+    "slot": "2026-12-27-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-27T06:16:10.664Z",
+    "timestampIST": "27/12/2026, 11:46:10 am",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Prakash Raj questions Telangana CM over FIR against him - The Siasat Daily</li><li>MP Krishnaiah urges Telangana Assembly to adopt three resolutions on BC quota, welfare demands - The New Indian Express</li><li>Gold Rate Today: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi - NDTV Profit</li><li>Revanth is running ‘Operation Vasool’ in Telangana: BJP - The Hans India</li><li>Revanth lays stone for ₹200 cr road project in Kondagattu - The Times of India</li><li>Telangana roads see 7 helmetless rider deaths each day, says study - The Times of India</li><li>CM Revanth Reddy offers prayers at Kondagattu as an ordinary devotee - The Hans India</li><li>Telangana government charts Rs 30k-cr push for Praja Balam - The Hans India</li><li>Why has a Sunburn-linked Hyderabad music event triggered a political row? - Hyderabad Mail</li><li>Prakash Raj questions Telangana CM over FIR registered against him - Vartha Bharati</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Prakash Raj questions Telangana CM over FIR against him - The Siasat Daily</li><li>MP Krishnaiah urges Telangana Assembly to adopt three resolutions on BC quota, welfare demands - The New Indian Express</li><li>Gold Rate Today: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi - NDTV Profit</li><li>Revanth is running ‘Operation Vasool’ in Telangana: BJP - The Hans India</li><li>Revanth lays stone for ₹200 cr road project in Kondagattu - The Times of India</li><li>Telangana roads see 7 helmetless rider deaths each day, says study - The Times of India</li><li>CM Revanth Reddy offers prayers at Kondagattu as an ordinary devotee - The Hans India</li><li>Telangana government charts Rs 30k-cr push for Praja Balam - The Hans India</li><li>Why has a Sunburn-linked Hyderabad music event triggered a political row? - Hyderabad Mail</li><li>Prakash Raj questions Telangana CM over FIR registered against him - Vartha Bharati</li></ul>",
+    "dataSnapshot": {
+      "temperature": "22.2°C",
+      "humidity": "71%",
+      "wind": "9 km/h",
+      "weatherDesc": "Overcast",
+      "aqi": 60,
+      "pm25": 47.5,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 34,
+      "topHeadlines": [
+        "Prakash Raj questions Telangana CM over FIR against him - The Siasat Daily",
+        "MP Krishnaiah urges Telangana Assembly to adopt three resolutions on BC quota, welfare demands - The New Indian Express",
+        "Gold Rate Today: Check 24K, 18K, 22K Gold Prices In Mumbai, Hyderabad, Chennai, Bengaluru, Kochi - NDTV Profit",
+        "Revanth is running ‘Operation Vasool’ in Telangana: BJP - The Hans India",
+        "Revanth lays stone for ₹200 cr road project in Kondagattu - The Times of India"
+      ]
+    }
   }
 ]
