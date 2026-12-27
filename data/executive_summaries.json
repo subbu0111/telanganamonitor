@@ -768,5 +768,32 @@
         "Revanth lays stone for ₹200 cr road project in Kondagattu - The Times of India"
       ]
     }
+  },
+  {
+    "slot": "2026-12-27-18",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-27T15:32:24.375Z",
+    "timestampIST": "27/12/2026, 9:02:24 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Hyderabad Crime Rises 7% in 2026; Cybercrime Up 47% - INDToday</li><li>Medicover name removed out of fear, says BRS - Telangana Today</li><li>Conflict of interest alleged over Revanth Reddy family’s private school plans - Telangana Today</li><li>Medicover name removed from Hyderabad fertility centres amid political controversy - Telangana Today</li><li>Hyderabad records 7pc rise in crime in 2026 as cybercrime cases surge 47pc - Telangana Today</li><li>Hyderabad police RTAM cell traces vehicles in 40 hit-and-run cases - Telangana Today</li><li>Elon Musk responds to IIIT Hyderabad graduate Aakash Aanegola with rocket emojis - India Today</li><li>5 historic landmarks, 1 river: Why Hyderabad’s Musi deserves a heritage conservation plan - NewsMeter</li><li>Prakash Raj questions Telangana CM over FIR against him - The Siasat Daily</li><li>MP Krishnaiah urges Telangana Assembly to adopt three resolutions on BC quota, welfare demands - The New Indian Express</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Hyderabad Crime Rises 7% in 2026; Cybercrime Up 47% - INDToday</li><li>Medicover name removed out of fear, says BRS - Telangana Today</li><li>Conflict of interest alleged over Revanth Reddy family’s private school plans - Telangana Today</li><li>Medicover name removed from Hyderabad fertility centres amid political controversy - Telangana Today</li><li>Hyderabad records 7pc rise in crime in 2026 as cybercrime cases surge 47pc - Telangana Today</li><li>Hyderabad police RTAM cell traces vehicles in 40 hit-and-run cases - Telangana Today</li><li>Elon Musk responds to IIIT Hyderabad graduate Aakash Aanegola with rocket emojis - India Today</li><li>5 historic landmarks, 1 river: Why Hyderabad’s Musi deserves a heritage conservation plan - NewsMeter</li><li>Prakash Raj questions Telangana CM over FIR against him - The Siasat Daily</li><li>MP Krishnaiah urges Telangana Assembly to adopt three resolutions on BC quota, welfare demands - The New Indian Express</li></ul>",
+    "dataSnapshot": {
+      "temperature": "22.7°C",
+      "humidity": "56%",
+      "wind": "6.6 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 56,
+      "pm25": 43,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 21,
+      "topHeadlines": [
+        "Hyderabad Crime Rises 7% in 2026; Cybercrime Up 47% - INDToday",
+        "Medicover name removed out of fear, says BRS - Telangana Today",
+        "Conflict of interest alleged over Revanth Reddy family’s private school plans - Telangana Today",
+        "Medicover name removed from Hyderabad fertility centres amid political controversy - Telangana Today",
+        "Hyderabad records 7pc rise in crime in 2026 as cybercrime cases surge 47pc - Telangana Today"
+      ]
+    }
   }
 ]
