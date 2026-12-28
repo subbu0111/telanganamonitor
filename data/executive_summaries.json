@@ -795,5 +795,32 @@
         "Hyderabad records 7pc rise in crime in 2026 as cybercrime cases surge 47pc - Telangana Today"
       ]
     }
+  },
+  {
+    "slot": "2026-12-28-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-28T07:11:11.960Z",
+    "timestampIST": "28/12/2026, 12:41:11 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana clears Rs 9161 cr loan for HAM roads - The Siasat Daily</li><li>In 2026 | Oocyte racket controversy, KCR farmhouse row and Nipah scare keep Telangana on edge - The New Indian Express</li><li>Gold rate today, December 28, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana to set up gig workers' welfare board in January, plans accident insurance and rest centres - Hyderabad Mail</li><li>Telangana: Congress-BRS showdown, big-ticket infra projects, Nipah outbreak mark 2026 - The Hans India</li><li>CM Revanth Reddy may make announcement in Assembly on oocyte case: Hyderabad CoP - The New Indian Express</li><li>Gold Rates Today, December 28: Coin Vs Gold Bar Vs Jewellery Prices In Bengaluru, Chennai, Mumbai, Pune, Delhi, Hyderabad And Kochi - NDTV Profit</li><li>Telangana a bulwark of stability, sustainable growth: Revanth - The Times of India</li><li>PM Modi puts Telangana’s Khelo India success in spotlight - Hyderabad Mail</li><li>How Telangana changed in 2026: Investments, infrastructure and welfare initiatives - Hyderabad Mail</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>Telangana clears Rs 9161 cr loan for HAM roads - The Siasat Daily</li><li>In 2026 | Oocyte racket controversy, KCR farmhouse row and Nipah scare keep Telangana on edge - The New Indian Express</li><li>Gold rate today, December 28, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Telangana to set up gig workers' welfare board in January, plans accident insurance and rest centres - Hyderabad Mail</li><li>Telangana: Congress-BRS showdown, big-ticket infra projects, Nipah outbreak mark 2026 - The Hans India</li><li>CM Revanth Reddy may make announcement in Assembly on oocyte case: Hyderabad CoP - The New Indian Express</li><li>Gold Rates Today, December 28: Coin Vs Gold Bar Vs Jewellery Prices In Bengaluru, Chennai, Mumbai, Pune, Delhi, Hyderabad And Kochi - NDTV Profit</li><li>Telangana a bulwark of stability, sustainable growth: Revanth - The Times of India</li><li>PM Modi puts Telangana’s Khelo India success in spotlight - Hyderabad Mail</li><li>How Telangana changed in 2026: Investments, infrastructure and welfare initiatives - Hyderabad Mail</li></ul>",
+    "dataSnapshot": {
+      "temperature": "27.3°C",
+      "humidity": "46%",
+      "wind": "6.3 km/h",
+      "weatherDesc": "Mainly Clear",
+      "aqi": 66,
+      "pm25": 29,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 29,
+      "topHeadlines": [
+        "Telangana clears Rs 9161 cr loan for HAM roads - The Siasat Daily",
+        "In 2026 | Oocyte racket controversy, KCR farmhouse row and Nipah scare keep Telangana on edge - The New Indian Express",
+        "Gold rate today, December 28, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times",
+        "Telangana to set up gig workers' welfare board in January, plans accident insurance and rest centres - Hyderabad Mail",
+        "Telangana: Congress-BRS showdown, big-ticket infra projects, Nipah outbreak mark 2026 - The Hans India"
+      ]
+    }
   }
 ]
