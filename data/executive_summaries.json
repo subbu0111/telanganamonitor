@@ -849,5 +849,32 @@
         "Revanth Seeks Faster Approval for Hyderabad Metro Phase 2 - Construction World"
       ]
     }
+  },
+  {
+    "slot": "2026-12-29-22",
+    "recovered": false,
+    "fallback": false,
+    "timestamp": "2026-12-29T16:42:05.949Z",
+    "timestampIST": "29/12/2026, 10:12:05 pm",
+    "executiveSummary": "<p>Telangana has sought a report from the Malkajgiri CP on the Nagole tragedy, and parents of the minor driver face action (Headline 13). Future City police have warned of strict action against New Year violations (Headline 3), while Hyderabad tops the 2026 Telangana road safety survey (Headline 10). CM Revanth Reddy said key decisions for journalists will be taken in the next Cabinet (Headline 4). KTR has pressed allegations involving egg trade, Medicover, and the fertility/oocytes case, demanding a sitting-judge probe and resignation (Headlines 2, 14, 17, 18, 20).</p>",
+    "fullAnalysis": "<h3>📋 Executive Summary</h3>\n<p>Telangana has sought a report from the Malkajgiri CP on the Nagole tragedy, and parents of the minor driver face action (Headline 13). Future City police have warned of strict action against New Year violations (Headline 3), while Hyderabad tops the 2026 Telangana road safety survey (Headline 10). CM Revanth Reddy said key decisions for journalists will be taken in the next Cabinet (Headline 4). KTR has pressed allegations involving egg trade, Medicover, and the fertility/oocytes case, demanding a sitting-judge probe and resignation (Headlines 2, 14, 17, 18, 20).</p>\n\n<h3>🚨 Risk Assessment</h3>\n<ul>\n<li>&lt;span class=\"risk-high\">HIGH&lt;/span> — Public safety and accountability: Nagole tragedy report sought from Malkajgiri CP; parents of the minor driver face action (Headline 13).</li>\n<li>&lt;span class=\"risk-high\">HIGH&lt;/span> — New Year law-and-order: Future City police warn of strict action against violations (Headline 3).</li>\n<li>&lt;span class=\"risk-medium\">MEDIUM&lt;/span> — Political and governance pressure: KTR allegations on egg trade, Medicover, and the fertility/oocytes case continue, with demands for probe and resignation (Headlines 2, 14, 17, 18, 20).</li>\n<li>&lt;span class=\"risk-medium\">MEDIUM&lt;/span> — Land and water governance: Telangana’s growth push raises land and water concerns (Headline 12), alongside MLA requests on irrigation, SRSP water, and acquired land (Headlines 5, 7, 9).</li>\n<li>&lt;span class=\"risk-low\">LOW&lt;/span> — Political friction over the delimitation resolution (Headlines 11, 16).</li>\n</ul>\n\n<h3>🔗 Cross-Correlation</h3>\n<ul>\n<li>Headlines 13 and 3 both concern road/public-safety enforcement: the Nagole minor-driver tragedy and Future City police’s New Year violation warning require coordinated enforcement messaging.</li>\n<li>Headlines 10 and 13 both relate to road safety: Hyderabad’s top 2026 road safety survey ranking coexists with the Nagole tragedy, indicating the need to review enforcement and incident response.</li>\n<li>Headlines 5, 7, 9, and 12 form a land/water governance cluster: irrigation funding, SRSP water, return of acquired land, and broader land/water concerns.</li>\n</ul>\n\n<h3>💡 Recommendations</h3>\n<ul>\n<li>Direct the Malkajgiri CP to expedite the Nagole tragedy report and ensure follow-up action against the parents of the minor driver (Headline 13).</li>\n<li>Instruct Future City police to issue a clear New Year enforcement plan and ensure strict action against violations (Headline 3).</li>\n<li>Have the Home and Law departments coordinate a factual response to KTR’s allegations through appropriate probe/legal channels (Headlines 2, 14, 17, 18, 20).</li>\n<li>Review the Yellareddypet irrigation funding request, SRSP/Package 21A water demand, and Karimnagar land-return request with the Irrigation and Revenue departments (Headlines 5, 7, 9, 12).</li>\n<li>Brief the CM on the journalist-related decisions proposed for the next Cabinet (Headline 4).</li>\n</ul>\n\n<h3>🗺️ District Focus</h3>\n<ul>\n<li>Malkajgiri — Nagole tragedy report sought from the Malkajgiri CP; parents of the minor driver face action (Headline 13).</li>\n<li>Hyderabad — Future City police New Year violation warning (Headline 3); Hyderabad tops the 2026 road safety survey (Headline 10).</li>\n<li>Karimnagar — MLA seeks return of acquired land to farmers (Headline 9).</li>\n<li>Yellareddypet and SRSP/Package 21A areas — irrigation funding and water requests require review (Headlines 5, 7).</li>\n</ul>",
+    "dataSnapshot": {
+      "temperature": "24.3°C",
+      "humidity": "63%",
+      "wind": "6.8 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 44,
+      "pm25": 22.7,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 49,
+      "topHeadlines": [
+        "Telangana Congress’ Jagga Reddy not keen on MLC post, open to party roles - The Times of India",
+        "KTR Challenges Revanth Reddy Over Egg Scam Allegations - INDToday",
+        "Future City police warn of strict action against New Year violations - Telangana Today",
+        "Key decisions for journalists in next Cabinet: CM Revanth Reddy - The Hindu",
+        "Kotha Prabhakar Reddy seeks funds to complete Yellareddypet irrigation project - Telangana Today"
+      ]
+    }
   }
 ]
