@@ -822,5 +822,32 @@
         "Telangana: Congress-BRS showdown, big-ticket infra projects, Nipah outbreak mark 2026 - The Hans India"
       ]
     }
+  },
+  {
+    "slot": "2026-12-29-10",
+    "recovered": false,
+    "fallback": true,
+    "timestamp": "2026-12-29T07:32:24.296Z",
+    "timestampIST": "29/12/2026, 1:02:24 pm",
+    "executiveSummary": "<h3>Headline snapshot · AI unavailable</h3><ul><li>‘Hang me if I am found guilty, Revanth Reddy must resign’: KTR demands sitting judge probe into fertility case - CNBC TV18</li><li>KTR alleges illegal egg trade at Medicover is funding Revanth Reddy's daughter's school business - The South First</li><li>Akbaruddin Owaisi, Deputy CM Bhatti Visit New Haj House - INDToday</li><li>KTR exposes Medicover links to oocytes case accused, demands probe - Telangana Today</li><li>Revanth Seeks Faster Approval for Hyderabad Metro Phase 2 - Construction World</li><li>Telangana oocyte case | KTR challenges CM Revanth to lie detector test - The Hindu</li><li>Gold rate today, December 28, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Kaleshwaram a ‘man-made blunder’: Revanth; Harish Rao offers to quit over Krishna water row - Hyderabad Mail</li><li>'Zero Delay, Zero Fatality': Telangana to identify accident black spots, fix dangerous roads from Jan 1 - NewsMeter</li><li>CM Revanth calls Mallannasagar a ‘man-made blunder’, accuses KCR of ignoring seismic warnings - The New Indian Express</li></ul>",
+    "fullAnalysis": "<h3>Headline snapshot · AI unavailable</h3><ul><li>‘Hang me if I am found guilty, Revanth Reddy must resign’: KTR demands sitting judge probe into fertility case - CNBC TV18</li><li>KTR alleges illegal egg trade at Medicover is funding Revanth Reddy's daughter's school business - The South First</li><li>Akbaruddin Owaisi, Deputy CM Bhatti Visit New Haj House - INDToday</li><li>KTR exposes Medicover links to oocytes case accused, demands probe - Telangana Today</li><li>Revanth Seeks Faster Approval for Hyderabad Metro Phase 2 - Construction World</li><li>Telangana oocyte case | KTR challenges CM Revanth to lie detector test - The Hindu</li><li>Gold rate today, December 28, 2026 in Delhi, Hyderabad, Chennai, Bengaluru at IBJA, Tanishq, Joyalukkas, M - The Economic Times</li><li>Kaleshwaram a ‘man-made blunder’: Revanth; Harish Rao offers to quit over Krishna water row - Hyderabad Mail</li><li>'Zero Delay, Zero Fatality': Telangana to identify accident black spots, fix dangerous roads from Jan 1 - NewsMeter</li><li>CM Revanth calls Mallannasagar a ‘man-made blunder’, accuses KCR of ignoring seismic warnings - The New Indian Express</li></ul>",
+    "dataSnapshot": {
+      "temperature": "29°C",
+      "humidity": "44%",
+      "wind": "4.5 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 48,
+      "pm25": 14.2,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 66,
+      "topHeadlines": [
+        "‘Hang me if I am found guilty, Revanth Reddy must resign’: KTR demands sitting judge probe into fertility case - CNBC TV18",
+        "KTR alleges illegal egg trade at Medicover is funding Revanth Reddy's daughter's school business - The South First",
+        "Akbaruddin Owaisi, Deputy CM Bhatti Visit New Haj House - INDToday",
+        "KTR exposes Medicover links to oocytes case accused, demands probe - Telangana Today",
+        "Revanth Seeks Faster Approval for Hyderabad Metro Phase 2 - Construction World"
+      ]
+    }
   }
 ]
