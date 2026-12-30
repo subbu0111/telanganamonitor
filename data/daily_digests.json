@@ -203,5 +203,17 @@
       "firstSnapshot": "28/12/2026, 12:41:11 pm",
       "lastSnapshot": "28/12/2026, 12:41:11 pm"
     }
+  },
+  {
+    "partial": true,
+    "date": "2026-12-29",
+    "generatedAt": "2026-12-30T08:14:37.301Z",
+    "generatedAtIST": "30/12/2026, 1:44:37 pm",
+    "digest": "<p><strong>Partial day · 2026-12-29 IST · 2 snapshot(s)</strong></p><h3>🌅 Daily Overview — 2026-12-29</h3>\n<p>Morning conditions: 29°C, clear sky, AQI 48. Evening: 24.3°C, clear sky, AQI",
+    "summaryCount": 2,
+    "dataRange": {
+      "firstSnapshot": "29/12/2026, 1:02:24 pm",
+      "lastSnapshot": "29/12/2026, 10:12:05 pm"
+    }
   }
 ]
