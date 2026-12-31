@@ -215,5 +215,17 @@
       "firstSnapshot": "29/12/2026, 1:02:24 pm",
       "lastSnapshot": "29/12/2026, 10:12:05 pm"
     }
+  },
+  {
+    "partial": true,
+    "date": "2026-12-30",
+    "generatedAt": "2026-12-31T08:15:43.673Z",
+    "generatedAtIST": "31/12/2026, 1:45:43 pm",
+    "digest": "<p><strong>Partial day · 2026-12-30 IST · 2 snapshot(s)</strong></p><h3>Daily snapshot roundup · AI unavailable</h3><ul><li>Telangana Legislative Assembly passes resolution rejecting Delimitation (Second) Bill - ANI News</li><li>CM Revanth Reddy tables bill opposing delimitation bill in assembly - The Hans India</li><li>Telangana Assembly passes resolution rejecting Delimitation Bill - ANI News</li><li>Telangana Assembly delimitation: Revanth Reddy Moves resolution - INDToday</li><li>Telangana Assembly Adopts Resolution Against Centre's Delimitation Legislation - Outlook India</li><li>Telangana Assembly Adjourned Sine Die - INDToday</li><li>49 caught in Hyderabad daytime drunk driving crackdown: Police - The Siasat Daily</li><li>Telangana proposes Rs 30,000 cr drought plan, leans heavily on Centre for funds - The Financial Express</li><li>Medicover denies links with Revanth Reddy’s family, MindVault Ventures - The Hindu</li><li>Revanth Reddy family links: Medicover former promoters admit relationships, explain business interests - Telangana Today</li></ul>",
+    "summaryCount": 2,
+    "dataRange": {
+      "firstSnapshot": "30/12/2026, 12:27:12 pm",
+      "lastSnapshot": "30/12/2026, 10:33:32 pm"
+    }
   }
 ]
