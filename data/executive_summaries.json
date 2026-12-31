@@ -957,5 +957,32 @@
         "Govt to order judicial inquiry into illegal oocyte collection racket: Revanth Reddy | India News - Hindustan Times"
       ]
     }
+  },
+  {
+    "slot": "2026-12-31-22",
+    "recovered": false,
+    "fallback": false,
+    "timestamp": "2026-12-31T16:37:32.553Z",
+    "timestampIST": "31/12/2026, 10:07:32 pm",
+    "executiveSummary": "<p>CM Revanth Reddy aims to halve road accidents by end‑2027 (Headline 2).</p>\n<p>Two individuals were arrested for attacking police personnel in Hyderabad (Headline 3).</p>\n<p>Political turmoil intensified with a fiery showdown between Revanth Reddy and KTR over the alleged oocyte racket (Headlines 6,7,15).</p>",
+    "fullAnalysis": "<h3>📋 Executive Summary</h3>\n<p>CM Revanth Reddy aims to halve road accidents by end‑2027 (Headline 2).</p>\n<p>Two individuals were arrested for attacking police personnel in Hyderabad (Headline 3).</p>\n<p>Political turmoil intensified with a fiery showdown between Revanth Reddy and KTR over the alleged oocyte racket (Headlines 6,7,15).</p>\n\n<h3>🚨 Risk Assessment</h3>\n<ul>\n<li>&lt;span class=\"risk-high\">Political confrontation in the Assembly threatening governance stability (Headlines 6,7,15)&lt;/span></li>\n<li>&lt;span class=\"risk-high\">Physical attacks on police personnel in Hyderabad (Headline 3)&lt;/span></li>\n<li>&lt;span class=\"risk-medium\">Allegations of an oocyte racket involving senior officials (Headlines 8,11,15)&lt;/span></li>\n<li>&lt;span class=\"risk-low\">Potential delays in Metro Phase II infrastructure rollout (Headline 14)&lt;/span></li>\n</ul>\n\n<h3>🔗 Cross-Correlation</h3>\n<ul>\n<li>The heated showdown between Revanth Reddy and KTR in the Assembly (Headline 15) follows direct accusations of the oocyte racket (Headlines 8,11), indicating the scandal is intensifying legislative conflict.</li>\n<li>The road‑accident reduction target (Headline 2) is temporally linked to the start of the second land‑resurvey phase (Headline 12), suggesting possible traffic impacts from new land‑use designations.</li>\n</ul>\n\n<h3>💡 Recommendations</h3>\n<ul>\n<li>Form a joint Home‑Police task force to investigate and deter violence against law‑enforcement officers (Headline 3).</li>\n<li>Commission an independent, time‑bound probe into the oocyte racket allegations to restore public confidence (Headlines 8,11,15).</li>\n<li>Expedite the Metro Phase II construction schedule to improve urban mobility and support road‑safety objectives (Headline 14).</li>\n<li>Implement targeted road‑safety enforcement and monitoring to achieve the halving of accidents by end‑2027 (Headline 2).</li>\n</ul>\n\n<h3>🗺️ District Focus</h3>\n<p>Hyderabad district – immediate attention required due to the recent attack on police personnel (Headline 3) and heightened political tensions affecting law‑and‑order stability.</p>",
+    "dataSnapshot": {
+      "temperature": "24.5°C",
+      "humidity": "56%",
+      "wind": "7 km/h",
+      "weatherDesc": "Partly Cloudy",
+      "aqi": 49,
+      "pm25": 31.1,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 52,
+      "topHeadlines": [
+        "We will bring happiness into everyone’s homes: CM’s wish for 2027 - The Siasat Daily",
+        "Aim to halve road accidents by end of 2027: Telangana Minister - The Siasat Daily",
+        "Hyderabad: Two arrested for attacking police men - The Siasat Daily",
+        "KCR wishes Telangana people a prosperous 2027 - Telangana Today",
+        "Telangana Gaddar Film Awards on April 7 - The Siasat Daily"
+      ]
+    }
   }
 ]
