@@ -239,5 +239,17 @@
       "firstSnapshot": "31/12/2026, 12:31:33 pm",
       "lastSnapshot": "31/12/2026, 10:07:32 pm"
     }
+  },
+  {
+    "partial": true,
+    "date": "2027-01-01",
+    "generatedAt": "2027-01-02T08:03:33.326Z",
+    "generatedAtIST": "2/1/2027, 1:33:33 pm",
+    "digest": "<p><strong>Partial day · 2027-01-01 IST · 2 snapshot(s)</strong></p><h3>Daily snapshot roundup · AI unavailable</h3><ul><li>Telangana CM vows to foster prosperity in lives of all citizens - tennews.in</li><li>Malaysia’s new cybercrime law comes into force - Telangana Today</li><li>Trump sees scope for immigration deal with Democrats - Telangana Today</li><li>CM Revanth Reddy Extends New Year Greetings, Calls For Unity - Deccan Chronicle</li><li>Over 1,500 motorists caught driving drunk during Hyderabad New Year checks - Telangana Today</li><li>Jagga Reddy Says Rahul Gandhi Should Be PM - INDToday</li><li>Eight test positive for drugs in New Year eve checks across Hyderabad - Telangana Today</li><li>Man dies in road accident at Narsingi after New year party - The Siasat Daily</li><li>Revanth Reddy’s meeting with Governor fuels speculation over Telangana Cabinet expansion - Telangana Today</li><li>Huge crowds throng KCR’s Erravalli residence to greet him on New Year’s Day - Telangana Today</li></ul>",
+    "summaryCount": 2,
+    "dataRange": {
+      "firstSnapshot": "1/1/2027, 12:55:47 pm",
+      "lastSnapshot": "1/1/2027, 10:22:43 pm"
+    }
   }
 ]
