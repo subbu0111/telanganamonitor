@@ -1038,5 +1038,32 @@
         "Huge crowds throng KCR’s Erravalli residence to greet him on New Year’s Day - Telangana Today"
       ]
     }
+  },
+  {
+    "slot": "2027-01-02-10",
+    "recovered": false,
+    "fallback": false,
+    "timestamp": "2027-01-02T06:55:10.986Z",
+    "timestampIST": "2/1/2027, 12:25:10 pm",
+    "executiveSummary": "<p>The Telangana government transferred 30 IAS officers to new heads of GHMC and HMWS&SB, as reported in headline 1.</p>\n<p>CM Revanth Reddy launched the first GO of 2027 outlining the Praja Balam plan with a ₹30,000 Cr allocation, per headline 4 (also headline 2 and 11).</p>\n<p>The state set a target to cut road fatalities by 50% this year (headline 10) amid 17 New Year road crash deaths in Telangana and Andhra Pradesh (headline 20) and a separate incident where 7 Sabarimala devotees were burnt alive in an Andhra highway accident (headline 19).</p>\n<p>Eight individuals tested positive for drugs during New Year eve checks in Hyderabad (headline 14), highlighting law‑enforcement challenges.</p>",
+    "fullAnalysis": "<h3>📋 Executive Summary</h3>\n<p>The Telangana government transferred 30 IAS officers to new heads of GHMC and HMWS&SB, as reported in headline 1.</p>\n<p>CM Revanth Reddy launched the first GO of 2027 outlining the Praja Balam plan with a ₹30,000 Cr allocation, per headline 4 (also headline 2 and 11).</p>\n<p>The state set a target to cut road fatalities by 50% this year (headline 10) amid 17 New Year road crash deaths in Telangana and Andhra Pradesh (headline 20) and a separate incident where 7 Sabarimala devotees were burnt alive in an Andhra highway accident (headline 19).</p>\n<p>Eight individuals tested positive for drugs during New Year eve checks in Hyderabad (headline 14), highlighting law‑enforcement challenges.</p>\n\n<h3>🚨 Risk Assessment</h3>\n<ul>\n<li>&lt;span class=\"risk-high\">Road safety risk – 17 New Year road crash deaths in Telangana and Andhra Pradesh (headline 20) and 7 burnt in Andhra highway accident (headline 19).&lt;/span></li>\n<li>&lt;span class=\"risk-medium\">Political instability – speculation over cabinet expansion following Revanth Reddy’s meeting with the Governor (headline 16).&lt;/span></li>\n<li>&lt;span class=\"risk-medium\">Geopolitical security concern – Iranian retaliation spreading across the Gulf (headline 6).&lt;/span></li>\n<li>&lt;span class=\"risk-medium\">Law‑enforcement",
+    "dataSnapshot": {
+      "temperature": "28.3°C",
+      "humidity": "40%",
+      "wind": "8.2 km/h",
+      "weatherDesc": "Clear Sky",
+      "aqi": 78,
+      "pm25": 55.4,
+      "goldPerGram": "N/A",
+      "goldSource": "",
+      "newsCount": 47,
+      "topHeadlines": [
+        "GHMC, HMWS&amp;SB get new heads as Telangana Govt transfers 30 IAS officers - Telangana Today",
+        "Telangana government's first GO of 2027 outlines Praja Balam plan - The New Indian Express",
+        "Telangana Rising 2047 goals will receive a major push in 2027: CM Revanth Reddy - The New Indian Express",
+        "El Niño threat: From drinking water to agriculture, Telangana rolls out ₹30,000 Cr Praja Balam plan - NewsMeter",
+        "Gold Rate Today: Check City-Wise Prices In Telangana, Karnataka, Tamil Nadu, Andhra Pradesh, Kerala - NDTV Profit"
+      ]
+    }
   }
 ]
